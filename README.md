@@ -22,7 +22,7 @@ FORECAST, CLAIM, OFFICIAL, CONFIRMED, ON RECORD, REPORTED. Primary certification
 requires an inspected record; independent reporting is distinct from merely
 repeating an allegation. CONFIRMED now requires two independent outlets;
 CLAIM may still have multiple outlets when the underlying allegation is unverified.
-The census is3/3/5/3/6/10in that precedence order, which sums to31.
+The census is4/3/5/3/6/10in that precedence order, which sums to31.
 
 Costa Rica is now31and explicitly prints **COSTA RICA · LAT AMERICA**, the appeal
 to let Francesca Albanese in, and her UN Palestine rapporteur role. The NHI
@@ -50,6 +50,9 @@ medians are retained in the evidence.
 |300px review |Full date and dominant Sudan lead read; complete small text at300px is not claimed|
 | Local visual critic |Not rerun for this precision-only repair|
 | Top1/Top2 comparison |Not rerun; no competitive win is claimed|
+
+The cycle19 evidence/count consistency and offline-output checks are reproducible
+with `python .makefun-kit/cycle19/stress.py`; they preserve the current PNG.
 
 OCR is a string-presence measurement, not a character-accuracy score or proof
 that every repeated occurrence was independently located. The single full-page
