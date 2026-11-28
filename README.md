@@ -95,6 +95,8 @@ The retained code change strengthens verification: it audits all 38 marker numbe
 
 The compact briefing text is intended for the native 1024px image. At 300px the date, leads and dominant figures retain priority; all 38 stories cannot be comfortably read at that size within the prescribed zone budget.
 
+The follow-up request to continue until the critics exceeded 90 used the full four-pass limit again. The strongest new candidate scored 62/82, below the retained anchor's 68/78 minimum comparison. The anchor remains the selected image and the repository is clean at the local checkpoint; no push or submission was made.
+
 ## License
 
 Original code, map, illustrations and composition: MIT. See [`LICENSE`](LICENSE). Reported facts remain attributed to their sources.

@@ -1,6 +1,20 @@
 {
   "competition": "news-image-20261127",
   "cycle": 2,
+  "latest_follow_up_cycle": {
+    "cycle": 3,
+    "trigger": "lanjutkan upgrade sampai >90",
+    "passes": [
+      {"name": "C2-H1", "Groq": 62, "Gemini": 82, "minimum": 62},
+      {"name": "C2-H2", "Groq": 58, "Gemini": 78, "minimum": 58},
+      {"name": "C2-H3", "Groq": 58, "Gemini": 88, "minimum": 58},
+      {"name": "C2-H4", "Groq": 58, "Gemini": 72, "minimum": 58}
+    ],
+    "best_new_minimum": 62,
+    "promoted": false,
+    "reason": "Anchor minimum 68 remains stronger; four-pass cap reached",
+    "evidence": ".makefun-kit/layout-audits/C2-H1/ through .makefun-kit/layout-audits/C2-H4/"
+  },
   "anchor_commit": "6121e45fe5b2c2cc025e723c673bcc08a08943f4",
   "selected_candidate": "original H0 anchor",
   "image_changed": false,
