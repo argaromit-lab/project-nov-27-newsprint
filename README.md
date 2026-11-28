@@ -1,28 +1,33 @@
 # The Day, Drawn — Friday, 27 November 2026
 
-An original illustrated world-news cover for [news-image-20261127](https://make.fun/bounty/news-image-20261127). The judged artifact is [`entry.png`](entry.png): **27 printed reports, 10 geographic region chips, 3 separately disclosed cross-border reports and 11 drawn scenes**. The complete original **38-story research archive** remains in [`stories.json`](stories.json). All 24 internal fields remain represented; that count is not printed as a reader-verifiable claim.
+An original illustrated news cover for [news-image-20261127](https://make.fun/bounty/news-image-20261127). The judged artifact is [`entry.png`](entry.png): **31 printed reports, 10 geographic region chips, 3 separately disclosed GLOBAL reports and 11 drawn scenes**. [`stories.json`](stories.json) retains the unchanged 38-story research archive. [`issue.json`](issue.json) records the exact printed census, source IDs, geography, status IDs and editorial choice.
 
-Cycle 14 selects the user's **16-brief readability fallback** while preserving the single dominant lead and every illustrated panel. The 31-report experiment remains archived. This is a **technically validated local checkpoint, not a demonstrated winner or a submission-ready visual upgrade**.
+Cycle 15 restores the user's preferred **31-report edition** while retaining the larger type from the 27-report checkpoint. It completes the challenged names and sentence, verifies the six status symbols and totals, and increases lower-list separation. It is a **validated local repair, with a measured preference over our 27-report baseline; it has not demonstrated superiority over the leading entries**.
 
-## What changed
+## The requested repairs
 
-- Sudan's attributed report of 14 deaths has the largest frame and a 36px headline at the native 1024px size. New Zealand and US stocks are the two supporting leads, with 24px headlines. The reported Sudan breakdown remains **12 + 2 = 14**.
-- Every visible string remains at least **13px at 1024×1024**. Sixteen brief headlines use **18px normal-width Arial**, with **16px context/status/source lines**. DATE CHECK and KEY use **17px normal-width Arial**. Independent raster measurements give minimum dark-ink heights of **13px / 11px / 15px**, versus H0's **11px / 10px / 14px**. Font size and visible ink height are measured separately.
-- All six statuses use identical vector primitives and scale in cards, briefs and legend: square, diamond, cross, filled disc, strip and **hollow double ring for CLAIM**. Brief marks use the full12px coordinate slot instead of9px. Computed paints and raster REPORTED disc centers are neutral dark ink. The six totals are **CONFIRMED 4, OFFICIAL 4, ON RECORD 6, REPORTED 8, FORECAST 4, CLAIM 1**. Sudan remains explicitly **SUBSAHARA**.
-- Every report retains an attributed source and a short context clause. Cards retain **WHY IT MATTERS**. Briefs place their full-size symbol beside the status word; Serbia and Costa Rica receive a separate third status/source line. The full date, UTC rail and date exclusions remain visible.
-- New Zealand now uses **130 individually auditable seats: 65 coalition seats on the left, 65 others on the right**. The previous inside/outside-ring allocation is removed. Seats cannot overlap one another, labels or chart bounds. US market bars and the CSI 300 bar retain their honest percentage scales.
-- The edition retains **FOLIO 01 · FREE**. The uncheckable printed field count and duplicate six-number strip are removed. `GLOBAL: 3 CROSS-BORDER REPORTS` is separate from the ten region chips. OPEC+ hold, hunger risk and shelter closures also explicitly say `GLOBAL` in their own headlines.
-- Brief12 reads **Serb students nominate / Radomir Saicic for president**. The archive's Saičić uses the wire-compatible ASCII spelling, not the guessed Said. Brief17 reads **UN urges Costa Rica / Admit Francesca Albanese**, foregrounding the selected Friday appeal. Costa Rica was already correct in the source. Existing corroboration is retained; direct AP/Reuters retrieval returned403, so no fresh full-page verification of every record is claimed.
-- Eleven map pins link directly to the eleven illustrated story IDs. The printed guide links pins to stories and discloses that the schematic map's pins are nudged.
-- The source ledger, visible status words, shapes and legend totals must agree. Focused tests reject substituted crosses/discs, triangular CLAIM, shrunken marks, maroon paint, misspelled names, missing sources/ledgers and malformed/oversized copy without shrinking fonts.
+- **CONFIRMED is 4**, attached to stories 03, 06, 12 and 15. The full legend is **4 CONFIRMED + 4 OFFICIAL + 8 ON RECORD + 10 REPORTED + 4 FORECAST + 1 CLAIM = 31**. Counts are generated from the selected reports. A deliberate reversion to CONFIRMED 2 is rejected by the audit.
+- **Four briefs are restored:** the Friday campaign reports for Spain and Taiwan, and Friday reports of earlier attacks in Niger and Nigeria. Their timing remains explicit: Sun., Sat., Thu. and Wed. respectively. The ledger is **31 = 3 leads + 8 supporting cards + 20 briefs = 28 regional reports + 3 GLOBAL reports**. No new story or archive record is invented.
+- **Brief titles remain 18px, context/status/source lines 16px, and DATE CHECK/KEY 17px**, all normal-width Arial at the final 1024px size. Minimum dark raster ink is independently measured at **13px / 11px / 15px**. Nominal font size and ink height are different measurements. Nothing on the image is below a nominal 13px.
+- **Brief 17 now forms one sentence:** “UN urges Costa Rica / to admit Francesca Albanese”. UN News dated 27 November confirms the Friday appeal after Thursday's entry denial. The person is Francesca Albanese, and Costa Rica stays in **LAT AMERICA**. There is no change to Australia/Oceania.
+- **Brief 12 uses Radomir Saičić**, the Serbian Latin spelling, with the student nominators and presidential office explicit. N1 Belgrade's full 27 November report uses the ASCII Saicic in its English body and Saičić in its photo alt text. N1 is added to the preserved corroboration and printed source line, alongside AJ. No election result is claimed.
+- **OFFICIAL is a filled diamond; CONFIRMED is a filled square.** ON RECORD uses a cross, REPORTED a filled disc, FORECAST a horizontal strip, and CLAIM hollow double rings. Every card, brief and legend uses the same full-size primitive for its status. Every status is neutral ink; red remains a regional chip/pin color. The audit checks the actual diamond coordinates, not merely a four-point polygon.
 
-The selected issue's **27 = 3 leads + 8 cards + 16 briefs**. Ten chips sum to24: North America2, Latin America1, North Africa1, sub-Saharan Africa3, Europe5, Middle East2, South Asia1, East Asia4, Southeast Asia2 and Oceania3. Three global reports bring the total to27. Spain/Taiwan campaign previews and the extra Niger/Nigeria conflict briefs are omitted; no region or internal field is lost. [`issue.json`](issue.json) makes H2 and27 source IDs authoritative; `full_edition` preserves the31-report trial census. Pins1–11 are unchanged; selected brief IDs run12–27.
+The ten chips are North America 2, Latin America 1, North Africa 1, sub-Saharan Africa 5, Europe 6, Middle East 2, South Asia 1, East Asia 5, Southeast Asia 2 and Oceania 3: **28 in total**, plus 3 GLOBAL reports. Each global brief says GLOBAL. The uncheckable printed field count stays absent; 24 internal fields remain represented in the ledger.
 
-The established single-dominant-lead policy takes precedence over the general house preference for three equal leads. [`issue.json`](issue.json) records the source IDs, editorial selection and the lead rule. Its reach and surprise inputs are disclosed editorial judgments, not measured facts. The main headline sizes remain 36px and 24px; the complete date is 42px.
+The eleven illustrated panels, dominant attributed Sudan lead, map pins, honest market axes, 130-seat/65-coalition chart and Sudan's **12 + 2 = 14** units are unchanged. The established single-dominant-lead policy is preserved. `issue.json` discloses the lead rule's editorial assumptions. Pins 1–11 match the illustrated reports; brief IDs run 12–31.
 
-## Run offline
+## Rebuild and run offline
 
-The competition runs [`main.ts`](main.ts) on **Node.js 22**, using standard libraries only. It validates the PNG signature, chunk boundaries, CRCs, dimensions, complete end chunk and a local limit stricter than the competition's: **less than 900,000 bytes**. It then copies the committed PNG to `/output/entry.png` without a network request.
+[`build_cover.py`](build_cover.py) renders the authored SVG in Chromium at **2048×2048** and downsamples with Lanczos to **1024×1024**. Pillow, Playwright, Chromium/Edge and local Georgia/Arial fonts are development dependencies only. It fetches no news, fonts or artwork while rendering.
+
+```powershell
+python build_cover.py --pass-name C15-H3-FINAL
+```
+
+The default renderer variant is **H4**, the cycle's H3 spacing fusion. `--variant H3` reproduces the tighter 31-report candidate; `--variant H2` selects the archived 27-report compact census. These historical renderer names are distinct from the cycle's H1/H2/H3 experiment labels. `CHROMIUM_PATH` can specify another Chromium executable.
+
+The competition runs [`main.ts`](main.ts) with **Node.js 22 and standard libraries only**. It validates PNG structure, dimensions, checksums and the strict local size cap, then copies the committed image to `/output/entry.png` without networking.
 
 ```powershell
 node main.ts
@@ -31,56 +36,51 @@ $env:MAKEFUN_OUTPUT_DIR = '.makefun-kit/local-output'
 node main.ts
 ```
 
-## Rebuild the cover
+## Measured evidence
 
-[`build_cover.py`](build_cover.py) is the current renderer. It uses the original drawing primitives and font measurement in [`make_artwork.py`](make_artwork.py), renders an authored SVG at **2048×2048** in Chromium, and reduces it to **1024×1024** using Lanczos. Pillow, Playwright, Chromium/Edge, Georgia and Arial are local development dependencies, not competition runtime dependencies.
-
-```powershell
-python build_cover.py --pass-name C14-H2-FINAL --variant H2
-```
-
-H2 is also the CLI default. `CHROMIUM_PATH` may specify another Chromium executable. Arial Narrow remains a development dependency for condensed card context; final briefs, legend and footer use normal-width Arial. The unrelated incoming `make_artwork.py`/`cartography.py` changes remain **unstaged**. AST checks confirm every imported rendering/font helper matches the committed dependency.
-
-## Measured verification
-
-The selected PNG is **811,277 bytes**, down from Cycle14 H0's827,168 bytes. SHA-256:
+The final PNG is **855,875 bytes**, below the local 900,000-byte limit. SHA-256:
 
 ```text
-03952172fabb5e54d229382a62ac649ab851a604423642cfb76ba1927805d551
+39c122f2d2c96e0fd7b0ee750bab2e45a1b9f4b61877c832842cacdc6a110573
 ```
 
-Two fresh Chromium processes produce identical PNG bytes; final promotion reproduces the reviewed/OCR image exactly. The audit measures **191 text elements**, zero clipping/overlaps/errors, at least12px final card padding and the unchanged8px master image/headline gap. It verifies27 stories, ten chips plus global coverage,24 internal fields, dates, four UTC links, sources, status words/shapes/IDs and the130/65 seat identity. Browser checks observe **zero network requests**. All11 illustrated rectangles match H0 exactly.
+Two fresh Chromium processes yield identical bytes. The promoted root image is byte-identical to the reviewed/OCR H3 candidate. The audit covers **199 text elements**, with zero text overlaps, clipping or browser errors, at least 12px final card padding, and zero browser network requests. The lower-list adjustment doubles minimum inter-report separation from **1px to 2px** at 1024px, without reducing type or moving any illustrated card. It does not make the lower text readable at 300px.
 
-Blind native-size **Gemini3.5 Flash OCR recovers191/191 authored text elements after normalization**. The initial Gemini3.1 request returned503; a different live officially priced model completed the fallback. No expected transcript or ledger was sent. Blind review identifies all eight sampled status/shape families, including cross17, disc18 and hollow CLAIM04, all black. It does not count both CLAIM rings; vector/raster checks establish that geometry. The300px-only review reads the date and Sudan lead; whole-image thumbnail readability is not claimed. The selected H0-versus-H2 preference request returned503, so no blind preference win over H0 is claimed.
+The final **43-check adversarial suite** passes. It includes independent region/status partitions, exact symbol primitives and paints, raster sizes and disc/ring centers, full names, malformed and oversized copy, and deliberate mutations of the legend, OFFICIAL geometry, source attribution, geography, names, global labels and font floors. All **8 offline runtime cases** pass on actual Node **v22.23.5**, including two exact output hashes and six corrupt-image rejections. Linux execution remains unverified because Docker cannot connect to its Linux engine.
 
-There are **42 passing checks in the Cycle14 focused adversarial harness**, plus **eight offline image/runtime checks on Node v22.23.5**. Tests cover raster ink/paint, canonical shapes, full names, malformed/long copy and deliberate DOM mutations. These are local measurements, not make.fun scores. Linux execution remains unverified: Docker cannot connect to its Linux engine.
+Blind native-size **Gemini 3.1 Flash Lite OCR recovers 199/199 normalized authored text elements**, with no expected transcript or ledger supplied. An independent sampled-symbol response recognizes all seven requested marks/status families, explicitly distinguishing story 02's diamond from story 03's square, reads briefs 12/17, and returns all six correct legend totals summing to 31. It recognizes CLAIM as hollow but does not count its two rings; the native/raster checks establish those separately. The 300px-only response reads the full date and Sudan lead; whole-image thumbnail readability is not claimed.
 
-**Anti-slop verdict: PASS, severity0, four advisories, external stylesheets0.**
+**Anti-slop verdict: PASS, severity 0, four advisories, zero external stylesheets.** This checks the authored HTML/SVG wrapper, not news accuracy.
 
 | Guard | Hits | Action | Why it matters |
 | --- | --- | --- | --- |
-| `row-kicker-eyebrow` |4 advisory|Retained: factual SVG status/headline groups|These are required editorial evidence labels. No gating finding or auto-fix applies.|
+| `row-kicker-eyebrow` | 4 advisory | Retained factual status/headline groups | Required editorial evidence labels; no gating finding or automatic rewrite applies |
 
-Evidence and repeatable harnesses are in ignored `.makefun-kit/cycle14/`; final masters,300px preview, glyph rectangles, candidate source archive and both PNGs are in `.makefun-kit/layout-audits/C14-H2-FINAL/`. [`upgrade-evidence.json`](upgrade-evidence.json) records this checkpoint. All three trial images and unedited review responses remain archived locally.
+Repeatable tests and unedited review responses are in ignored `.makefun-kit/cycle15/`. The final HTML, two PNGs, masters, 300px preview, geometry, manifest and source archive are in `.makefun-kit/layout-audits/C15-H3-FINAL/`. [`upgrade-evidence.json`](upgrade-evidence.json) records the measurements and limits.
 
 ```powershell
-python .makefun-kit/cycle14/stress.py C14-H2-FINAL
+python .makefun-kit/cycle15/stress.py C15-H3-FINAL
 python .makefun-kit/cycle7/runtime.py
 ```
 
-## Critic results and limits
+## Experiment outcome and competitive limits
 
-Refreshed Top#1–#3 references are outside this repository under `G:\kits\news-image-20261127-samples\upgrade-cycle14\`. Their source code/images were not incorporated. Public provisional rates are not final field win rates and are not comparable to local critic scores; our official score remains unavailable.
+| Candidate | Reports | Brief type / context / footer | Minimum brief gap | Bytes | Same-rubric local critic |
+| --- | --- | --- | --- | --- | --- |
+| H0, commit d56c542 | 27 | 18 / 16 / 17px | 8px | 811,277 | 42, preserved identical-image/reference verdict |
+| H1, names and complete sentence | 27 | 18 / 16 / 17px | 8px | 812,309 | 65 |
+| H2, restored breadth | 31 | 18 / 16 / 17px | 1px | 855,155 | 48 |
+| **H3, selected spacing fusion** | **31** | **18 / 16 / 17px** | **2px** | **855,875** | **68** |
 
-With the unchanged `vision-critic.py` rubric, H0 is **42/100**, reusing the existing verdict only after verifying both image and reference are byte-identical. H1/H2 score **42/100**; H3 scores **35/100**. H2 has the required larger type and more row space while preserving every region/field. H3's31 reports fit geometry and achieve199/199 fallback OCR, but the density penalty rejects the fusion. Abstract illustrations, the small schematic map and weak thumbnail detail remain competitive limits.
+The critic uses the unchanged `vision-critic.py` rubric and the same Top #1 image; H0's verdict is reused only after both image/reference hashes match. The selected H3's initial critic call failed 503; its single failed-call retry completed at 68. These scores are local subjective observations, not make.fun rates or proof of a statistically reliable gain.
 
-Selected H2 loses both orders to Top#1 (margins4/5) and Top#2 (5/4): **zero wins in four completed calls**. The rejected H3 also loses all four. **No pairwise win, >90 result or two-provider victory is claimed.** The requested type/symbol/editorial repairs are complete; competitive superiority remains unproved and further illustration/editorial work is needed before submission.
+H3 wins **both order-swapped comparisons against our H0 27-report baseline**, at margin 3 each, on one provider. It loses all four Top #1/#2 comparisons: Top #1 margins 4/4, Top #2 margins 5/4. The H2/H3 spacing preference splits one call each; one response misidentifies the requested last briefs and calls the images identical. **No blind spacing-preference win is claimed**; selection relies on the measured gap increase, complete OCR, corrected copy, broader census and baseline preference. Critic concerns about schematic art/map and information density remain. A few generic critic claims contradict measured features, such as saying there is no date-check or no headline-size distinction; those are not treated as verified defects.
 
-Failures are unscored: Mistral has no matching priced live vision model, Groq returns403, and OpenAI returns401. Gemini3.1 returns503 for both initial OCR requests and selected baseline preference; Gemini3.5 completes both OCR fallbacks. Two Gemini models do not constitute two independent providers. No keys are logged.
+Top #1–#3 were refreshed outside the repository under `G:/kits/news-image-20261127-samples/upgrade-cycle15/`. Their images/code were not incorporated. Their displayed house-image rates are provisional and cannot be compared with our local critic score. Our official score remains unavailable. **The >90 target, two-provider victory and submission-readiness gates are not met.**
 
-Cycle14 H0 is commit `d2a6d0c`: **827,168 bytes,197 strings,16px brief headlines/14px body/15px footer**. H1 standardizes symbols/names; H2 selects16 briefs at18px/16px plus17px footer; H3 restores20 briefs at those sizes but is rejected for density. The selected image saves15,891 bytes. File/type/raster measurements are real; the unchanged critic42 is not a leaderboard improvement.
+Only Gemini completed image reviews. Mistral has no eligible live vision model matching the official pricing filter; Groq returned 403; OpenAI returned 401. Gemini 3.5 requests returned 503/429. Default-model fallback completed H1 and H3 OCR; H2's fallback returned unusable OCR JSON. Failed calls remain unscored. Two Gemini models are one provider.
 
-Current status/requirements reads show `can_submit == true` and `transcripts_witnessed.applies == false`; no live recording is required or claimed. Transcripts have not been bundled or submitted in this cycle. **Local commit only: no push, submission, official score or Linux result is claimed.**
+Current requirements show `transcripts_witnessed.applies == false`; no live recording is required or claimed. The local status read allows submissions, but no bundle, push or submission is made in this cycle. Incoming `make_artwork.py`, `cartography.py` and `opencode-images/` are preserved; their source hashes are checked, and imported rendering helpers match HEAD's AST. **Local commit only.**
 
 ## License
 

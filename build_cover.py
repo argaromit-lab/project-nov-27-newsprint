@@ -27,7 +27,7 @@ BANDS={"N AMER":"#285573","LAT AMER":"#425E30","N AFRICA":"#805427",
 BAND_LABELS={"N AMER":"N AMERICA","LAT AMER":"LAT AMERICA"}
 NAMES={"CONFIRMED":"CONFIRMED","OFFICIAL":"OFFICIAL","OFFICIALS":"ON RECORD","REPORTED":"REPORTED","FORECAST":"FORECAST","CLAIM":"CLAIM"}
 SHIFT=-44
-ACTIVE_VARIANT='H2'
+ACTIVE_VARIANT='H4'
 SYMBOLS={'CONFIRMED':'square','OFFICIAL':'diamond','OFFICIALS':'cross','REPORTED':'circle','FORECAST':'strip','CLAIM':'double-ring'}
 DEFINITIONS={'CONFIRMED':'2+ outlets','OFFICIAL':'institution','OFFICIALS':'named source','REPORTED':'news report','FORECAST':'expected','CLAIM':'unverified'}
 # Concise factual copy, never a fabricated time series or a quote invented for art.
@@ -49,12 +49,12 @@ def band(s):
     return coverage(s['source_id'])['band']
 
 LARGE_BRIEFS={
-  12:('Serb students nominate','Radomir Saicic for president.'),
+  12:('Serb students nominate','Radomir Saičić for president.'),
   13:('AI shopping warning','Verify bots.'),
   14:('Taiwan GDP +13.28%','AI-led.'),
   15:('Germany OKs €556bn','2027.'),
   16:('OPEC+ hold','Q1.'),
-  18:('UN urges Costa Rica','Admit Francesca Albanese.'),
+  18:('UN urges Costa Rica','to admit Francesca Albanese.'),
   19:('Sources: USAF hack','Cloud.'),
   26:('Philippine VP won’t quit','Ruling.'),
   32:('Niger: 13 troops die','Thu.'),
@@ -95,7 +95,8 @@ def selected(variant=None):
     briefs=BRIEFS
     full_ids=[5,1,2,3,4,6,7,8,9,10,11]+[s['source_id'] for s in BRIEFS]
     if issue['full_edition']['source_ids']!=full_ids:raise ValueError('Selection ledger mismatch')
-    if variant!='H2':issue={**issue,**issue['full_edition']}
+    if variant=='H2' and 'compact_edition' in issue:issue={**issue,**issue['compact_edition']}
+    elif variant!='H2':issue={**issue,**issue['full_edition']}
     ids=issue['source_ids']
     if len(set(ids))!=len(ids):raise ValueError('Selection ledger mismatch')
     stories=[]
@@ -318,6 +319,7 @@ def cards(d,stories,variant):
 
 def evidence_key(d,stories,variant):
     normal=variant!='H1';roomy=True;title_y=1382 if normal else 1452;first_y=1420 if normal else 1490
+    if variant=='H4':title_y-=12;first_y-=12
     text(d,64,title_y,'STATUS / STORIES',28,bold=True,width=432,role='legend-title')
     line(d,title_y+10,64,432)
     counts=Counter(s['tag'] for s in stories)
@@ -394,7 +396,7 @@ def validate_brief(brief,tag,width,number=12,variant='H3'):
 
 def briefs(d,stories,variant):
     large=variant!='H1';count=len(stories)-11;pitch=1480/3;width=pitch-16
-    text(d,544,1382,f'{count} MORE REPORTS · STATUS / CONTEXT / SOURCE',28,bold=True,width=1464,role='brief-guide')
+    text(d,544,1370 if variant=='H4' else 1382,f'{count} MORE REPORTS · STATUS / CONTEXT / SOURCE',28,bold=True,width=1464,role='brief-guide')
     pairs=list(zip(stories[11:],edition_briefs(stories,variant)))
     if not large:columns=[pairs[:7],pairs[7:14],pairs[14:]]
     else:
@@ -403,7 +405,7 @@ def briefs(d,stories,variant):
         if variant=='H2':first=first[:5];rest=[p for p in pairs if p not in first]
         split=len(rest)//2;columns=[first,rest[:split],rest[split:]]
     for col,items in enumerate(columns):
-        x=544+col*pitch;yy=1430 if not large else 1422
+        x=544+col*pitch;yy=1430 if not large else 1410 if variant=='H4' else 1422
         for s,b in items:
             featured=large and s['source_id'] in FEATURED_BRIEFS;owner=f'story-{s["id"]}'
             label,why=validate_brief(b,s['tag'],width,s['id'],variant)
@@ -422,7 +424,7 @@ def briefs(d,stories,variant):
                     shape(d,x,yy+40-22,s['tag'])
                     text(d,x+34,yy+40,why,32,width=width-34,owner=owner,role='why')
             d.raw('<title>'+escape(b['source_full']+' | '+NAMES[s['tag']]+' | '+b['field'])+'</title></g>')
-            yy+=(96 if variant=='H2' else 82 if large else 78)+(40 if featured else 0)
+            yy+=(96 if variant=='H2' else 84 if variant=='H4' else 82 if large else 78)+(40 if featured else 0)
 
 def footer(d,variant):
     line(d,1964,color=INK)
@@ -437,7 +439,7 @@ def html(variant):
     d.raw('<metadata id="coverage-evidence" data-coverage="'+escape(json.dumps(expected),quote=True)+'"/>')
     d.raw('<metadata id="country-evidence" data-countries="'+escape(json.dumps(COUNTRY_BANDS),quote=True)+'"/>')
     d.raw('<metadata id="status-evidence" data-status-ids="'+escape(json.dumps(issue['printed_status_ids']),quote=True)+'"/>')
-    header(d,stories,'H3');leads(d,stories,'H3');cards(d,stories,'H3');evidence_key(d,stories,'H3');world_map(d,stories,'H3');briefs(d,stories,variant);footer(d,variant)
+    header(d,stories,'H3');leads(d,stories,'H3');cards(d,stories,'H3');evidence_key(d,stories,'H4' if variant=='H4' else 'H3');world_map(d,stories,'H3');briefs(d,stories,variant);footer(d,variant)
     svg='<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048" role="img" aria-labelledby="edition-title" data-variant="'+variant+'" data-stories="'+str(len(stories))+'">'
     svg+='<title id="edition-title">'+escape(issue['title'])+'</title>'+''.join(d.parts)+'</svg>'
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>'+escape(issue['title'])+'</title><style>html,body{margin:0;width:2048px;height:2048px;background:#F7F3EB}svg{display:block}</style></head><body>'+svg+'</body></html>'
@@ -523,8 +525,8 @@ AUDIT=r'''() => {
    const owned=texts.filter(t=>t.owner===`story-${s.id}`);
     const joined=owned.map(t=>t.text).join(' '),large=variant!=='H1';
     if(owned.some(t=>t.family!=='Arial')||!owned.some(t=>t.role==='brief'&&t.size>=(large?36:32))||owned.some(t=>['why','brief-status'].includes(t.role)&&t.size<(large?32:28)))errors.push({kind:'brief-font-mismatch',id:s.id});
-    if(s.source_id===12&&(!/student/i.test(joined)||!joined.includes('Saicic')||!/presiden/i.test(joined)))errors.push({kind:'brief-actor-mismatch',id:s.id});
-    if(s.source_id===18&&(!joined.includes('Costa Rica')||!joined.includes('UN')||!joined.includes('Admit')||!joined.includes('Albanese')))errors.push({kind:'critical-name-missing',id:s.id});
+    if(s.source_id===12&&(!/student/i.test(joined)||!joined.includes(large?'Radomir Saičić':'Saicic')||!/presiden/i.test(joined)))errors.push({kind:'brief-actor-mismatch',id:s.id});
+    if(s.source_id===18&&(!joined.includes('UN urges Costa Rica')||!joined.includes(large?'to admit Francesca Albanese':'Admit Albanese')))errors.push({kind:'critical-name-missing',id:s.id});
     if(s.source_id===32&&!joined.includes('Thu.'))errors.push({kind:'brief-event-day-mismatch',id:s.id});
     if(s.source_id===27&&!joined.includes('Wed.'))errors.push({kind:'brief-event-day-mismatch',id:s.id});
     if(s.source_id===26&&!owned.some(t=>t.role==='brief'&&t.text.includes('won’t quit')))errors.push({kind:'brief-claim-mismatch',id:s.id});
@@ -562,11 +564,11 @@ AUDIT=r'''() => {
   if(texts.some(t=>t.text==='‘FRIEND’'))errors.push({kind:'unexplained-kyiv-callout'});
   const shapeElements=[...document.querySelectorAll('[data-status-shape]')];
    const expectedSymbols={CONFIRMED:'square',OFFICIAL:'diamond',OFFICIALS:'cross',REPORTED:'circle',FORECAST:'strip',CLAIM:'double-ring'};
-   const expectedSignatures={CONFIRMED:'rect:20:20',OFFICIAL:'polygon:4',OFFICIALS:'path:2:2:4',REPORTED:'circle:10',FORECAST:'rect:24:6',CLAIM:'circle:10.5|circle:5.5'};
+   const expectedSignatures={CONFIRMED:'rect:20:20',OFFICIAL:'polygon:12,0 24,12 12,24 0,12',OFFICIALS:'path:2:2:4',REPORTED:'circle:10',FORECAST:'rect:24:6',CLAIM:'circle:10.5|circle:5.5'};
    const primitiveSignature=e=>{const tag=e.tagName.toLowerCase();
     if(tag==='rect')return `rect:${e.getAttribute('width')*1}:${e.getAttribute('height')*1}`;
     if(tag==='circle')return `circle:${e.getAttribute('r')*1}`;
-    if(tag==='polygon')return `polygon:${e.getAttribute('points').trim().split(/\s+/).length}`;
+    if(tag==='polygon')return 'polygon:'+e.getAttribute('points').trim().split(/\s+/).map(p=>p.split(',').map(Number).join(',')).join(' ');
     if(tag==='path'){const d=e.getAttribute('d');return `path:${(d.match(/\bM\b/g)||[]).length}:${(d.match(/\bL\b/g)||[]).length}:${e.getAttribute('stroke-width')*1}`;}
     return tag;};
    const shapeSignature=el=>[...el.children].map(primitiveSignature).join('|');
@@ -668,8 +670,8 @@ def render(name,variant,output):
 
 def main():
     global ACTIVE_VARIANT
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--pass-name',default='C14-BEST')
-    p.add_argument('--variant',choices=['H1','H2','H3'],default=ACTIVE_VARIANT);p.add_argument('--output',type=Path,default=ROOT/'entry.png')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--pass-name',default='C15-BEST')
+    p.add_argument('--variant',choices=['H1','H2','H3','H4'],default=ACTIVE_VARIANT);p.add_argument('--output',type=Path,default=ROOT/'entry.png')
     a=p.parse_args();ACTIVE_VARIANT=a.variant;render(a.pass_name,a.variant,a.output.resolve())
 
 if __name__=='__main__':main()

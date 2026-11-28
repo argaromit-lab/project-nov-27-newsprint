@@ -42,7 +42,10 @@ CONFIRMED={2:[
    'verification':'AP reports the student movement named chemistry professor Radomir Saicic as its candidate for the 27 December vote.'},
   {'publisher':'Deutsche Welle','date':'2026-11-27',
    'url':'https://www.dw.com/en/serbias-student-list-runs-chemistry-professor-radomir-saicic-for-president/a-80078700',
-   'verification':'DW independently reports the same student-led nomination.'}
+   'verification':'DW independently reports the same student-led nomination.'},
+  {'publisher':'N1','date':'2026-11-27',
+   'url':'https://n1info.rs/english/news/academician-radomir-saicic-named-student-movement-candidate-for-serbian-president/',
+   'verification':'Full page checked in cycle15: N1 Belgrade, 27 November 2026 12:24, names Radomir Saicic; image alt text uses Radomir Saičić. Student movement nomination is for the 27 December presidential election.'}
  ],15:[
   {'publisher':'Deutsche Welle','date':'2026-11-27',
    'url':'https://www.dw.com/en/germany-news-lawmakers-approve-debt-laden-2027-budget/live-80071074',
@@ -53,7 +56,7 @@ CONFIRMED={2:[
  ]}
 
 BRIEFS=[
-  {'source_id':12,'head':'Serb students back Saicic','why':'Presidential bid.','source':'AJ','source_full':'Al Jazeera','field':'Elections'},
+  {'source_id':12,'head':'Serb students back Saicic','why':'Presidential bid.','source':'AJ / N1','source_full':'Al Jazeera / N1','field':'Elections'},
   {'source_id':13,'head':'AI shopping warning','why':'Check advice.','source':'ACCC','source_full':'ACCC','field':'Consumer affairs'},
   {'source_id':14,'head':'Taiwan GDP +13.28%','why':'AI-led.','source':'Reuters','source_full':'Reuters','field':'Economy'},
   {'source_id':15,'head':'Germany OKs €556bn','why':'2027 budget.','source':'DW','source_full':'DW / Reuters','field':'Fiscal policy'},
