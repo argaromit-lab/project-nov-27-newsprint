@@ -53,12 +53,12 @@ CONFIRMED={2:[
  ]}
 
 BRIEFS=[
-  {'source_id':12,'head':'Students pick Saičić','why':'Serbia presidency.','source':'AJ','source_full':'Al Jazeera','field':'Elections'},
+  {'source_id':12,'head':'Serb students back Saicic','why':'Presidential bid.','source':'AJ','source_full':'Al Jazeera','field':'Elections'},
   {'source_id':13,'head':'AI shopping warning','why':'Check advice.','source':'ACCC','source_full':'ACCC','field':'Consumer affairs'},
   {'source_id':14,'head':'Taiwan GDP +13.28%','why':'AI-led.','source':'Reuters','source_full':'Reuters','field':'Economy'},
   {'source_id':15,'head':'Germany OKs €556bn','why':'2027 budget.','source':'DW','source_full':'DW / Reuters','field':'Fiscal policy'},
   {'source_id':16,'head':'OPEC+ hold','why':'Q1 outlook.','source':'Reuters','source_full':'Reuters','field':'Energy'},
-  {'source_id':18,'head':'Costa Rica bars envoy','why':'UN rights appeal.','source':'UN','source_full':'UN News','field':'Human rights'},
+  {'source_id':18,'head':'UN urges Costa Rica','why':'Admit Albanese.','source':'UN','source_full':'UN News','field':'Human rights'},
   {'source_id':19,'head':'Sources: USAF breach','why':'Cloud breach.','source':'Reuters','source_full':'Reuters','field':'Cybersecurity'},
   {'source_id':26,'head':'Philippine VP won’t quit','why':'Verdict due.','source':'Reuters','source_full':'Reuters','field':'Politics'},
   {'source_id':32,'head':'Niger: 13 troops die','why':'Thu. attack.','source':'Reuters','source_full':'Reuters / ministry','field':'Conflict'},
