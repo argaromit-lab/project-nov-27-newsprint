@@ -1,19 +1,19 @@
 {
   "competition": "news-image-20261127",
-  "cycle": 7,
-  "trigger": "lanjutkan upgrade; user prioritizes a dominant lead, readable text and spatial uncertainty",
-  "anchor_commit": "a4bfc6cdbd3552ec9aeec1fa9b6e8f75ba5ecc61",
-  "selected_candidate": "C7-BEST",
+  "cycle": 9,
+  "trigger": "lanjutkan upgrade; user prioritizes breadth, explicit evidence labels and readable text",
+  "anchor_commit": "2bcace0",
+  "selected_candidate": "C9-H3",
   "renderer": "build_cover.py --variant H3",
   "selection_ledger": "issue.json",
   "source_archive": "stories.json",
   "archive_stories": 38,
-  "printed_stories": 21,
-  "geographic_bands": 10,
-  "fields": 17,
+  "printed_stories": 29,
+  "geographic_bands": 11,
+  "drawn_scenes": 11,
   "illustrated": 11,
-  "briefs": 10,
-  "count_identity": "21 = 3 leads + 8 supporting cards + 10 briefs = sum of ten geographic chip counts",
+  "briefs": 18,
+  "count_identity": "29 = 3 leads + 8 supporting cards + 18 briefs = sum of eleven geographic chip counts",
   "lead": {
     "source_id": 5,
     "printed_id": 1,
@@ -36,12 +36,12 @@
   "artifact": {
     "file": "entry.png",
     "dimensions": [1024, 1024],
-    "bytes": 750145,
-    "sha256": "a59faec1243632f4a4acbe7a1a6292c56dd07b1ec4464a65553696ed6b6fcae8",
-    "independent_render_sha256": "a59faec1243632f4a4acbe7a1a6292c56dd07b1ec4464a65553696ed6b6fcae8"
+    "bytes": 819044,
+    "sha256": "40ef49754d36a7cafd706949753bd9031fbf228e66ea66c98e877aca890de8fe",
+    "independent_render_sha256": "40ef49754d36a7cafd706949753bd9031fbf228e66ea66c98e877aca890de8fe"
   },
   "validation": {
-    "text_elements": 175,
+    "text_elements": 193,
     "minimum_final_font_px": 13,
     "text_overlap": 0,
     "text_clipping": 0,
@@ -49,7 +49,7 @@
     "minimum_image_headline_gap_master_px": 8,
     "card_padding_final_target_px": 12,
     "markers": 11,
-    "adversarial_checks_passed": 33,
+    "adversarial_checks_passed": 50,
     "offline_node_checks_passed": 8,
     "node_runtime": "v22.23.5",
     "platform": "Windows",
@@ -60,36 +60,36 @@
     "provider": "Gemini",
     "model": "models/gemini-3.1-flash-lite",
     "image": "entry.png",
-    "expected_strings": 175,
-    "recovered_normalized_strings": 174,
-    "recovery": 0.9942857142857143,
+    "expected_strings": 193,
+    "recovered_normalized_strings": 190,
+    "recovery": 0.9844559585492227,
     "ledger_or_expected_text_sent": false,
-    "missing": ["No later election results. Older incidents appear only as Friday reports. Art is symbolic."],
+    "missing": ["13 OFFICIAL: Australia: AI warning", "WHY IT MATTERS AI-led · Reuters", "25 ON RECORD: Poland inks AI deal"],
     "blind_lead_identification": "Sudan: rights group reports 14 killed",
     "thumbnail_date_and_lead_readable": true,
     "thumbnail_limit": "Small text is difficult at 300px; full-image thumbnail readability is not claimed."
   },
   "critic": {
     "model": "models/gemini-3.1-flash-lite",
-    "scored_candidate": "C7-H3 before a four-character shortening in the Sudan explanation",
-    "scored_candidate_sha256": "7da352b00b49e2fedf1b3ce7c4098c570cf4b97ab16e102789e045952505c121",
-    "score": 42,
+    "scored_candidate": "C9-H3",
+    "scored_candidate_sha256": "40ef49754d36a7cafd706949753bd9031fbf228e66ea66c98e877aca890de8fe",
+    "score": 78,
     "rubric_changed": false,
     "target_above_90_achieved": false,
     "findings": ["Perceived density and tight spacing", "Insufficiently representative illustrations", "Small text difficult at thumbnail size"],
-    "disposition": "Literal collisions are absent in measured geometry; perceptual density and illustration concerns remain. Select this checkpoint for the user's measurable hierarchy/type requirements, not as a proven rival-beating upgrade."
+    "disposition": "Literal collisions are absent in measured geometry; perceptual density and illustration concerns remain. Select this checkpoint for the user's breadth and measurable hierarchy/type requirements, not as a proven rival-beating upgrade."
   },
   "pairwise": {
-    "candidate": "C7-H3",
+    "candidate": "C9-H3",
     "order_swapped": true,
     "provider": "Gemini",
-    "completed": 3,
+    "completed": 2,
     "candidate_wins": 0,
-    "top1_wins": 1,
-    "top2_wins": 2,
-    "failed_requests": 1,
+    "top1_wins": 0,
+    "top2_wins": 0,
+    "failed_requests": 2,
     "two_provider_victory_proved": false,
-    "caveat": "These are local model observations, not official make.fun scores. No win or reversal for the final shortened explanation is claimed."
+    "caveat": "These are local model observations, not official make.fun scores. Top #1 won both completed order-swapped verdicts; Top #2 timed out."
   },
   "provider_limits": {
     "Mistral": "No live vision model matches official pricing filter; unscored",
@@ -99,20 +99,20 @@
     "Gemini_2_5": "OCR endpoint HTTP 404; unscored"
   },
   "public_references": {
-    "directory": "G:/kits/news-image-20261127-samples/upgrade-cycle7/",
+    "directory": "G:/kits/news-image-20261127-samples/upgrade-cycle8/",
     "top1_submission": "01a2210b-2182-739c-96f7-a9c830ce8210",
     "top2_submission": "01a21e71-a3e6-77c5-ac9b-ab6909ac4548",
     "top3_submission": "01a22052-91d2-75b9-a258-29f89ff33af4"
   },
   "passes": [
-    {"name": "H1", "effect": "One dominant lead, four-across cards and 13px final text floor", "geometry_pass": true, "perceptual_score": null},
-    {"name": "H2", "effect": "Dedicated UNCONFIRMED rail and explicit per-brief evidence words", "geometry_pass": true, "perceptual_score": null},
-    {"name": "H3", "effect": "Zero-based, labelled China market bar and stronger geometry/evidence checks", "geometry_pass": true, "perceptual_score": 42}
+    {"name": "H1", "effect": "Explicit Sudan band, full North America labels and explanatory Kyiv copy", "geometry_pass": true, "perceptual_score": null},
+    {"name": "H2", "effect": "Third brief column retained with 18 compact sourced reports", "geometry_pass": true, "perceptual_score": null},
+    {"name": "H3", "effect": "Combined candidate with 50 adversarial checks and Node 22 runtime validation", "geometry_pass": true, "perceptual_score": 78}
   ],
   "transcripts": "Standard policy; no strict recording ID claimed",
   "preexisting_work": "Incoming make_artwork.py and cartography.py edits remain unstaged and unchanged; the new renderer's imported functions match the committed baseline by AST.",
-  "local_evidence_directory": ".makefun-kit/cycle7/",
-  "render_evidence_directory": ".makefun-kit/layout-audits/C7-BEST/",
+  "local_evidence_directory": ".makefun-kit/cycle9/",
+  "render_evidence_directory": ".makefun-kit/layout-audits/C9-H3/",
   "official_makefun_score": null,
   "pushed": false,
   "submitted": false
