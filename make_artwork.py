@@ -22,6 +22,8 @@ import zipfile
 from PIL import Image, ImageFont
 from playwright.sync_api import sync_playwright
 
+from illustrations import lead as explanatory_lead, support as explanatory_support
+
 
 ROOT = Path(__file__).resolve().parent
 PAPER, INK, RULE = "#F7F3EB", "#161616", "#C8C0B0"
@@ -31,6 +33,7 @@ STATUS = {"OFFICIAL": "#225D42", "OFFICIALS": "#28566A", "REPORTED": "#62513F",
           "FORECAST": "#355C85", "CLAIM": "#963A2F"}
 ZONES = {"masthead": [0, 340], "leads": [350, 930], "support": [940, 1490],
          "lower": [1500, 1940], "footer": [1950, 2048]}
+DESIGN = "anchor"
 
 
 @lru_cache(maxsize=256)
@@ -154,35 +157,38 @@ class Drawing:
 
 
 def masthead(d, data):
+    hardened = DESIGN == "hardened"
     d.line([(40, 18), (2008, 18)], INK, 2)
     d.text(40, 39, "THE DAY, DRAWN", 20, bold=True)
     d.text(2008, 39, "38 STORIES  /  7 REGIONS  /  ONE FRIDAY", 18, SECOND, anchor="end")
     title_size = fit(data["edition"], 100, 1968, 85, serif=True, bold=True)
     d.text(37, 139, data["edition"], title_size, serif=True, bold=True,
            bounds=[32, 45, 1980, 119], role="date")
-    d.text(42, 188, "New Zealand’s final count. Wall Street’s rebound. A tanker claim that remains unverified.",
-           26, SECOND, serif=True, bounds=[40, 162, 1968, 33])
+    d.text(42, 184 if hardened else 188, "New Zealand’s final count. Wall Street’s rebound. A tanker claim that remains unverified.",
+           24 if hardened else 26, SECOND, serif=True, bounds=[40, 161, 1968, 33])
     counts = Counter(s["region"] for s in data["stories"])
     x = 40
     for name, color in data["regions"].items():
         label = f"{name.upper()}  {counts[name]}"
-        x += d.pill(x, 201, label, color, 14, 28, 13, 14) + 12
-    d.text(2008, 221, "EAST ASIA INCLUDES SOUTHEAST ASIA", 13, SECOND, anchor="end",
-           bounds=[x, 202, 2010 - x, 28])
+        x += d.pill(x, 195 if hardened else 201, label, color, 14, 25 if hardened else 28, 13, 14) + 12
+    d.text(2008, 214 if hardened else 221, "EAST ASIA INCLUDES SOUTHEAST ASIA", 13, SECOND, anchor="end",
+           bounds=[x, 196 if hardened else 202, 2010 - x, 28])
 
-    d.rect(40, 238, 1968, 66, NAVY)
-    d.text(54, 248, "THE DAY IN NUMBERS", 10.5, GOLD, bold=True, bounds=[52, 237, 1944, 15])
+    d.rect(40, 228 if hardened else 238, 1968, 76 if hardened else 66, NAVY)
+    d.text(54, 239 if hardened else 248, "THE DAY IN NUMBERS", 10.5, GOLD, bold=True,
+           bounds=[52, 227 if hardened else 237, 1944, 15])
     metrics = [("65 / 130", "NZ COALITION SEATS · 66 NEEDED"), ("+1.60%", "S&P 500 · FRIDAY CLOSE"),
                ("+4.2%", "CHINA · CSI 300 INDEX"), ("14", "SUDAN DEATHS · RIGHTS GROUP"),
                ("2.9%", "TOKYO CORE CPI · YEAR ON YEAR"), ("44–18", "NORTH MELBOURNE · AFLW FINAL")]
     for i, (value, label) in enumerate(metrics):
         left = 40 + i * 328
         if i:
-            d.line([(left, 258), (left, 296)], "#506276")
-        d.text(left + 14, 280, value, 30, GOLD if i in (0, 2, 3) else WHITE, serif=True,
-               bold=True, bounds=[left + 12, 251, 304, 37], role="metric")
-        d.text(left + 14, 299, label, 11.5, WHITE, bold=True,
-               bounds=[left + 12, 288, 304, 16], role="metric-caption")
+            d.line([(left, 245 if hardened else 258), (left, 296)], "#506276")
+        d.text(left + 14, 277 if hardened else 280, value, 37 if hardened else 30,
+               GOLD if i in (0, 2, 3) else WHITE, serif=True, bold=True,
+               bounds=[left + 12, 241 if hardened else 251, 304, 46 if hardened else 37], role="metric")
+        d.text(left + 14, 300 if hardened else 299, label, 14 if hardened else 11.5, WHITE, bold=True,
+               bounds=[left + 12, 286 if hardened else 288, 304, 18 if hardened else 16], role="metric-caption")
 
     d.rect(40, 312, 1968, 28, CHARCOAL)
     d.text(54, 331, "THE DAY IN UTC", 14, GOLD, bold=True, bounds=[52, 314, 240, 24])
@@ -195,6 +201,8 @@ def masthead(d, data):
 
 
 def lead_scene(d, story, x, y, w):
+    if DESIGN in ("explanatory", "fusion"):
+        return explanatory_lead(d, story, x, y, w)
     colors = [EMERALD, "#0E1E32", CRIMSON]
     d.rect(x, y, w, 260, colors[story["id"] - 1], extra=f'data-art="{story["id"]}"')
     owner = f"card-{story['id']}"
@@ -259,10 +267,11 @@ def lead_card(d, story, x, w, color):
            18, color, bold=True, bounds=b, owner=owner)
     titles = {1: "One seat short of\na majority", 2: "Wall Street ends\nthe week higher",
               3: "Iran says a tanker\nstruck a mine"}
-    d.lines(x + 24, 696, titles[story["id"]], 40, w - 48, 2, 49,
+    d.lines(x + 24, 696, titles[story["id"]], 42 if DESIGN == "hardened" else 40, w - 48, 2, 49,
             serif=True, bold=True, bounds=b, role="headline", owner=owner)
     summary = story["summary"] if story["id"] != 3 else "IRGC reports a blast near Ghanem Island.\nShip and incident remain unconfirmed."
-    d.lines(x + 24, 790, summary, 23, w - 48, 2, 30, color=SECOND,
+    d.lines(x + 24, 790, summary, 26 if DESIGN == "hardened" else 23, w - 48, 2, 32 if DESIGN == "hardened" else 30,
+            color=INK if DESIGN == "hardened" else SECOND,
             bounds=b, role="summary", owner=owner)
     d.line([(x + 24, 847), (x + w - 24, 847)], RULE)
     d.text(x + 24, 872, story["source"], 17, SECOND, bold=True, bounds=b, role="source", owner=owner)
@@ -272,6 +281,8 @@ def lead_card(d, story, x, w, color):
 
 
 def support_scene(d, story, x, y, w):
+    if DESIGN in ("explanatory", "fusion"):
+        return explanatory_support(d, story, x, y, w, measure, fit)
     kind = story["art"]
     bg = {"village": CRIMSON, "tokyo": "#0E1E32", "mumbai": CHARCOAL,
           "chemist": EMERALD, "aflw": EMERALD, "shopping": "#0E1E32"}.get(kind, "#0E1E32")
@@ -356,10 +367,11 @@ def support_card(d, story, x, y, w):
            extra=f'data-card="{story["id"]}" data-kind="support" data-zone="support" data-padding="14"')
     support_scene(d, story, x, y, w)
     b = [x + 12, y + 137, w - 24, 121]
-    d.lines(x + 14, y + 159, story["headline"], 23, w - 32, 2, 28,
+    d.lines(x + 14, y + (161 if DESIGN == "hardened" else 159), story["headline"],
+            25 if DESIGN == "hardened" else 23, w - 32, 2, 28,
             serif=True, bold=True, bounds=b, role="headline", owner=owner)
-    d.lines(x + 14, y + 214, story["summary"], 17, w - 28, 2, 21,
-            color=SECOND, bounds=b, role="summary", owner=owner)
+    d.lines(x + 14, y + 214, story["summary"], 18 if DESIGN == "hardened" else 17, w - 28, 2, 21,
+            color=INK if DESIGN == "hardened" else SECOND, bounds=b, role="summary", owner=owner)
     tag_width = math.ceil(measure(story["tag"], 11.5, bold=True)) + 16
     source_width = w - 44 - tag_width
     source_size = fit(story["source"], 12.5, source_width, 11, bold=True)
@@ -429,12 +441,16 @@ def map_panel(d, data):
     for story, ax, ay, px, py, radius in plotted:
         color = data["regions"][story["region"]]
         d.raw(f'<g data-marker="{story["id"]}" data-radius="{radius}" data-lat="{story["lat"]}" data-lon="{story["lon"]}">')
-        d.circle(px, py, radius, color, WHITE, 2 if story["id"] <= 13 else 1)
-        d.text(px, py + 5, str(story["id"]), 15 if story["id"] <= 13 else 13, WHITE,
+        major = story["id"] <= 13
+        emphasized = DESIGN == "hardened" and major
+        d.circle(px, py, radius, GOLD if emphasized else color, WHITE, 2 if major else 1)
+        d.text(px, py + 5, str(story["id"]), 17 if emphasized else 15 if major else 13,
+               INK if emphasized else WHITE,
                bold=True, anchor="middle", bounds=[px - radius, py - radius, radius * 2, radius * 2],
                role="map-number", owner=f"map-{story['id']}")
         d.raw('</g>')
-    d.text(58, 1894, "1–13  ILLUSTRATED STORIES      14–38  BRIEFS", 15, WHITE, bold=True,
+    d.text(58, 1894, "1–13  GOLD: ILLUSTRATED      14–38  COLOUR: BRIEFS" if DESIGN == "hardened" else
+           "1–13  ILLUSTRATED STORIES      14–38  BRIEFS", 15, WHITE, bold=True,
            bounds=[56, 1877, 716, 23])
     d.text(58, 1920, "Lines connect spaced labels to locations. Map is schematic.", 14, "#B9CDC4",
            bounds=[56, 1904, 716, 24])
@@ -443,20 +459,37 @@ def map_panel(d, data):
 def briefs(d, data):
     d.text(808, 1532, "25 MORE STORIES FROM FRIDAY", 24, bold=True, bounds=[808, 1509, 1200, 29])
     short = {
-        14: "Taiwan lifts growth forecast to 13.28%", 15: "Germany passes €556bn 2027 budget",
-        16: "OPEC+ seen holding Q1 oil targets", 17: "FAO–WFP flag 16 hunger hotspots",
-        18: "UN urges Costa Rica to admit Albanese", 19: "Sources: Air Force Cloud One breached",
-        20: "Spain’s campaign ends; vote Sunday", 21: "Taiwan campaigns close; vote Saturday",
-        22: "Poland signs $300m Palantir AI deal", 23: "Lan Tianli gets suspended death sentence",
-        24: "Mecca pact allies hold defence talks", 25: "US urged Iraq, Venezuela to leave OPEC",
-        26: "Sara Duterte rules out resignation", 27: "Police report 17 killed in Plateau",
-        28: "UN: cuts close women’s refugee shelters", 29: "Dutch report seizure of 26 rare turtles",
-        30: "Sources: Modi to revive quota bill", 31: "Thailand seeks river pollution proof",
-        32: "Niger reports 13 soldiers killed", 33: "S. Africa: NHI process challenges fail",
-        34: "Tripura votes in 16 civic bodies", 35: "Zimbabwe plans $1.3bn air cargo hub",
-        36: "Cairo crash: suspect driver arrested", 37: "MK’s Phakathi wins Durban mayoralty",
-        38: "Cape Town names mayoral committee"
+        14: "Taiwan growth forecast: 13.28%", 15: "Germany passes €556bn budget",
+        16: "OPEC+: Q1 targets may hold", 17: "FAO–WFP: 16 hunger hotspots",
+        18: "UN: Costa Rica, admit Albanese", 19: "Sources: USAF cloud breached",
+        20: "Spain campaign ends; vote Sun.", 21: "Taiwan campaign ends; vote Sat.",
+        22: "Poland: $300m Palantir deal", 23: "Lan Tianli: suspended death term",
+        24: "Mecca pact allies hold talks", 25: "US urged Iraq/Venezuela OPEC exit",
+        26: "Duterte rules out resignation", 27: "Police: 17 killed in Plateau",
+        28: "UN: cuts close women’s shelters", 29: "Dutch report: 26 turtles seized",
+        30: "Sources: Modi to revive quota bill", 31: "Thailand probes river pollution",
+        32: "Ministry: 13 Niger troops killed", 33: "S. Africa: NHI process cases fail",
+        34: "Tripura: 16 civic bodies vote", 35: "Zimbabwe: $1.3bn cargo hub plan",
+        36: "Cairo crash suspect arrested", 37: "Phakathi elected Durban mayor",
+        38: "Cape Town names new committee"
     }
+    large = DESIGN in ("large-briefs", "fusion")
+    if not large:
+        short = {
+            14: "Taiwan lifts growth forecast to 13.28%", 15: "Germany passes €556bn 2027 budget",
+            16: "OPEC+ seen holding Q1 oil targets", 17: "FAO–WFP flag 16 hunger hotspots",
+            18: "UN urges Costa Rica to admit Albanese", 19: "Sources: Air Force Cloud One breached",
+            20: "Spain’s campaign ends; vote Sunday", 21: "Taiwan campaigns close; vote Saturday",
+            22: "Poland signs $300m Palantir AI deal", 23: "Lan Tianli gets suspended death sentence",
+            24: "Mecca pact allies hold defence talks", 25: "US urged Iraq, Venezuela to leave OPEC",
+            26: "Sara Duterte rules out resignation", 27: "Police report 17 killed in Plateau",
+            28: "UN: cuts close women’s refugee shelters", 29: "Dutch report seizure of 26 rare turtles",
+            30: "Sources: Modi to revive quota bill", 31: "Thailand seeks river pollution proof",
+            32: "Niger reports 13 soldiers killed", 33: "S. Africa: NHI process challenges fail",
+            34: "Tripura votes in 16 civic bodies", 35: "Zimbabwe plans $1.3bn air cargo hub",
+            36: "Cairo crash: suspect driver arrested", 37: "MK’s Phakathi wins Durban mayoralty",
+            38: "Cape Town names mayoral committee"
+        }
     groups = [data["stories"][13:22], data["stories"][22:30], data["stories"][30:38]]
     colw = (1200 - 32) / 3
     for col, items in enumerate(groups):
@@ -464,30 +497,30 @@ def briefs(d, data):
         if col:
             d.line([(x - 8, 1544), (x - 8, 1928)], RULE)
         for row, story in enumerate(items):
-            yy = 1545 + row * 42
+            yy = 1545 + row * (43 if large else 42)
             color = data["regions"][story["region"]]
             owner = f"brief-{story['id']}"
             d.rect(x, yy + 2, 26, 23, color, radius=2)
             d.text(x + 13, yy + 18, str(story["id"]), 13, WHITE, bold=True, anchor="middle",
                    bounds=[x + 1, yy + 3, 24, 21], role="brief-number", owner=owner)
             text_width = colw - 35
-            size = fit(short[story["id"]], 18, text_width, 15.5, bold=True)
-            b = [x + 32, yy, text_width + 2, 40]
-            d.text(x + 34, yy + 18, short[story["id"]], size, bold=True, bounds=b, role="brief", owner=owner)
+            size = fit(short[story["id"]], 23 if large else 18, text_width - (2 if large else 0), 20 if large else 15.5, bold=True)
+            b = [x + 32, yy, text_width + 2, 43 if large else 40]
+            d.text(x + 34, yy + (21 if large else 18), short[story["id"]], size, bold=True, bounds=b, role="brief", owner=owner)
             special = story["tag"] in ("CLAIM", "FORECAST")
             label = story["source"] + " · 27 NOV"
             tail_width = text_width
             if special:
                 tag_w = math.ceil(measure(story["tag"], 10.5, bold=True)) + 12
-                d.pill(x + colw - tag_w, yy + 22, story["tag"], STATUS[story["tag"]], 10.5, 16, 6, owner=owner)
+                d.pill(x + colw - tag_w, yy + (29 if large else 22), story["tag"], STATUS[story["tag"]], 10.5, 16, 6, owner=owner)
                 tail_width -= tag_w + 8
-            source_size = fit(label, 12.5, tail_width, 11)
-            d.text(x + 34, yy + 36, label, source_size, SECOND, bounds=b, role="source", owner=owner)
-    # Two spare cells are editorial notes, not additional stories.
-    d.text(808 + colw + 16, 1923, "FIRST REPORTED TODAY ALSO COUNTS", 12, SECOND, bold=True,
-           bounds=[808 + colw + 16, 1905, colw, 24])
-    d.text(808 + 2 * (colw + 16), 1923, "CLAIMS AND OUTLOOKS ARE LABELLED", 12, SECOND, bold=True,
-           bounds=[808 + 2 * (colw + 16), 1905, colw, 24])
+            source_size = fit(label, 13.5 if large else 12.5, tail_width, 11.5 if large else 11)
+            d.text(x + 34, yy + (40 if large else 36), label, source_size, SECOND, bounds=b, role="source", owner=owner)
+    if not large:
+        d.text(808 + colw + 16, 1923, "FIRST REPORTED TODAY ALSO COUNTS", 12, SECOND, bold=True,
+               bounds=[808 + colw + 16, 1905, colw, 24])
+        d.text(808 + 2 * (colw + 16), 1923, "CLAIMS AND OUTLOOKS ARE LABELLED", 12, SECOND, bold=True,
+               bounds=[808 + 2 * (colw + 16), 1905, colw, 24])
 
 
 def footer(d):
@@ -515,6 +548,10 @@ def footer(d):
 def create_html(data):
     d = Drawing()
     d.rect(0, 0, 2048, 2048, PAPER)
+    evidence = [{key: story[key] for key in ("id", "lat", "lon", "tag", "source", "reported", "url")}
+                for story in data["stories"]]
+    d.raw('<metadata id="story-evidence" data-evidence="' +
+          escape(json.dumps(evidence, ensure_ascii=False), quote=True) + '"/>')
     masthead(d, data)
     lead_width = (1968 - 40) / 3
     for i, story in enumerate(data["stories"][:3]):
@@ -526,7 +563,7 @@ def create_html(data):
     map_panel(d, data)
     briefs(d, data)
     footer(d)
-    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048" role="img" aria-labelledby="edition-title">'
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048" role="img" aria-labelledby="edition-title" data-design="{DESIGN}">'
     svg += '<title id="edition-title">Friday, 27 November 2026: 38 sourced stories across seven regions</title>'
     svg += "\n".join(d.parts) + "</svg>"
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>27 November 2026</title>'
@@ -589,7 +626,35 @@ AUDIT_JS = r"""() => {
   if (clocks.some(clock=>!text.some(t=>t.text===clock && t.bbox.y>=312 && t.bbox.y+t.bbox.h<=340)))
     errors.push({kind:'utc-clock-missing'});
   if (text.filter(t=>t.role==='brief-number').length!==25) errors.push({kind:'brief-count'});
+  let evidence=[];
+  try { evidence=JSON.parse(document.querySelector('#story-evidence')?.dataset.evidence || '[]'); }
+  catch { errors.push({kind:'invalid-story-evidence'}); }
+  if (!Array.isArray(evidence)) evidence=[];
+  if (evidence.length!==38 || evidence.some((s,i)=>s.id!==i+1 || s.reported!=='2026-11-27' || !s.url?.startsWith('https://')))
+    errors.push({kind:'missing-story-evidence'});
+  let sourceAttributions=0;
+  for (const story of evidence) {
+    const owner=story.id<=13?`card-${story.id}`:`brief-${story.id}`;
+    const owned=text.filter(t=>t.owner===owner);
+    const source=owned.find(t=>t.role==='source');
+    if (!source || !source.text.startsWith(story.source)) errors.push({kind:'source-attribution-mismatch',id:story.id});
+    else sourceAttributions++;
+    const marker=markers.find(m=>m.id===story.id);
+    if (!marker || marker.lat!==story.lat || marker.lon!==story.lon)
+      errors.push({kind:'marker-coordinate-mismatch',id:story.id});
+    if ((story.id<=13 || ['CLAIM','FORECAST'].includes(story.tag)) && !owned.some(t=>t.role==='badge' && t.text.includes(story.tag)))
+      errors.push({kind:'evidence-tag-missing',id:story.id});
+    if (story.id>13 && !owned.some(t=>t.role==='brief-number' && Number(t.text)===story.id))
+      errors.push({kind:'brief-ledger-mismatch',id:story.id});
+  }
+  const qualifiers={14:['forecast','FORECAST'],16:['seen','may','FORECAST'],19:['Sources:'],23:['suspended'],
+    25:['urged'],27:['Police','police'],29:['report'],30:['Sources:'],32:['reports','Ministry:'],35:['plan','FORECAST']};
+  for (const [id,terms] of Object.entries(qualifiers)) {
+    const copy=text.filter(t=>t.owner===`brief-${id}`).map(t=>t.text).join(' ');
+    if (!terms.some(term=>copy.includes(term))) errors.push({kind:'brief-context-missing',id:Number(id)});
+  }
   return {pass:errors.length===0,textCount:text.length,cardCount:cards.length,markerCount:markers.length,
+    evidenceCount:evidence.length,sourceAttributions,briefContextChecks:Object.keys(qualifiers).length,
     utcRailPresent:!!rail,dateComplete:!!date && date.text==='FRIDAY, 27 NOVEMBER 2026',errors,cards,markers,text,
     canvas:rect(root.getBoundingClientRect()),fonts:{georgia:document.fonts.check('40px Georgia'),arial:document.fonts.check('20px Arial')}};
 }"""
@@ -649,23 +714,28 @@ def render(html, audit_dir, output):
               "minimumImageHeadlineGap":min(c["gap"] for c in reports[0]["cards"]),"zones":ZONES,
               "minimumBriefFont":min(t["size"] for t in reports[0]["text"] if t["role"]=="brief"),
               "markerCount":reports[0]["markerCount"],"dateComplete":reports[0]["dateComplete"],
-              "utcRailPresent":reports[0]["utcRailPresent"],
+               "utcRailPresent":reports[0]["utcRailPresent"],
+               "evidenceCount":reports[0]["evidenceCount"],"sourceAttributions":reports[0]["sourceAttributions"],
+               "briefContextChecks":reports[0]["briefContextChecks"],"design":DESIGN,
               "minimumMarkerGap":round(min(math.hypot(a["x"]-b["x"],a["y"]-b["y"])-a["radius"]-b["radius"]
                  for i,a in enumerate(reports[0]["markers"]) for b in reports[0]["markers"][i+1:]),3),
               "coldBrowserSeconds":elapsed,"browser":browser_path()}
     (audit_dir / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     with zipfile.ZipFile(audit_dir / "candidate-source.zip", "w", compression=zipfile.ZIP_DEFLATED) as checkpoint:
-        for path in (ROOT / "make_artwork.py", ROOT / "stories.json"):
+        for path in (ROOT / "make_artwork.py", ROOT / "illustrations.py", ROOT / "stories.json"):
             checkpoint.write(path, path.name)
     print(json.dumps(result, indent=2))
     return result
 
 
 def main():
+    global DESIGN
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pass-name", default="BEST")
     parser.add_argument("--output", type=Path, default=ROOT / "entry.png")
+    parser.add_argument("--design", choices=("anchor", "large-briefs", "explanatory", "fusion", "hardened"), default=DESIGN)
     args = parser.parse_args()
+    DESIGN = args.design
     if not args.pass_name.replace("-", "").isalnum():
         parser.error("pass-name must contain only letters, digits and hyphens")
     data = load_ledger(ROOT / "stories.json")

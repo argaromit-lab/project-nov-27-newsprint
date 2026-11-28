@@ -97,6 +97,29 @@ The compact briefing text is intended for the native 1024px image. At 300px the 
 
 The follow-up request to continue until the critics exceeded 90 used the full four-pass limit again. The strongest new candidate scored 62/82, below the retained anchor's 68/78 minimum comparison. The anchor remains the selected image and the repository is clean at the local checkpoint; no push or submission was made.
 
+### Fourth upgrade cycle
+
+Three further measured passes tested larger briefing text (H1), original story-explaining illustrations (H2), and larger metric/headline/summary type with gold lead-story pins (H3). Each candidate was rendered twice and checked against the same refreshed Top #1 image. The comparison image is pixel-identical to the previous reference. Pre-existing uncommitted work was preserved before editing.
+
+| Candidate | Groq Qwen3.8 | Gemini 3.1 Flash Lite | Gemini 3.5 Flash | Decision |
+| --- | --- | --- | --- | --- |
+| H0 anchor | 88 | 65 | **92** | **Retained** |
+| H1: larger briefs | 62 | HTTP 503 | Not called | Rejected |
+| H2: explanatory scenes | 58 | 42 | Not called | Rejected |
+| H3: hierarchy hardening | 88 | Timeout, then HTTP 503 | 78 | Rejected |
+
+H3 used the critic's existing eligible Gemini fallback after the primary call timed out. H0 was then calibrated once on that exact fallback to obtain a fair comparison: **88/92 for H0 versus 88/78 for H3**. These local model ratings are variable; historical scores from a different model are not an improvement measurement. **The >90-per-critic goal remains unmet.** Mistral has no eligible live vision model matching make.fun's current pricing table and is unscored. The three mutation passes are complete; the selected image remains byte-identical to H0.
+
+The retained upgrade strengthens correctness checks: the SVG carries non-visible dated source evidence, and Chromium verifies all 38 attributions and marker coordinates, brief numbering, evidence badges and ten reporting/uncertainty qualifiers. New probes deliberately remove evidence, replace a source, falsify a marker coordinate, remove a reporting qualifier and remove the unverified-claim badge. The existing working-tree briefing experiment and the new illustrations remain available through `--design large-briefs`, `--design explanatory` and `--design hardened`; the default `--design anchor` reproduces the selected artifact.
+
+Plans, preserved work, every full review and its disposition, renders, profiling and adversarial evidence are in `.makefun-kit/cycle4/` and `.makefun-kit/layout-audits/C4-H0/` through `C4-H3/`. The final reproduction is `C4-BEST`. Runtime checks cover Node **22.23.5** on Windows; Docker's Linux daemon was unavailable, so this cycle makes no Linux execution claim. The image still has 38 stories in seven regions and is 690,906 bytes. No push or submission was performed.
+
+The final checkpoint requires **44 adversarial checks**, **8 offline Node 22 checks**, identical render/output hashes and zero source/geometry errors. Repeat it with `python .makefun-kit/cycle4/verify_final.py` in this development workspace. Final anti-slop verdict: **PASS, severity 0, no advisories, no external stylesheets**. Its initial metadata finding and resolution are recorded explicitly:
+
+| Guard | Hits | Action | Why it matters |
+| --- | --- | --- | --- |
+| `oversized-number` | 23 | Ran the deterministic fixer; moved machine-readable source evidence into a metadata attribute in the renderer | Numeric article IDs are provenance, so full URLs must survive without being interpreted as displayed copy |
+
 ## License
 
 Original code, map, illustrations and composition: MIT. See [`LICENSE`](LICENSE). Reported facts remain attributed to their sources.

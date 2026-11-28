@@ -1,34 +1,50 @@
 {
   "competition": "news-image-20261127",
-  "cycle": 2,
-  "latest_follow_up_cycle": {
-    "cycle": 3,
-    "trigger": "lanjutkan upgrade sampai >90",
-    "passes": [
-      {"name": "C2-H1", "Groq": 62, "Gemini": 82, "minimum": 62},
-      {"name": "C2-H2", "Groq": 58, "Gemini": 78, "minimum": 58},
-      {"name": "C2-H3", "Groq": 58, "Gemini": 88, "minimum": 58},
-      {"name": "C2-H4", "Groq": 58, "Gemini": 72, "minimum": 58}
-    ],
-    "best_new_minimum": 62,
-    "promoted": false,
-    "reason": "Anchor minimum 68 remains stronger; four-pass cap reached",
-    "evidence": ".makefun-kit/layout-audits/C2-H1/ through .makefun-kit/layout-audits/C2-H4/"
-  },
-  "anchor_commit": "6121e45fe5b2c2cc025e723c673bcc08a08943f4",
-  "selected_candidate": "original H0 anchor",
+  "cycle": 4,
+  "trigger": "lanjutkan upgrade",
+  "anchor_commit": "ce80cbeb6148513530ea3b575013316dba6ed829",
+  "selected_candidate": "H0 anchor",
   "image_changed": false,
   "target_above_90_achieved": false,
   "official_makefun_score": null,
-  "critic_scores": {
-    "anchor": {"Groq": 68, "Gemini": 78},
-    "C2-H1": {"Groq": 62, "Gemini": 82},
-    "C2-H2": {"Groq": 58, "Gemini": 78},
-    "C2-H3": {"Groq": 58, "Gemini": 88},
-    "C2-H4": {"Groq": 58, "Gemini": 72}
+  "selection_rule": "Highest minimum score using matched critic models, then mean; retain the validated image when mutations regress",
+  "matched_critic_scores": {
+    "models": {
+      "Groq": "qwen/qwen3.8-27b",
+      "Gemini": "gemini-3.5-flash"
+    },
+    "H0": {"Groq": 88, "Gemini": 92, "minimum": 88, "mean": 90},
+    "H3": {"Groq": 88, "Gemini": 78, "minimum": 78, "mean": 83}
   },
-  "selection_rule": "Highest minimum available critic score among candidates that pass correctness checks",
-  "Mistral": "Unscored: no live vision model matches the current official make.fun pricing table; earlier calls returned HTTP 402",
+  "primary_model_results": {
+    "Gemini_model": "gemini-3.1-flash-lite",
+    "H0": {"Groq": 88, "Gemini": 65},
+    "H1": {"Groq": 62, "Gemini": null, "Gemini_error": "HTTP 503"},
+    "H2": {"Groq": 58, "Gemini": 42},
+    "H3": {"Groq": 88, "Gemini": null, "Gemini_error": "Timeout, then HTTP 503 on the sole primary retry"}
+  },
+  "calibration": "H3's unchanged critic used its eligible Gemini fallback after a primary timeout. H0 was assessed once on the exact same fallback for a matched comparison; all earlier reviews are retained.",
+  "Mistral": "Unscored: no live vision model matches the current official make.fun pricing table",
+  "passes": [
+    {"name": "C4-H1", "hypothesis": "Larger briefing text", "minimum_brief_font_master_px": 20.5, "promoted": false},
+    {"name": "C4-H2", "hypothesis": "Story-explaining original illustrations", "promoted": false},
+    {"name": "C4-H3", "hypothesis": "Larger metrics, headlines and summaries; gold illustrated-story pins", "promoted": false}
+  ],
+  "retained_improvements": [
+    "Source evidence is embedded as non-visible SVG metadata",
+    "All 38 displayed source attributions and map coordinates are checked against the ledger",
+    "Brief numbers, required evidence badges and ten reporting/uncertainty qualifiers are audited",
+    "Original working-tree changes are preserved, with validated candidate layouts available through explicit design options"
+  ],
+  "top1_reference": {
+    "submission_id": "01a21e71-a3e6-77c5-ac9b-ab6909ac4548",
+    "public_provisional_win_rate": 0.991614,
+    "visible_stories": 29,
+    "visible_regions": 6,
+    "submitted_bytes": 319803,
+    "refreshed_png_sha256": "2aeccfc68201da26075249bc36efbc07bb5efeafdd515865f3bfbb7249f3213c",
+    "comparison": "Public leaderboard rate is not comparable to local critic scores. Refreshed PNG pixels equal the prior reference. Local artifact has 38 stories and seven regions; it has no official rate."
+  },
   "artifact": {
     "file": "entry.png",
     "dimensions": [1024, 1024],
@@ -51,12 +67,18 @@
     "minimum_marker_clearance_master_px": 4.094,
     "complete_date": true,
     "utc_rail_present": true,
-    "adversarial_probes_passed": 17,
+    "source_attributions": 38,
+    "brief_context_checks": 10,
+    "adversarial_probes_passed": 44,
     "offline_node_checks_passed": 8,
+    "node_runtime": "22.23.5",
+    "node_platform": "Windows",
+    "linux_execution": "Not run: Docker Linux daemon unavailable",
     "anti_slop": {"pass": true, "severity": 0, "advisory": 0, "external_stylesheets": 0}
   },
-  "local_evidence_directory": ".makefun-kit/layout-audits/C2-BEST/",
-  "candidate_evidence_directory": ".makefun-kit/cycle2/",
+  "local_evidence_directory": ".makefun-kit/layout-audits/C4-BEST/",
+  "candidate_evidence_directory": ".makefun-kit/cycle4/",
+  "previous_cycle_best": {"cycle": 2, "Groq": 68, "Gemini": 78, "image_sha256": "383efac4c7c4ecc552e386aed0480583a7ce25ba78e6e3a87f31edc7ba8b32b8"},
   "pushed": false,
   "submitted": false
 }
