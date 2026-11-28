@@ -1,40 +1,45 @@
 {
   "competition": "news-image-20261127",
-  "cycle": 4,
-  "trigger": "lanjutkan upgrade",
-  "anchor_commit": "ce80cbeb6148513530ea3b575013316dba6ed829",
-  "selected_candidate": "H0 anchor",
-  "image_changed": false,
+  "cycle": 5,
+  "trigger": "dikit lagi yuk lanjutkan upgrade",
+  "anchor_commit": "4491e9679c82c4ca115d4ee8d48cf18edee20c5e",
+  "selected_candidate": "C5-H2",
+  "default_design": "edited-geographic",
+  "image_changed": true,
   "target_above_90_achieved": false,
   "official_makefun_score": null,
-  "selection_rule": "Highest minimum score using matched critic models, then mean; retain the validated image when mutations regress",
-  "matched_critic_scores": {
-    "models": {
-      "Groq": "qwen/qwen3.8-27b",
-      "Gemini": "gemini-3.5-flash"
-    },
-    "H0": {"Groq": 88, "Gemini": 92, "minimum": 88, "mean": 90},
-    "H3": {"Groq": 88, "Gemini": 78, "minimum": 78, "mean": 83}
+  "selection_rule": "Correctness first, highest minimum matched critic score, then mean",
+  "critic_models": {"Groq": "qwen/qwen3.8-27b", "Gemini": "gemini-3.5-flash"},
+  "critic_scores": {
+    "C5-H0": {"Groq": 62, "Gemini": 42, "minimum": 42, "mean": 52},
+    "C5-H1": {"Groq": 58, "Gemini": 88, "minimum": 58, "mean": 73},
+    "C5-H2": {"Groq": 88, "Gemini": 94, "minimum": 88, "mean": 91},
+    "C5-H3": {"Groq": 88, "Gemini": 92, "minimum": 88, "mean": 90}
   },
-  "primary_model_results": {
-    "Gemini_model": "gemini-3.1-flash-lite",
-    "H0": {"Groq": 88, "Gemini": 65},
-    "H1": {"Groq": 62, "Gemini": null, "Gemini_error": "HTTP 503"},
-    "H2": {"Groq": 58, "Gemini": 42},
-    "H3": {"Groq": 88, "Gemini": null, "Gemini_error": "Timeout, then HTTP 503 on the sole primary retry"}
-  },
-  "calibration": "H3's unchanged critic used its eligible Gemini fallback after a primary timeout. H0 was assessed once on the exact same fallback for a matched comparison; all earlier reviews are retained.",
+  "critic_limitations": "Local ratings vary: the byte-identical H0 had scored 88/92 in cycle 4, versus 62/42 in this cycle. No successful verdict was retried. All cycle-5 candidates used the same exact preferred models, prompt, reference and >90 threshold. Local ratings are not official leaderboard results.",
   "Mistral": "Unscored: no live vision model matches the current official make.fun pricing table",
   "passes": [
-    {"name": "C4-H1", "hypothesis": "Larger briefing text", "minimum_brief_font_master_px": 20.5, "promoted": false},
-    {"name": "C4-H2", "hypothesis": "Story-explaining original illustrations", "promoted": false},
-    {"name": "C4-H3", "hypothesis": "Larger metrics, headlines and summaries; gold illustrated-story pins", "promoted": false}
+    {"name": "C5-H1", "hypothesis": "Country and event explicit in each lead headline", "promoted": true},
+    {"name": "C5-H2", "hypothesis": "Enlarged Europe and East Asia map insets with unique source-matched markers", "promoted": true},
+    {"name": "C5-H3", "hypothesis": "Larger lead summaries, UTC text and evidence badges", "promoted": false, "reason": "Same minimum as H2, lower mean"}
   ],
+  "measured_map_improvement": {
+    "anchor_minimum_marker_font_master_px": 13,
+    "selected_minimum_marker_font_master_px": 15.5,
+    "anchor_minimum_marker_clearance_master_px": 4.094,
+    "selected_minimum_marker_clearance_master_px": 6.015,
+    "anchor_mean_cluster_label_displacement_master_px": 19.765189691114287,
+    "selected_mean_cluster_label_displacement_master_px": 7.296881871617579,
+    "cluster_label_displacement_reduction_percent": 63.1,
+    "anchor_mean_cluster_coordinate_displacement_degrees": 8.690578096114523,
+    "selected_mean_cluster_coordinate_displacement_degrees": 1.6054100568255034,
+    "note": "Metrics concern displaced label positions for European and East Asian reports, not uncertainty in source locations. Actual source coordinates do not change."
+  },
   "retained_improvements": [
-    "Source evidence is embedded as non-visible SVG metadata",
-    "All 38 displayed source attributions and map coordinates are checked against the ledger",
-    "Brief numbers, required evidence badges and ten reporting/uncertainty qualifiers are audited",
-    "Original working-tree changes are preserved, with validated candidate layouts available through explicit design options"
+    "Lead headlines explicitly name NZ, US stocks and Hormuz without relying on small kickers",
+    "World overview plus enlarged Europe and East Asia views retain 38 unique numbered reports",
+    "Larger map digits and wider circle clearance improve spatial legibility",
+    "Each marker is audited against its actual SVG geographic frame, source coordinates, and intended regional view"
   ],
   "top1_reference": {
     "submission_id": "01a21e71-a3e6-77c5-ac9b-ab6909ac4548",
@@ -43,42 +48,41 @@
     "visible_regions": 6,
     "submitted_bytes": 319803,
     "refreshed_png_sha256": "2aeccfc68201da26075249bc36efbc07bb5efeafdd515865f3bfbb7249f3213c",
-    "comparison": "Public leaderboard rate is not comparable to local critic scores. Refreshed PNG pixels equal the prior reference. Local artifact has 38 stories and seven regions; it has no official rate."
+    "comparison": "Unchanged reference pixels; local cover has 38 stories and seven regions. The public leaderboard rate is not comparable to local critic scores, and this local candidate has no official rate."
   },
   "artifact": {
     "file": "entry.png",
     "dimensions": [1024, 1024],
-    "bytes": 690906,
-    "sha256": "383efac4c7c4ecc552e386aed0480583a7ce25ba78e6e3a87f31edc7ba8b32b8",
-    "independent_render_sha256": "383efac4c7c4ecc552e386aed0480583a7ce25ba78e6e3a87f31edc7ba8b32b8"
+    "bytes": 709706,
+    "sha256": "594095bb22e4de5199bfd8d3c0f5979adc50a6ed7777b502f5812f1e255db94c",
+    "independent_render_sha256": "594095bb22e4de5199bfd8d3c0f5979adc50a6ed7777b502f5812f1e255db94c"
   },
   "validation": {
     "stories": 38,
     "illustrated": 13,
     "briefs": 25,
     "regions": 7,
-    "text_elements": 297,
+    "text_elements": 299,
     "clipping": 0,
     "text_overlap": 0,
     "console_errors": 0,
     "minimum_image_headline_gap_master_px": 13,
     "minimum_brief_font_master_px": 17.5,
     "numbered_markers": 38,
-    "minimum_marker_clearance_master_px": 4.094,
     "complete_date": true,
     "utc_rail_present": true,
     "source_attributions": 38,
     "brief_context_checks": 10,
-    "adversarial_probes_passed": 44,
+    "adversarial_probes_passed": 50,
     "offline_node_checks_passed": 8,
     "node_runtime": "22.23.5",
     "node_platform": "Windows",
     "linux_execution": "Not run: Docker Linux daemon unavailable",
     "anti_slop": {"pass": true, "severity": 0, "advisory": 0, "external_stylesheets": 0}
   },
-  "local_evidence_directory": ".makefun-kit/layout-audits/C4-BEST/",
-  "candidate_evidence_directory": ".makefun-kit/cycle4/",
-  "previous_cycle_best": {"cycle": 2, "Groq": 68, "Gemini": 78, "image_sha256": "383efac4c7c4ecc552e386aed0480583a7ce25ba78e6e3a87f31edc7ba8b32b8"},
+  "local_evidence_directory": ".makefun-kit/layout-audits/C5-BEST/",
+  "candidate_evidence_directory": ".makefun-kit/cycle5/",
+  "previous_selected_artifact_sha256": "383efac4c7c4ecc552e386aed0480583a7ce25ba78e6e3a87f31edc7ba8b32b8",
   "pushed": false,
   "submitted": false
 }

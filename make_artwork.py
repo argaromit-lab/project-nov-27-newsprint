@@ -23,6 +23,7 @@ from PIL import Image, ImageFont
 from playwright.sync_api import sync_playwright
 
 from illustrations import lead as explanatory_lead, support as explanatory_support
+from cartography import detail_map
 
 
 ROOT = Path(__file__).resolve().parent
@@ -33,7 +34,7 @@ STATUS = {"OFFICIAL": "#225D42", "OFFICIALS": "#28566A", "REPORTED": "#62513F",
           "FORECAST": "#355C85", "CLAIM": "#963A2F"}
 ZONES = {"masthead": [0, 340], "leads": [350, 930], "support": [940, 1490],
          "lower": [1500, 1940], "footer": [1950, 2048]}
-DESIGN = "anchor"
+DESIGN = "edited-geographic"
 
 
 @lru_cache(maxsize=256)
@@ -158,13 +159,16 @@ class Drawing:
 
 def masthead(d, data):
     hardened = DESIGN == "hardened"
+    edited = DESIGN in ("edited", "edited-geographic", "refined-geographic")
     d.line([(40, 18), (2008, 18)], INK, 2)
     d.text(40, 39, "THE DAY, DRAWN", 20, bold=True)
     d.text(2008, 39, "38 STORIES  /  7 REGIONS  /  ONE FRIDAY", 18, SECOND, anchor="end")
     title_size = fit(data["edition"], 100, 1968, 85, serif=True, bold=True)
     d.text(37, 139, data["edition"], title_size, serif=True, bold=True,
            bounds=[32, 45, 1980, 119], role="date")
-    d.text(42, 184 if hardened else 188, "New Zealand’s final count. Wall Street’s rebound. A tanker claim that remains unverified.",
+    dek = ("NZ falls one seat short. US stocks rally. Iran’s tanker-mine account remains unverified." if edited else
+           "New Zealand’s final count. Wall Street’s rebound. A tanker claim that remains unverified.")
+    d.text(42, 184 if hardened else 188, dek,
            24 if hardened else 26, SECOND, serif=True, bounds=[40, 161, 1968, 33])
     counts = Counter(s["region"] for s in data["stories"])
     x = 40
@@ -191,13 +195,16 @@ def masthead(d, data):
                bounds=[left + 12, 286 if hardened else 288, 304, 18 if hardened else 16], role="metric-caption")
 
     d.rect(40, 312, 1968, 28, CHARCOAL)
-    d.text(54, 331, "THE DAY IN UTC", 14, GOLD, bold=True, bounds=[52, 314, 240, 24])
+    refined = DESIGN == "refined-geographic"
+    d.text(54, 331, "THE DAY IN UTC", 15 if refined else 14, GOLD, bold=True, bounds=[52, 314, 240, 24])
     rail = [("01:00", "NZ FINAL COUNT"), ("02:21", "SEOUL REPORT"),
             ("13:30", "HORMUZ REPORT"), ("18:00", "NYSE EARLY CLOSE")]
     for i, (clock, event) in enumerate(rail):
         left = 330 + i * 411
-        d.text(left, 332, clock, 18, GOLD, bold=True, bounds=[left, 314, 75, 24])
-        d.text(left + 80, 331, event, 14.5, WHITE, bold=True, bounds=[left + 80, 314, 310, 24])
+        d.text(left, 332, clock, 20 if refined else 18, GOLD, bold=True,
+               bounds=[left, 314, 75, 24], role="utc-clock")
+        d.text(left + 80, 331, event, 16.5 if refined else 14.5, WHITE, bold=True,
+               bounds=[left + 80, 314, 310, 24], role="utc-event")
 
 
 def lead_scene(d, story, x, y, w):
@@ -267,16 +274,21 @@ def lead_card(d, story, x, w, color):
            18, color, bold=True, bounds=b, owner=owner)
     titles = {1: "One seat short of\na majority", 2: "Wall Street ends\nthe week higher",
               3: "Iran says a tanker\nstruck a mine"}
+    if DESIGN in ("edited", "edited-geographic", "refined-geographic"):
+        titles = {1: "NZ coalition finishes\none seat short", 2: "US stocks rally in\nshortened session",
+                  3: "Iran says tanker hit\na mine in Hormuz"}
     d.lines(x + 24, 696, titles[story["id"]], 42 if DESIGN == "hardened" else 40, w - 48, 2, 49,
             serif=True, bold=True, bounds=b, role="headline", owner=owner)
     summary = story["summary"] if story["id"] != 3 else "IRGC reports a blast near Ghanem Island.\nShip and incident remain unconfirmed."
-    d.lines(x + 24, 790, summary, 26 if DESIGN == "hardened" else 23, w - 48, 2, 32 if DESIGN == "hardened" else 30,
-            color=INK if DESIGN == "hardened" else SECOND,
+    legible = DESIGN in ("hardened", "refined-geographic")
+    d.lines(x + 24, 790, summary, 26 if legible else 23, w - 48, 2, 32 if legible else 30,
+            color=INK if legible else SECOND,
             bounds=b, role="summary", owner=owner)
     d.line([(x + 24, 847), (x + w - 24, 847)], RULE)
     d.text(x + 24, 872, story["source"], 17, SECOND, bold=True, bounds=b, role="source", owner=owner)
     tag = "UNVERIFIED CLAIM" if story["id"] == 3 else story["tag"]
-    d.pill(x + 24, 886, tag, STATUS[story["tag"]], 14, 27, 12, owner=owner)
+    d.pill(x + 24, 886, tag, STATUS[story["tag"]], 15.5 if DESIGN == "refined-geographic" else 14,
+           27, 12, owner=owner)
     d.text(x + w - 24, 907, "27 NOV", 15, SECOND, anchor="end", bounds=b, owner=owner)
 
 
@@ -372,20 +384,23 @@ def support_card(d, story, x, y, w):
             serif=True, bold=True, bounds=b, role="headline", owner=owner)
     d.lines(x + 14, y + 214, story["summary"], 18 if DESIGN == "hardened" else 17, w - 28, 2, 21,
             color=INK if DESIGN == "hardened" else SECOND, bounds=b, role="summary", owner=owner)
-    tag_width = math.ceil(measure(story["tag"], 11.5, bold=True)) + 16
+    badge_size = 12.5 if DESIGN == "refined-geographic" else 11.5
+    tag_width = math.ceil(measure(story["tag"], badge_size, bold=True)) + 16
     source_width = w - 44 - tag_width
     source_size = fit(story["source"], 12.5, source_width, 11, bold=True)
     d.text(x + 14, y + 254, story["source"], source_size, SECOND, bold=True,
            bounds=b, role="source", owner=owner)
-    d.pill(x + w - 14 - tag_width, y + 238, story["tag"], STATUS[story["tag"]], 11.5, 20, 8, owner=owner)
+    d.pill(x + w - 14 - tag_width, y + 238, story["tag"], STATUS[story["tag"]], badge_size, 20, 8, owner=owner)
 
 
 def map_panel(d, data):
+    insets = DESIGN in ("geographic", "edited-geographic", "refined-geographic")
     x, y, w, h = 40, 1500, 748, 440
     d.rect(x, y, w, h, NAVY, extra='data-zone="lower" data-map="world"')
     d.text(58, 1532, "WHERE THE NEWS HAPPENED", 23, GOLD, bold=True,
            bounds=[56, 1511, 716, 31])
-    left, top, mw, mh = 64, 1557, 700, 302
+    left, top, mw, mh = 64, 1557, 700, 184 if insets else 302
+    d.rect(left, top, mw, mh, "none", extra='data-map-frame="world"')
 
     def project(lon, lat):
         return left + (lon + 180) / 360 * mw, top + (85 - lat) / 145 * mh
@@ -413,6 +428,8 @@ def map_panel(d, data):
     ]
     for coast in continents:
         d.polygon([project(lon, lat) for lon, lat in coast], LAND)
+    if insets:
+        return detail_map(d, data, continents)
     # Positions stay geographic. Only the numbered label is displaced, with a leader.
     occupied, plotted = [], []
     for story in data["stories"]:
@@ -609,12 +626,24 @@ AUDIT_JS = r"""() => {
   }
   const markers=[...document.querySelectorAll('[data-marker]')].map(el=>{
     const circle=el.querySelector('circle');
+    const area=el.dataset.area || 'world', frameElement=document.querySelector(`[data-map-frame="${area}"]`);
     return {id:Number(el.dataset.marker),x:Number(circle.getAttribute('cx')),y:Number(circle.getAttribute('cy')),
       radius:Number(circle.getAttribute('r')),label:el.querySelector('text').textContent,
+      frame:(el.dataset.frame || '64,1557,700,302').split(',').map(Number),area,
+      actualFrame:frameElement?rect(frameElement.getBBox()):null,
       lat:Number(el.dataset.lat),lon:Number(el.dataset.lon)};
   });
   if (markers.length!==38 || markers.some((m,i)=>m.id!==i+1 || Number(m.label)!==m.id))
     errors.push({kind:'marker-ledger-mismatch'});
+  for (const m of markers) {
+    const [x,y,w,h]=m.frame;
+    const a=m.actualFrame;
+    if (a && (Math.abs(a.x-x)>.1 || Math.abs(a.y-y)>.1 || Math.abs(a.w-w)>.1 || Math.abs(a.h-h)>.1))
+      errors.push({kind:'map-frame-mismatch',id:m.id});
+    if (![x,y,w,h,m.x,m.y,m.radius].every(Number.isFinite) || w<=0 || h<=0 || m.radius<=0 ||
+        m.x-m.radius<x || m.y-m.radius<y || m.x+m.radius>x+w || m.y+m.radius>y+h)
+      errors.push({kind:'map-marker-outside',id:m.id});
+  }
   for (let i=0;i<markers.length;i++) for (let j=i+1;j<markers.length;j++) {
     const a=markers[i],b=markers[j],gap=Math.hypot(a.x-b.x,a.y-b.y)-a.radius-b.radius;
     if (gap<3.95) errors.push({kind:'marker-overlap',a:a.id,b:b.id,gap});
@@ -717,12 +746,15 @@ def render(html, audit_dir, output):
                "utcRailPresent":reports[0]["utcRailPresent"],
                "evidenceCount":reports[0]["evidenceCount"],"sourceAttributions":reports[0]["sourceAttributions"],
                "briefContextChecks":reports[0]["briefContextChecks"],"design":DESIGN,
+               "minimumLeadSummaryFont":min(t["size"] for t in reports[0]["text"]
+                    if t["role"]=="summary" and t["owner"] in ("card-1","card-2","card-3")),
+               "minimumUtcFont":min(t["size"] for t in reports[0]["text"] if t["role"] in ("utc-clock","utc-event")),
               "minimumMarkerGap":round(min(math.hypot(a["x"]-b["x"],a["y"]-b["y"])-a["radius"]-b["radius"]
                  for i,a in enumerate(reports[0]["markers"]) for b in reports[0]["markers"][i+1:]),3),
               "coldBrowserSeconds":elapsed,"browser":browser_path()}
     (audit_dir / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     with zipfile.ZipFile(audit_dir / "candidate-source.zip", "w", compression=zipfile.ZIP_DEFLATED) as checkpoint:
-        for path in (ROOT / "make_artwork.py", ROOT / "illustrations.py", ROOT / "stories.json"):
+        for path in (ROOT / "make_artwork.py", ROOT / "illustrations.py", ROOT / "cartography.py", ROOT / "stories.json"):
             checkpoint.write(path, path.name)
     print(json.dumps(result, indent=2))
     return result
@@ -733,7 +765,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pass-name", default="BEST")
     parser.add_argument("--output", type=Path, default=ROOT / "entry.png")
-    parser.add_argument("--design", choices=("anchor", "large-briefs", "explanatory", "fusion", "hardened"), default=DESIGN)
+    parser.add_argument("--design", choices=("anchor", "large-briefs", "explanatory", "fusion", "hardened", "edited", "geographic", "edited-geographic", "refined-geographic"), default=DESIGN)
     args = parser.parse_args()
     DESIGN = args.design
     if not args.pass_name.replace("-", "").isalnum():

@@ -12,7 +12,7 @@ node main.ts
 
 ## The five fixed zones
 
-The optional local renderer, [`make_artwork.py`](make_artwork.py), authors SVG in an HTML page, renders it in Chromium at **2048×2048**, and downsamples it with Pillow's Lanczos filter. It has replaced the previous Pillow-only composition. All pictures and simplified map outlines are original vector work; no competitor artwork or source is incorporated.
+The optional local renderer, [`make_artwork.py`](make_artwork.py), authors SVG in an HTML page, renders it in Chromium at **2048×2048**, and downsamples it with Pillow's Lanczos filter. The default `edited-geographic` design uses explicit lead headlines and a world overview with enlarged Europe and East Asia views, implemented in [`cartography.py`](cartography.py). All pictures and simplified map outlines are original vector work; no competitor artwork or source is incorporated.
 
 | Master Y | Content |
 | --- | --- |
@@ -119,6 +119,25 @@ The final checkpoint requires **44 adversarial checks**, **8 offline Node 22 che
 | Guard | Hits | Action | Why it matters |
 | --- | --- | --- | --- |
 | `oversized-number` | 23 | Ran the deterministic fixer; moved machine-readable source evidence into a metadata attribute in the renderer | Numeric article IDs are provenance, so full URLs must survive without being interpreted as displayed copy |
+
+### Fifth upgrade cycle: a clearer geographic overview
+
+The selected image now changes: each lead headline names its setting directly (**NZ coalition**, **US stocks**, **Hormuz**), while enlarged **Europe** and **East Asia** views separate the dense reporting clusters. All **38 markers** appear once, preserving the source ledger's coordinates, alongside the same 38 stories and seven regions. This remains within the fixed 748×440px map allocation at master size.
+
+| Candidate | Groq Qwen3.8 | Gemini 3.5 Flash | Result |
+| --- | --- | --- | --- |
+| H0: previous image | 62 | 42 | Anchor reproduced exactly |
+| H1: explicit headlines | 58 | 88 | Promoted within this cycle |
+| **H2: enlarged geographic views** | **88** | **94** | **Selected** |
+| H3: larger descriptions and microtype | 88 | 92 | Rejected on lower mean score |
+
+The critics used the same exact preferred models and unchanged comparison prompt for every candidate. **Scores vary:** H0 had scored 88/92 in cycle 4 despite being byte-identical. The cycle-5 scores are local observations, not official leaderboard results or a reliable estimate of winning probability. **The >90-per-critic target remains unmet because Groq scored 88.** Mistral again had no eligible live vision model matching the official pricing table and is unscored. The three planned mutation passes are complete.
+
+The map improvement is independently measurable: minimum marker type rises **13px → 15.5px**, minimum circle clearance **4.094px → 6.015px**, and mean label displacement in the European/East Asian clusters falls **19.765px → 7.297px (63.1%)**. Actual source coordinates are unchanged. The audit checks every marker against its real SVG view rectangle and rejects forged bounds, out-of-frame circles, coordinate changes and incorrect regional placement.
+
+The selected PNG is **709,706 bytes**, SHA-256 `594095bb22e4de5199bfd8d3c0f5979adc50a6ed7777b502f5812f1e255db94c`. Final verification requires **50 adversarial checks**, **8 offline Node 22.23.5 checks**, matching fresh render/output hashes, zero clipping/overlaps/console errors and anti-slop **PASS, severity 0, advisories 0, external stylesheets 0**. Docker's Linux daemon remains unavailable; these runtime checks run on Windows.
+
+Reproduce the selected image with `python make_artwork.py --pass-name C5-BEST`; reproduce this workstation's final verification with `python .makefun-kit/cycle5/verify_final.py`. Use `--design anchor` for the earlier image and `--design refined-geographic` for the rejected H3 experiment. Every full critic review, disposition, hypothesis, source checkpoint and measurement remains in `.makefun-kit/cycle5/` and `.makefun-kit/layout-audits/C5-H0/` through `C5-H3/`; final evidence is in `C5-BEST/`. No push or submission is performed in this upgrade.
 
 ## License
 
