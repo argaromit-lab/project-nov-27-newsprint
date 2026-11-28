@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-27",
+  "title": "Friday 27 November 2026: 21 stories, 10 regions, 17 fields, 11 drawn scenes, UTC timeline and a date check",
+  "lead_source_id": 5,
+  "lead_rule": "Editorial priority = (1 + reported deaths) x cross-border reach x surprise. Reach and surprise are editorial judgments from 1 to 5, not measured news facts. Retain attribution of reported tolls.",
+  "lead_candidates": [
+    {"source_id": 5, "reported_deaths": 14, "reach": 3, "surprise": 4, "priority": 180},
+    {"source_id": 1, "reported_deaths": 0, "reach": 2, "surprise": 5, "priority": 10},
+    {"source_id": 2, "reported_deaths": 0, "reach": 5, "surprise": 4, "priority": 20},
+    {"source_id": 3, "reported_deaths": 0, "reach": 5, "surprise": 3, "priority": 15}
+  ],
+  "numbering": "Navigation IDs link illustrated scenes to map pins. Largest frame and headline identify the lead, following the user's explicit request for one dominant story. IDs do not claim a global priority ranking.",
+  "archive_stories": 38,
+  "source_ids": [5, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 26, 32, 36],
+  "selection_reason": "Keep geographic, subject and evidence diversity while replacing unreadable microtype. Eight support cards are four across. All visible text has a 13px floor at native 1024. The original 38-item source ledger is preserved."
+}
