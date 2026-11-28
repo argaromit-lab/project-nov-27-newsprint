@@ -1,4 +1,93 @@
-# The Day, Drawn — Friday, 27 November 2026
+# The Day, Drawn - Friday, 27 November 2026
+
+**Current edition: cycle17 / H7 / requested31-story repair.** The PNG and source
+now contain **31 reports:11illustrated stories and20briefs**, with10region chips
+covering28reports and3separately disclosed GLOBAL reports. The lower text stays
+at **20px headlines /17px context, status and sources /20px footer**, in
+normal-width Arial. These are font sizes at the native1024px image size.
+
+The card stack releases **61px of native vertical space**: the lead row changes
+from240to207px and each support row from140to126px. Complete brief blocks are
+balanced into7/7/6entries. The redundant lower guide line is removed, and the
+map/sidebar becomes slightly narrower to preserve complete20px headlines.
+The eleven scenes, map-story links,65/130seats,12+2Sudan units and44/18score
+ratio remain. No smaller brief font, condensed face or clipped headline is used.
+
+Publisher count and evidence status are separate. **04prints2OUTLETS · CLAIM**;
+**15prints2OUTLETS · CONFIRMED**, with **DW / Reuters** visible. Counts name
+distinct credited publishers; quoted agencies and syndicated mirrors are not
+extra outlets. A primary publisher counts as a source. Counts do not prove a
+claim. Evidence uses the first matching category in this order:
+FORECAST, CLAIM, OFFICIAL, CONFIRMED, ON RECORD, REPORTED. Primary certification
+requires an inspected record; independent reporting is distinct from merely
+repeating an allegation. The census is4/3/4/4/7/9in that precedence order,
+which sums to31.
+
+Costa Rica is now31and explicitly prints **COSTA RICA · LAT AMERICA**, the appeal
+to let Francesca Albanese in, and her UN Palestine rapporteur role. The NHI
+account is now19and reads **South Africa: court rejects NHI process challenges**,
+with **Other constitutional suits remain**. It does not describe every
+constitutional case as concluded. NHI is defined in the footer.
+
+The date footer is **REPORTS DATED 27 NOV 2026. Earlier incidents are labelled.**
+The turtle account28prints **Reported27Nov; seizure earlier**. Thursday/Wednesday
+incident labels and other earlier-incident labels remain. REPORTED keeps
+**#161616** source ink. Current raster samples were inspected; Windows LCD
+antialiasing creates colored edge pixels, which are not represented as a new
+status color or recolored. Source-ink checks and measured near-black raster
+medians are retained in the evidence.
+
+| Current local check | Result |
+|---|---|
+| PNG |1024×1024;891,159bytes; two identical render hashes|
+| Geometry |206text elements; zero text overlaps/clipping;12px horizontal card padding|
+| Census |31reports,20briefs,11scenes; region and exclusive evidence counts reconcile|
+| Focused/adversarial suite |75/75, including32predicate combinations and13DOMmutations|
+| Runtime |8/8on Node22.23.5/Windows; two identical outputs; Linux execution unverified|
+| Offline renderer |Zero HTTP requests and browser errors|
+| Blind OCR |206/206normalized expected strings present in a transcription from three unscaled native-resolution image bands|
+|300px review |Full date and dominant Sudan lead read; complete small text at300px is not claimed|
+| Local visual critic |42/100; target>90not met|
+| Top1/Top2 comparison |0/4wins in order-swapped Gemini comparisons; two-provider victory not proved|
+
+OCR is a string-presence measurement, not a character-accuracy score or proof
+that every repeated occurrence was independently located. The single full-page
+OCR call timed out. The completed native-band response was a valid JSON array
+followed by prose; its actual array was decoded locally without another model
+call or supplying any missing words. No prior image's OCR score is reused.
+Only Gemini could complete reviews: Mistral has no eligible live vision model,
+Groq returns403and OpenAI401. **This is a verified local repair, not a demonstrated
+competitive upgrade or a submission-ready entry.** The critic's advice to
+shrink secondary text conflicts with the requested size floor and is not applied.
+
+**Anti-slop verdict: PASS; severity0; zero gating findings;3advisories; zero
+external stylesheets.**
+
+| Guard | Hits | Action | Context |
+|---|---|---|---|
+|`row-kicker-eyebrow` (advisory)|3|Retained|The detector groups evidence labels and news headlines as list eyebrows; the requested editorial status/headline information is intentional.|
+
+Rebuild with `python build_cover.py --pass-name C17-H3-FINAL`. H7is the default.
+Development requires Pillow, Playwright, local Chromium/Edge, Georgia/Arial and
+`zopfli`. Zopfli recompresses identical PNG scanlines without changing a pixel;
+the891,159-byte PNG is raster-identical to the912,736-byte precompression image.
+The shipped `main.ts` still uses only Node22standard libraries and copies the
+validated PNG offline; it does not need the development renderer dependencies.
+
+Current PNG SHA-256:
+
+```text
+8981cec7f2c6fa7cffb6205b45faf3e12fd2d2892e452ae4e01894213f8292a3
+```
+
+Local logs/tests/reviews are in `.makefun-kit/cycle17/`; the render, geometry,
+masters and source archive are in `.makefun-kit/layout-audits/C17-H3-FINAL/`.
+The live requirements show `transcripts_witnessed.applies=false`; no recording
+is required or claimed. Incoming `make_artwork.py`, `cartography.py` and
+`opencode-images/` are preserved and excluded from the repair commit. Imported
+helper ASTs match their committed versions. No push, bundle or submission occurs.
+
+## Archived cycle16 notes (superseded by the current edition above)
 
 Original illustrated news cover for [news-image-20261127](https://make.fun/bounty/news-image-20261127). [`entry.png`](entry.png) now prints **27 reports: 11 illustrated stories and 16 briefs**, across **10 region chips plus 3 separately disclosed GLOBAL reports**. The unchanged 38-story research archive is [`stories.json`](stories.json); [`issue.json`](issue.json) records the printed selection, IDs, counts, source checks and archived editions.
 

@@ -83,7 +83,63 @@ def coverage(source_id):
     return {'country':country,'band':COUNTRY_BANDS[country],
              'reason':GLOBAL_REASONS.get(source_id,'Country-based coverage; this edition prints Sudan in SUBSAHARA and Egypt in N AFRICA.')}
 
-def evidence_tag(story):
+EVIDENCE_ORDER=('FORECAST','CLAIM','OFFICIAL','CONFIRMED','OFFICIALS','REPORTED')
+# These are propositions assessed from the retained source checks, not labels
+# inferred from how many publisher names happen to occur in an attribution.
+EVIDENCE_FACTS={
+  1:{'reason':'NZ official URL could not be inspected; do not certify its primary record.'},
+  2:{'independent':True,'reason':'Reuters and AP separately report the market close.'},
+  3:{'claim':True,'reason':'IRGC tanker/mine allegation remains independently unverified.'},
+  4:{'reason':'Single Reuters account; no inspected primary closing record.'},
+  5:{'claim':True,'reason':'Rights-group allegation of RSF attacks and toll; no independent confirmation.'},
+  6:{'independent':True,'reason':'AP and BBC independently cover the attributed interview response.'},
+  7:{'reason':'Reported statistical result, not a named-person quotation or an inspected release.'},
+  8:{'reason':'Single NDTV account of the market close.'},
+  9:{'statement':True,'reason':'Yonhap attributes the return announcement to the South Korean ministry.'},
+  10:{'primary':True,'reason':'Inspected AFL match report supports the result.'},
+  11:{'primary':True,'reason':'Inspected Formula 1 practice report supports FP1, not a race result.'},
+  12:{'independent':True,'reason':'AP, DW and N1 support the student nomination independently.'},
+  13:{'primary':True,'statement':True,'reason':'Inspected ACCC release supports the warning; primary precedes statement.'},
+  14:{'future':True,'reason':'Annual GDP expectation is a forecast, not a final outcome.'},
+  15:{'independent':True,'reason':'DW and Reuters support the approved budget; no inspected parliamentary primary record.'},
+  16:{'future':True,'reason':'OPEC+ output decision/outlook is prospective.'},
+  17:{'future':True,'primary':True,'reason':'FAO-WFP outlook concerns worsening hunger over the coming six months.'},
+  18:{'primary':True,'statement':True,'reason':'UN News primary account of Friday appeal examined in cycle16.'},
+  19:{'claim':True,'reason':'Anonymous-source intrusion allegation; identity, extent and theft unconfirmed.'},
+  20:{'reason':'Reuters report on campaign closing, not the future vote result.'},
+  21:{'reason':'Reuters report on final rallies, not the future vote result.'},
+  22:{'statement':True,'reason':'Reuters attributes the contract announcement to the defence minister.'},
+  26:{'statement':True,'reason':'Sara Duterte is the named source of her refusal to resign.'},
+  27:{'statement':True,'reason':'Friday police account of a Wednesday attack; the attributed report is selected.'},
+  28:{'statement':True,'reason':'UNHCR is the named source of its shelter-closure statement.'},
+  29:{'statement':True,'reason':'NVWA is the named source of Friday disclosure; seizure occurred earlier.'},
+  31:{'reason':'Single Reuters account of a probe, not a verified finding of responsibility.'},
+  32:{'statement':True,'reason':'Friday ministry account of Thursday attack; no inspected primary statement.'},
+  33:{'reason':'eNCA reports rejection of process challenges; other constitutional cases remain.'},
+  35:{'future':True,'reason':'Proposed cargo hub is planned, not built or guaranteed.'},
+  36:{'reason':'Secondary account of an arrest over an earlier crash, not a finding of guilt.'}
+}
+# Only the publishers visibly credited in this edition are counted. A named
+# witness/agency quoted by a newsroom is not a second outlet. Primary-only
+# publishers are counted as sources and labelled as such in the reading key.
+PUBLISHERS={
+  1:['NZ Electoral Commission'],2:['Reuters','AP'],3:['Reuters','JPost'],
+  4:['Reuters'],5:['Anadolu'],6:['AP','BBC'],7:['Reuters'],8:['NDTV'],9:['Yonhap'],
+  10:['AFL'],11:['Formula 1'],12:['Al Jazeera','N1'],13:['ACCC'],14:['Reuters'],
+  15:['DW','Reuters'],16:['Reuters'],17:['UN News'],18:['UN News'],19:['Reuters'],
+  20:['Reuters'],21:['Reuters'],22:['Reuters'],26:['Reuters'],27:['Reuters'],
+  28:['Reuters'],29:['Reuters'],31:['Reuters'],32:['Reuters'],33:['eNCA'],35:['allAfrica'],36:['allAfrica']
+}
+PRIMARY_PUBLISHERS={1,10,11,13,17,18}
+
+def classify_evidence(facts):
+    tests={'FORECAST':facts.get('future',False),'CLAIM':facts.get('claim',False),
+           'OFFICIAL':facts.get('primary',False),'CONFIRMED':facts.get('independent',False),
+           'OFFICIALS':facts.get('statement',False),'REPORTED':True}
+    return next(tag for tag in EVIDENCE_ORDER if tests[tag])
+
+def evidence_tag(story,ordered=False):
+    if ordered:return classify_evidence(EVIDENCE_FACTS[story['source_id']])
     records=CONFIRMED.get(story['source_id'],[])
     publishers={r['publisher'] for r in records if r['date']=='2026-11-27' and r['url'].startswith('https://')}
     return 'CONFIRMED' if len(publishers)>=2 and story['tag']!='CLAIM' else story['tag']

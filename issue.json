@@ -1,7 +1,7 @@
 {
   "date": "2026-11-27",
-  "title": "Friday 27 November 2026: 27 stories, 10 regions plus global coverage, 11 drawn scenes, UTC timeline and a date check",
-  "selected_variant": "H5",
+  "title": "Friday 27 November 2026: 31 stories, 10 regions plus global coverage, 11 drawn scenes, UTC timeline and a date check",
+  "selected_variant": "H7",
   "lead_source_id": 5,
   "lead_rule": "Editorial priority = (1 + reported deaths) x cross-border reach x surprise. Reach and surprise are editorial judgments, not measured facts. Preserve attributed tolls.",
   "lead_candidates": [
@@ -10,9 +10,9 @@
     {"source_id": 2, "reported_deaths": 0, "reach": 5, "surprise": 4, "priority": 20},
     {"source_id": 3, "reported_deaths": 0, "reach": 5, "surprise": 3, "priority": 15}
   ],
-  "numbering": "Match map pins to stories. IDs1-11 are unchanged illustrated reports; IDs12-27 are16brief references in column reading order, not a news ranking. The earlier NHI item31 is now16; Costa Rica17 is now23. The archived full edition retains31reports.",
+  "numbering": "Match map pins to stories. IDs1-11 are unchanged illustrated reports; IDs12-31 are20brief references in column reading order, not a news ranking. Germany remains15. Restore all four omitted accounts; balance complete brief blocks across the three columns.",
   "archive_stories": 38,
-  "source_ids": [5,1,2,3,4,6,7,8,9,10,11,12,13,14,15,33,16,19,26,36,17,22,18,28,29,35,31],
+  "source_ids": [5,1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,20,21,33,19,26,32,36,17,22,27,28,29,35,31,18],
   "coverage_standard": "Explicit editorial coverage. Sudan is printed in SUBSAHARA for an unambiguous chip; Egypt is N AFRICA. Multi-country OPEC+ and UN agency outlooks are GLOBAL, not their European headquarters.",
   "geography_source": "https://unstats.un.org/unsd/methodology/m49/overview",
   "coverage_by_source": {
@@ -48,10 +48,12 @@
     "31":{"country":"TH","band":"SE ASIA"},
     "33":{"country":"ZA","band":"SUBSAHARA"}
   },
-  "selection_reason": "Use the user's expressly permitted16-brief fallback to make a real increase in lower text:20px brief headings,17px context/status/source and20px DATE CHECK/KEY. Minimum raster ink rises from13/11/15px to14/12/16px. Remove the same four extra campaign/conflict briefs, preserving every geographic region,3GLOBAL reports and24internal fields. Reorder only the brief reading order to balance Serbia/NHI three-line accounts and Costa Rica's four-line permission/role account. Full-page UN News and eNCA checks support Costa Rica and the limited NHI process decision. CONFIRMED is one larger12px solid-square primitive in all zones. North Melbourne has two zero-origin proportional bars labelled44/18. This is a requested repair, not a demonstrated editorial improvement: local reading/editorial comparisons favor the31-report baseline and Top1/Top2 still win. Do not claim submission readiness or an official score.",
-  "confidence_rule": "CONFIRMED requires at least two distinct media publishers covering the account. Syndications of the same wire count once. A claim cannot be upgraded merely because multiple outlets repeat it.",
-  "printed_status_counts": {"CONFIRMED":4,"OFFICIAL":4,"OFFICIALS":6,"REPORTED":8,"FORECAST":4,"CLAIM":1},
-  "printed_status_ids": {"CONFIRMED":[3,6,12,15],"OFFICIAL":[2,10,11,13],"OFFICIALS":[7,9,22,23,24,25],"REPORTED":[1,5,8,16,18,19,20,27],"FORECAST":[14,17,21,26],"CLAIM":[4]},
+  "selection_reason": "Restore the full31-report edition at20/17/20px minimum brief heading/context/footer sizes. Reclaim space from card prose and balance complete brief blocks, never shrink type. Separate credited publisher count from ordered evidence status. Print Costa Rica's Latin America band, the limited South African NHI process decision with other constitutional cases still open, and explicit report/incident date distinctions. Retain the existing11scenes, map pins, score ratios and paper/ink palette. Local repair; competitive and submission gates are reported separately.",
+  "confidence_rule": "Apply the first matching category, in order: FORECAST for an outcome yet to happen; CLAIM for an unverified allegation; OFFICIAL for a fact supported by an inspected primary record; CONFIRMED for independently supported facts; ON RECORD for reporting about a statement by an identified source; REPORTED for remaining secondary accounts. Multiple outlets repeating a claim do not independently verify it.",
+  "evidence_order": ["FORECAST","CLAIM","OFFICIAL","CONFIRMED","OFFICIALS","REPORTED"],
+  "publisher_count_rule": "Count distinct visibly credited publishers, not quoted witnesses, agency attribution or syndicated mirrors. Numbers in source/status lines are publisher counts; named primary publishers are sources, not extra media outlets. The count does not assign the evidence category. Story04 has2outlets and remains CLAIM; story15 has2outlets and is CONFIRMED with DW / Reuters printed.",
+  "printed_status_counts": {"CONFIRMED":4,"OFFICIAL":4,"OFFICIALS":7,"REPORTED":9,"FORECAST":4,"CLAIM":3},
+  "printed_status_ids": {"CONFIRMED":[3,6,12,15],"OFFICIAL":[10,11,13,31],"OFFICIALS":[9,21,22,25,26,27,28],"REPORTED":[2,5,7,8,17,18,19,23,30],"FORECAST":[14,16,24,29],"CLAIM":[1,4,20]},
   "printed_status_shapes": {"CONFIRMED":"square","OFFICIAL":"diamond","OFFICIALS":"cross","REPORTED":"circle","FORECAST":"strip","CLAIM":"double-ring"},
   "readable_edition": {
     "title": "Friday 27 November 2026: 27 stories, 10 regions plus global coverage, 11 drawn scenes, UTC timeline and a date check",
