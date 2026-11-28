@@ -1,0 +1,346 @@
+{
+  "date": "2026-11-27",
+  "edition": "FRIDAY, 27 NOVEMBER 2026",
+  "date_rule": "Events occurring or first reported on 27 November 2026 in a local time zone. Friday statements about earlier events are explicitly labelled as reports or new statements.",
+  "regions": {
+    "Oceania": "#226049",
+    "Americas": "#285573",
+    "Middle East": "#A43732",
+    "Africa": "#875026",
+    "East Asia": "#8D4E27",
+    "South Asia": "#665187",
+    "Europe": "#34686A"
+  },
+  "stories": [
+    {
+      "id": 1, "place": "Wellington", "region": "Oceania", "tag": "OFFICIAL",
+      "headline": "One seat short of a majority",
+      "summary": "The final count gives National, ACT and NZ First 65 of 130 seats; 66 are needed.",
+      "callout": "65 / 130", "art_label": "COALITION SEATS · 66 NEEDED",
+      "source": "Electoral Commission NZ", "reported": "2026-11-27",
+      "url": "https://elections.nz/media-and-news/2026/2026-general-election-official-results",
+      "evidence": "Official Friday count: National 40, ACT 13, NZ First 12; a majority of the 130-seat parliament requires 66.",
+      "lat": -41.2866, "lon": 174.7756, "art": "parliament"
+    },
+    {
+      "id": 2, "place": "New York", "region": "Americas", "tag": "REPORTED",
+      "headline": "Wall Street ends the week higher",
+      "summary": "The S&P 500 closes up 1.60%; Nasdaq adds 2.31% in Friday’s shortened session.",
+      "callout": "+1.60%", "art_label": "S&P 500 · FRIDAY CLOSE",
+      "source": "Reuters / NYSE", "reported": "2026-11-27",
+      "url": "https://www.reuters.com/business/wall-st-futures-surge-investors-return-holiday-2026-11-27",
+      "evidence": "Friday half-day session; S&P 500 +1.60%, Nasdaq Composite +2.31%. NYSE holiday calendar confirms 13:00 Eastern early close.",
+      "lat": 40.7128, "lon": -74.006, "art": "exchange"
+    },
+    {
+      "id": 3, "place": "Strait of Hormuz", "region": "Middle East", "tag": "CLAIM",
+      "headline": "Iran says a tanker struck a mine",
+      "summary": "The IRGC reports a blast near Ghanem Island. Neither ship nor incident is independently confirmed.",
+      "callout": "UNVERIFIED", "art_label": "IRGC ACCOUNT · NOT CONFIRMED",
+      "source": "IRGC via Reuters / JPost", "reported": "2026-11-27",
+      "url": "https://www.jpost.com/middle-east/iran-news/article-916328",
+      "evidence": "Reuters report published 27 November, 15:30 Israel time; unidentified tanker north of Ghanem Island. Distinct from the Khasab account of 26 November. Illustration is symbolic, not evidence of a verified explosion.",
+      "lat": 26.5667, "lon": 56.25, "art": "tanker"
+    },
+    {
+      "id": 4, "place": "Shanghai", "region": "East Asia", "tag": "REPORTED",
+      "headline": "China’s CSI 300 jumps 4.2%",
+      "summary": "Beijing’s support pledge lifts stocks.",
+      "callout": "+4.2%", "art_label": "CSI 300",
+      "source": "Reuters", "reported": "2026-11-27",
+      "url": "https://www.reuters.com/markets/europe/china-stocks-shoot-up-after-beijing-vows-support-2026-11-27",
+      "evidence": "CSI 300 +4.2%; Shanghai Composite +3.7%. The large callout refers only to the CSI 300.",
+      "lat": 31.2304, "lon": 121.4737, "art": "shanghai"
+    },
+    {
+      "id": 5, "place": "East Darfur / Kordofan", "region": "Africa", "tag": "REPORTED",
+      "headline": "Rights group reports 14 killed",
+      "summary": "12 in East Darfur; 2 in W. Kordofan.",
+      "callout": "14 KILLED", "art_label": "RIGHTS GROUP REPORT",
+      "source": "Anadolu / Observatory", "reported": "2026-11-27",
+      "url": "https://www.aa.com.tr/en/middle-east/at-least-14-killed-in-rsf-attacks-on-east-darfur-west-kordofan-sudan-rights-group/4140138",
+      "evidence": "Sudan rights observatory attributed 14 deaths to RSF attacks: 12 in East Darfur and two in West Kordofan. RSF did not comment in the report.",
+      "lat": 11.5, "lon": 26, "art": "village"
+    },
+    {
+      "id": 6, "place": "Kyiv", "region": "Europe", "tag": "REPORTED",
+      "headline": "Zelenskyy rebukes ‘my friend’",
+      "summary": "He questions Trump’s words for Putin.",
+      "callout": "‘MY FRIEND’", "art_label": "ZELENSKYY’S RESPONSE",
+      "source": "Associated Press / BBC", "reported": "2026-11-27",
+      "url": "https://apnews.com/article/russia-ukraine-war-zelenskyy-trump-putin-d891149b4cbd6521b83096a32bd5e53d",
+      "evidence": "AP and Friday Reuters world summary report Zelenskyy's reaction to Trump calling Putin his friend; an interview response, not a new Kyiv attack.",
+      "lat": 50.4501, "lon": 30.5234, "art": "kyiv"
+    },
+    {
+      "id": 7, "place": "Tokyo", "region": "East Asia", "tag": "OFFICIALS",
+      "headline": "Tokyo core inflation hits 2.9%",
+      "summary": "November data show a 16-month high.",
+      "callout": "2.9%", "art_label": "CORE CPI · YEAR ON YEAR",
+      "source": "Reuters / statistics office", "reported": "2026-11-27",
+      "url": "https://www.reuters.com/markets/asia/core-inflation-japans-capital-accelerates-november-2026-11-26",
+      "evidence": "Tokyo November core CPI +2.9% year on year, released Friday Japan time; Reuters URL is dated 26 November UTC, which is Friday locally.",
+      "lat": 35.6762, "lon": 139.6503, "art": "tokyo"
+    },
+    {
+      "id": 8, "place": "Mumbai", "region": "South Asia", "tag": "REPORTED",
+      "headline": "Sensex falls 990 points",
+      "summary": "Nifty 50 ends 277 points lower.",
+      "callout": "−990", "art_label": "SENSEX · POINTS AT CLOSE",
+      "source": "NDTV / exchanges", "reported": "2026-11-27",
+      "url": "https://www.ndtv.com/business-news/stock-market-sensex-share-market-nifty-live-updates-today-27-november-us-iran-war-oil-price-12382856",
+      "evidence": "Friday Indian market close: Sensex -990 points; Nifty 50 -277 points.",
+      "lat": 19.076, "lon": 72.8777, "art": "mumbai"
+    },
+    {
+      "id": 9, "place": "Seoul", "region": "East Asia", "tag": "OFFICIALS",
+      "headline": "Six fishers return to the North",
+      "summary": "One of seven crew chooses to stay.",
+      "callout": "6 RETURN", "art_label": "1 CREWMAN STAYS IN SOUTH",
+      "source": "Yonhap / ministry", "reported": "2026-11-27",
+      "url": "https://en.yna.co.kr/view/AEN20261127003600315",
+      "evidence": "Yonhap 11:21 KST Friday, South Korean ministry says six North Korean fishing-boat crew returned; one remained by choice.",
+      "lat": 37.5665, "lon": 126.978, "art": "fishers"
+    },
+    {
+      "id": 10, "place": "North Melbourne", "region": "Oceania", "tag": "OFFICIAL",
+      "headline": "North Melbourne’s three-peat",
+      "summary": "A 44–18 win seals a third AFLW flag.",
+      "callout": "44–18", "art_label": "AFLW GRAND FINAL",
+      "source": "AFL official match report", "reported": "2026-11-27",
+      "url": "https://www.afl.com.au/aflw/news/1645094/unbelievably-brave-melbourne-demons-left-to-rue-missed-grand-final-opportunity",
+      "evidence": "North Melbourne defeated Melbourne 44-18 in the AFLW grand final, for a third consecutive premiership.",
+      "lat": -37.8136, "lon": 144.9631, "art": "aflw"
+    },
+    {
+      "id": 11, "place": "Lusail, Qatar", "region": "Middle East", "tag": "OFFICIAL",
+      "headline": "Antonelli leads Qatar FP1",
+      "summary": "Russell trails by 0.507 seconds.",
+      "callout": "0.507s", "art_label": "FP1 · ANTONELLI OVER RUSSELL",
+      "source": "Formula 1", "reported": "2026-11-27",
+      "url": "https://www.formula1.com/en/latest/article/fp1-antonelli-leads-russell-in-qatar-as-mercedes-control-opening-practice.3v7t8Oja9vAGkic9TxN7FR",
+      "evidence": "Kimi Antonelli fastest in Qatar first practice; George Russell second, 0.507 seconds behind. Practice only, not race result.",
+      "lat": 25.49, "lon": 51.454, "art": "racing"
+    },
+    {
+      "id": 12, "place": "Belgrade", "region": "Europe", "tag": "REPORTED",
+      "headline": "Students name chemist for vote",
+      "summary": "Radomir Saičić is their Dec. 27 pick.",
+      "callout": "27 DEC", "art_label": "VOTE AHEAD · NOMINEE NAMED",
+      "source": "Al Jazeera", "reported": "2026-11-27",
+      "url": "https://www.aljazeera.com/news/2026/11/27/serbias-student-led-movement-nominates-chemistry-professor-for-presidency",
+      "evidence": "Student-backed list announced chemistry professor Radomir Saicic for Serbia's 27 December presidential vote. Announcement belongs to 27 November; vote is future.",
+      "lat": 44.7866, "lon": 20.4489, "art": "chemist"
+    },
+    {
+      "id": 13, "place": "Sydney", "region": "Oceania", "tag": "OFFICIAL",
+      "headline": "ACCC warns on AI shopping",
+      "summary": "Check AI advice, deals and sellers.",
+      "callout": "CHECK AI", "art_label": "BLACK FRIDAY · ACCC ADVICE",
+      "source": "Australian ACCC", "reported": "2026-11-27",
+      "url": "https://www.accc.gov.au/media-release/think-and-check-before-letting-ai-shop-on-your-behalf",
+      "evidence": "ACCC media release 128/26 urges consumers to verify AI shopping recommendations and sellers during Black Friday.",
+      "lat": -33.8688, "lon": 151.2093, "art": "shopping"
+    },
+    {
+      "id": 14, "place": "Taipei", "region": "East Asia", "tag": "FORECAST",
+      "headline": "Taiwan lifts 2026 growth outlook to 13.28%",
+      "source": "Reuters", "reported": "2026-11-27",
+      "url": "https://www.streetinsider.com/Reuters/Taiwans+economy+expected+to+grow+at+its+fastest+rate+in+nearly+50+years+due+to+AI+demand/27405573.html",
+      "evidence": "Friday DGBAS forecast GDP growth 13.28%, from 11.05%; AI demand. A forecast, not realised annual growth.",
+      "lat": 25.033, "lon": 121.5654
+    },
+    {
+      "id": 15, "place": "Berlin", "region": "Europe", "tag": "OFFICIAL",
+      "headline": "Germany approves a €556bn budget for 2027",
+      "source": "DW", "reported": "2026-11-27",
+      "url": "https://www.dw.com/en/germany-news-lawmakers-approve-debt-laden-2027-budget/live-80071074",
+      "evidence": "DW dated 27 November: parliament approved 556 billion euros in 2027 federal spending.",
+      "lat": 52.52, "lon": 13.405
+    },
+    {
+      "id": 16, "place": "Vienna", "region": "Europe", "tag": "FORECAST",
+      "headline": "OPEC+ seen holding Q1 output targets steady",
+      "source": "Reuters", "reported": "2026-11-27",
+      "url": "https://www.brecorder.com/news/40450986/",
+      "evidence": "Friday Reuters report cites three sources: agreement in principle to maintain targets for at least Q1 2027 ahead of Sunday meeting; no final decision.",
+      "lat": 48.2082, "lon": 16.3738
+    },
+    {
+      "id": 17, "place": "Rome / global", "region": "Europe", "tag": "FORECAST",
+      "headline": "FAO–WFP warn of 16 hunger hotspots",
+      "source": "UN News", "reported": "2026-11-27",
+      "url": "https://news.un.org/en/story/2026/11/1168893",
+      "evidence": "FAO and WFP Friday outlook warns acute hunger could worsen over next six months in 16 hotspots. Rome is the agencies' headquarters, not a hunger hotspot.",
+      "lat": 41.9028, "lon": 12.4964
+    },
+    {
+      "id": 18, "place": "San José", "region": "Americas", "tag": "OFFICIALS",
+      "headline": "UN urges Costa Rica to admit Albanese",
+      "source": "UN News", "reported": "2026-11-27",
+      "url": "https://news.un.org/en/story/2026/11/1168893",
+      "evidence": "UN human rights chief Volker Turk issued Friday appeal to reverse the entry denial to Francesca Albanese; denial began Thursday, Friday appeal is the selected event.",
+      "lat": 9.9281, "lon": -84.0907
+    },
+    {
+      "id": 19, "place": "Washington", "region": "Americas", "tag": "REPORTED",
+      "headline": "Sources: hackers breach Air Force Cloud One",
+      "source": "Reuters", "reported": "2026-11-27",
+      "url": "https://www.devdiscourse.com/article/international/4013219-reuters-world-news-summary",
+      "evidence": "Friday Reuters exclusive cites three sources. Intrusion found in prior month; first reported Friday. Identity, scope and data theft not confirmed.",
+      "lat": 38.9072, "lon": -77.0369
+    },
+    {
+      "id": 20, "place": "Madrid", "region": "Europe", "tag": "REPORTED",
+      "headline": "Spain’s campaign closes before Sunday vote",
+      "source": "Reuters", "reported": "2026-11-27",
+      "url": "https://www.devdiscourse.com/article/international/4013219-reuters-world-news-summary",
+      "evidence": "Reuters Friday: Sanchez makes final appeals as campaign wraps up for Sunday's snap election. Election result is not claimed.",
+      "lat": 40.4168, "lon": -3.7038
+    },
+    {
+      "id": 21, "place": "Taipei", "region": "East Asia", "tag": "REPORTED",
+      "headline": "Taiwan’s local election campaign ends",
+      "source": "Reuters", "reported": "2026-11-27",
+      "url": "https://www.streetinsider.com/Reuters/Taiwan+local+election+campaigns+enter+final+day%3B+China+sends+warplanes/27404979.html",
+      "evidence": "Rallies Friday before Saturday's 22-city and county local elections; no result claimed.",
+      "lat": 25.033, "lon": 121.5654
+    },
+    {
+      "id": 22, "place": "Warsaw", "region": "Europe", "tag": "OFFICIALS",
+      "headline": "Poland signs $300m Palantir AI deal",
+      "source": "Reuters", "reported": "2026-11-27",
+      "url": "https://www.reuters.com/5f374b32b07b/technology/poland-signs-contract-with-palantir-worth-300-mln-over-5-years-2026-11-27/",
+      "evidence": "Defence minister announced Friday a five-year contract of around $300 million for AI software supporting army decision making.",
+      "lat": 52.2297, "lon": 21.0122
+    },
+    {
+      "id": 23, "place": "Guangxi", "region": "East Asia", "tag": "OFFICIALS",
+      "headline": "Lan Tianli gets suspended death sentence",
+      "source": "Reuters / Xinhua", "reported": "2026-11-27",
+      "url": "https://www.devdiscourse.com/article/international/4013219-reuters-world-news-summary",
+      "evidence": "Friday Xinhua: former Guangxi government chief sentenced for bribery to death with two-year reprieve; not an execution.",
+      "lat": 22.817, "lon": 108.3669
+    },
+    {
+      "id": 24, "place": "Islamabad", "region": "South Asia", "tag": "OFFICIALS",
+      "headline": "Mecca pact allies hold defence talks",
+      "source": "Al Jazeera via Arya", "reported": "2026-11-27",
+      "url": "https://www.aryanews.com/en/News/120261127233935770/ecca-pact-allies-condemn-heinous-outhi-attacks-on-audi-rabia",
+      "evidence": "Pakistan, Saudi Arabia and Turkiye held Friday SPDC meeting and pledged support for Saudi security. Existing pact signed August 7, not a new pact today.",
+      "lat": 33.6844, "lon": 73.0479
+    },
+    {
+      "id": 25, "place": "Caracas / Baghdad", "region": "Americas", "tag": "REPORTED",
+      "headline": "US urged Venezuela, Iraq to leave OPEC",
+      "source": "Reuters / BNN", "reported": "2026-11-27",
+      "url": "https://www.bnnbloomberg.ca/business/international/2026/11/27/us-pushed-venezuela-iraq-to-consider-leaving-opec-sources-say-reuters-exclusive/",
+      "evidence": "Reuters Friday exclusive cites 10 sources for previously unreported US pressure earlier this year. Neither country has left OPEC; headline reports pressure only.",
+      "lat": 10.4806, "lon": -66.9036
+    },
+    {
+      "id": 26, "place": "Manila", "region": "East Asia", "tag": "REPORTED",
+      "headline": "Sara Duterte rules out resignation",
+      "source": "Reuters", "reported": "2026-11-27",
+      "url": "https://www.devdiscourse.com/article/international/4013219-reuters-world-news-summary",
+      "evidence": "Philippine vice president said Friday she would not resign ahead of impeachment verdict. East Asia is the edition's combined East and Southeast Asia grouping.",
+      "lat": 14.5995, "lon": 120.9842
+    },
+    {
+      "id": 27, "place": "Plateau, Nigeria", "region": "Africa", "tag": "OFFICIALS",
+      "headline": "Police report 17 villagers killed in Plateau",
+      "source": "Reuters", "reported": "2026-11-27",
+      "url": "https://www.devdiscourse.com/article/international/4013219-reuters-world-news-summary",
+      "evidence": "Police statement Friday reports Tafigana attack on Wednesday. Selected news is Friday's reported toll, not an assertion the attack occurred Friday.",
+      "lat": 9.8965, "lon": 8.8583
+    },
+    {
+      "id": 28, "place": "Geneva / global", "region": "Europe", "tag": "OFFICIALS",
+      "headline": "UN: funding cuts close women’s shelters",
+      "source": "Reuters / UNHCR", "reported": "2026-11-27",
+      "url": "https://www.devdiscourse.com/article/international/4013219-reuters-world-news-summary",
+      "evidence": "UN refugee agency said Friday nearly half of shelters for displaced women and girls across over a dozen countries have closed since early 2025 due to funding cuts.",
+      "lat": 46.2044, "lon": 6.1432
+    },
+    {
+      "id": 29, "place": "Schiphol", "region": "Europe", "tag": "OFFICIALS",
+      "headline": "Dutch report seizure of 26 rare turtles",
+      "source": "Reuters / NVWA", "reported": "2026-11-27",
+      "url": "https://www.devdiscourse.com/article/international/4013219-reuters-world-news-summary",
+      "evidence": "NVWA said Friday it had seized 26 critically endangered Vallarta mud turtles at Schiphol the previous week. Friday disclosure is explicitly identified.",
+      "lat": 52.3105, "lon": 4.7683
+    },
+    {
+      "id": 30, "place": "New Delhi", "region": "South Asia", "tag": "REPORTED",
+      "headline": "Sources: Modi to revive women’s quota bill",
+      "source": "Reuters", "reported": "2026-11-27",
+      "url": "https://www.devdiscourse.com/article/international/4013219-reuters-world-news-summary",
+      "evidence": "Friday sources report planned second attempt next week at parliament expansion and accelerating one-third seats reserved for women. Not passage of law.",
+      "lat": 28.6139, "lon": 77.209
+    },
+    {
+      "id": 31, "place": "Bangkok", "region": "East Asia", "tag": "REPORTED",
+      "headline": "Thailand seeks proof of mine river pollution",
+      "source": "Reuters", "reported": "2026-11-27",
+      "url": "https://www.devdiscourse.com/article/international/4013219-reuters-world-news-summary",
+      "evidence": "Friday interview: deputy PM plans evidence by January on Myanmar rare-earth mines polluting downstream rivers. Investigation and stated plan, not a proven individual polluter.",
+      "lat": 13.7563, "lon": 100.5018
+    },
+    {
+      "id": 32, "place": "Sanam, Niger", "region": "Africa", "tag": "OFFICIALS",
+      "headline": "Niger reports 13 soldiers killed in attack",
+      "source": "Reuters / ministry", "reported": "2026-11-27",
+      "url": "https://www.reuters.com/3fec1b0a85a0/world/africa/suspected-militants-kill-13-soldiers-southwest-niger-ministry-says-2026-11-27/",
+      "evidence": "Friday Reuters report of ministry toll: 13 killed, 20 wounded in Thursday attack on National Guard post; Friday report is selected and labelled as such.",
+      "lat": 14.8333, "lon": 3.9167
+    },
+    {
+      "id": 33, "place": "Johannesburg", "region": "Africa", "tag": "REPORTED",
+      "headline": "Court dismisses NHI process challenges",
+      "source": "eNCA", "reported": "2026-11-27",
+      "url": "https://www.enca.com/news/enca-news-bite-mk-party-wins-ethekwini-mayoralty-nhi-court-ruling-and-springboks-face-france",
+      "evidence": "Friday Constitutional Court dismissed BHF and Western Cape challenges to NHI Act public participation process; broader constitutional challenges remain.",
+      "lat": -26.2041, "lon": 28.0473
+    },
+    {
+      "id": 34, "place": "Agartala", "region": "South Asia", "tag": "REPORTED",
+      "headline": "Tripura votes in 16 civic bodies",
+      "source": "Indian Express / PTI", "reported": "2026-11-27",
+      "url": "https://indianexpress.com/article/india/breaking-news-live-updates-27-november-2026-india-punjab-up-assembly-elections-kerala-delimitation-delhi-aqi-today-zakir-naik-tripura-civic-polls-accidents-10980437/",
+      "evidence": "Friday polling began at 07:00 for 16 urban local bodies, including Agartala; 268 seats, 733 candidates. No results claimed.",
+      "lat": 23.8315, "lon": 91.2868
+    },
+    {
+      "id": 35, "place": "Harare", "region": "Africa", "tag": "FORECAST",
+      "headline": "Zimbabwe plans a $1.3bn airport cargo hub",
+      "source": "allAfrica", "reported": "2026-11-27",
+      "url": "https://allafrica.com/stories/202611270160.html",
+      "evidence": "Friday report: proposed phased airport cargo infrastructure project of $1.3 billion, construction expected Q1 2027. Planned, not completed or guaranteed funding.",
+      "lat": -17.8252, "lon": 31.0335
+    },
+    {
+      "id": 36, "place": "Cairo", "region": "Africa", "tag": "REPORTED",
+      "headline": "Driver arrested over fatal Cairo tanker crash",
+      "source": "allAfrica", "reported": "2026-11-27",
+      "url": "https://allafrica.com/stories/202611270160.html",
+      "evidence": "Friday report concerns authorities' arrest of a motorist accused of causing the earlier Warraq tanker crash; the crash itself is not claimed as Friday news.",
+      "lat": 30.0444, "lon": 31.2357
+    },
+    {
+      "id": 37, "place": "Durban", "region": "Africa", "tag": "REPORTED",
+      "headline": "MK’s Phakathi wins eThekwini mayoralty",
+      "source": "eNCA", "reported": "2026-11-27",
+      "url": "https://www.enca.com/news/enca-news-bite-mk-party-wins-ethekwini-mayoralty-nhi-court-ruling-and-springboks-face-france",
+      "evidence": "Friday eNCA bulletin: Mxolisi Phakathi elected eThekwini mayor with 139 votes, defeating DA candidate Haniff Hoosen; ANC did not field a candidate.",
+      "lat": -29.8587, "lon": 31.0218
+    },
+    {
+      "id": 38, "place": "Cape Town", "region": "Africa", "tag": "REPORTED",
+      "headline": "Cape Town unveils new mayoral committee",
+      "source": "eNCA", "reported": "2026-11-27",
+      "url": "https://www.enca.com/news/enca-news-bite-mk-party-wins-ethekwini-mayoralty-nhi-court-ruling-and-springboks-face-france",
+      "evidence": "Friday eNCA bulletin: Mayor Geordin Hill-Lewis unveiled new Mayoral Committee, retaining Xanthea Limberg as deputy and JP Smith in Safety and Security.",
+      "lat": -33.9249, "lon": 18.4241
+    }
+  ]
+}

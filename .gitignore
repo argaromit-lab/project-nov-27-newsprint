@@ -1,2 +1,4 @@
 .env
 .makefun-kit/
+__pycache__/
+*.py[cod]
