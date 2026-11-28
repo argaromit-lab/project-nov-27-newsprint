@@ -28,6 +28,8 @@ BAND_LABELS={"N AMER":"N AMERICA","LAT AMER":"LAT AMERICA"}
 NAMES={"CONFIRMED":"CONFIRMED","OFFICIAL":"OFFICIAL","OFFICIALS":"ON RECORD","REPORTED":"REPORTED","FORECAST":"FORECAST","CLAIM":"CLAIM"}
 SHIFT=-44
 ACTIVE_VARIANT='H3'
+SYMBOLS={'CONFIRMED':'square','OFFICIAL':'diamond','OFFICIALS':'cross','REPORTED':'circle','FORECAST':'strip','CLAIM':'triangle'}
+DEFINITIONS={'CONFIRMED':'2+ outlets','OFFICIAL':'institution','OFFICIALS':'named source','REPORTED':'news report','FORECAST':'expected','CLAIM':'unverified'}
 # Concise factual copy, never a fabricated time series or a quote invented for art.
 ARTICLES={
  5:{"head":["Sudan: rights group","reports 14 killed"],"why":["12 in East Darfur; two in West Kordofan.","Observatory attributes attacks to RSF."],"source":"Anadolu / Observatory","callout":"14","label":"12 DARFUR + 2 KORDOFAN","field":"Conflict"},
@@ -50,7 +52,7 @@ def selected(variant=None):
     variant=variant or ACTIVE_VARIANT
     ledger=load_ledger(ROOT/'stories.json');issue=json.loads((ROOT/'issue.json').read_text(encoding='utf-8'))
     originals={s['id']:s for s in ledger['stories']}
-    briefs=BRIEFS[:10] if variant=='H1' else BRIEFS
+    briefs=BRIEFS[:18] if variant in ('H1','H2') else BRIEFS
     full_ids=[5,1,2,3,4,6,7,8,9,10,11]+[s['source_id'] for s in BRIEFS]
     ids=full_ids[:11+len(briefs)]
     if issue['source_ids']!=full_ids or len(set(ids))!=len(ids):raise ValueError('Selection ledger mismatch')
@@ -61,6 +63,7 @@ def selected(variant=None):
         s['corroboration']=CONFIRMED.get(sid,[])
         s['printed_source']=ARTICLES[sid]['source'] if sid in ARTICLES else next(b['source'] for b in BRIEFS if b['source_id']==sid)
         s['coverage_band']=band(s)
+        s['field']=ARTICLES[sid]['field'] if sid in ARTICLES else next(b['field'] for b in BRIEFS if b['source_id']==sid)
         if issue['coverage_by_source'][str(sid)]!={k:coverage(sid)[k] for k in ('country','band')}:raise ValueError(f'Coverage audit drift: {sid}')
         stories.append(s)
     if len(set(band(s) for s in stories))!=11:raise ValueError('Eleven geographic coverage bands required')
@@ -82,57 +85,57 @@ def text(d,x,y,value,size=26,color=INK,width=1968,owner='page',role='label',bold
 
 def line(d,y,x=40,width=1968,color=RULE):d.line([(x,y),(x+width,y)],color,1)
 
-def shape(d,x,y,tag,color=INK):
-    if tag=='CONFIRMED':
-        d.raw(f'<polyline points="{x+1},{y+11} {x+8},{y+18} {x+22},{y+3}" fill="none" stroke="{color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" data-status-shape="CONFIRMED"/>')
-    elif tag=='OFFICIAL':
-        d.rect(x+2,y+2,20,20,color,extra='data-status-shape="OFFICIAL"')
-    elif tag=='OFFICIALS':
-        d.raw(f'<circle cx="{x+12}" cy="{y+12}" r="10" fill="none" stroke="{color}" stroke-width="2.5" data-status-shape="OFFICIALS"/>')
-    elif tag=='REPORTED':
-        d.raw(f'<polygon points="{x+6},{y} {x+18},{y} {x+24},{y+12} {x+18},{y+24} {x+6},{y+24} {x},{y+12}" fill="{color}" data-status-shape="REPORTED"/>')
-    elif tag=='FORECAST':
-        d.raw(f'<polygon points="{x+12},{y} {x+24},{y+12} {x+12},{y+24} {x},{y+12}" fill="{color}" data-status-shape="FORECAST"/>')
-    elif tag=='CLAIM':
-        d.raw(f'<polygon points="{x+12},{y} {x+24},{y+23} {x},{y+23}" fill="none" stroke="{color}" stroke-width="2.5" data-status-shape="CLAIM"/>')
-    else:raise ValueError(f'Unknown evidence shape: {tag}')
+def shape(d,x,y,tag,color=INK,scale=1):
+    if tag not in SYMBOLS:raise ValueError(f'Unknown evidence shape: {tag}')
+    d.raw(f'<g data-status-shape="{tag}" data-symbol="{SYMBOLS[tag]}" transform="translate({x} {y}) scale({scale})">')
+    if tag=='CONFIRMED':d.rect(2,2,20,20,color)
+    elif tag=='OFFICIAL':d.polygon([(12,0),(24,12),(12,24),(0,12)],color)
+    elif tag=='OFFICIALS':d.raw(f'<path d="M 3 3 L 21 21 M 21 3 L 3 21" stroke="{color}" stroke-width="4" fill="none" stroke-linecap="square"/>')
+    elif tag=='REPORTED':d.circle(12,12,10,color)
+    elif tag=='FORECAST':d.rect(0,9,24,6,color)
+    elif tag=='CLAIM':d.polygon([(12,0),(24,24),(0,24)],color)
+    d.raw('</g>')
 
 def status(d,x,y,w,tag,source,owner,dark=False):
     ink=WHITE if dark else INK
     shape(d,x,y-21,tag,ink)
-    text(d,x+34,y,NAMES[tag],26,ink,width=180,owner=owner,role='status',bold=True)
-    text(d,x+w-2,y,source,26,ink,width=w-220,owner=owner,role='source',anchor='end')
+    label_width=measure(NAMES[tag],26,bold=True)
+    text(d,x+34,y,NAMES[tag],26,ink,width=label_width,owner=owner,role='status',bold=True)
+    text(d,x+w-2,y,source,26,ink,width=w-label_width-44,owner=owner,role='source',anchor='end')
 
-def header(d,stories):
+def header(d,stories,variant):
+    shift=0 if variant=='H1' else -26
     line(d,8,color=INK)
     text(d,40,65,'THE DAY, DRAWN',56,bold=True,width=1000,role='brand')
-    text(d,2008,40,'WORLD NEWS / FRIDAY EDITION',26,width=1050,anchor='end')
-    text(d,2008,70,f'{len(stories)} STORIES · 10 REGIONS + GLOBAL · 11 DRAWN SCENES',26,width=1050,anchor='end',role='edition-count')
+    text(d,2008,40,'FRIDAY EDITION · FOLIO 01 · FREE',28,width=1050,anchor='end',role='folio')
+    fields=len({s['field'] for s in stories})
+    text(d,2008,70,f'{len(stories)} STORIES · 10 REGIONS + GLOBAL · {fields} FIELDS · 11 SCENES',26,width=1180,anchor='end',role='edition-count')
     text(d,38,155,'FRIDAY, 27 NOVEMBER 2026',84,serif=True,bold=True,width=1972,role='date')
-    text(d,40,200,'Match map pins to stories.',26,role='guide')
+    if variant=='H1':text(d,40,200,'Match map pins to stories.',26,role='guide')
+    else:text(d,2008,155,'Match map pins to stories.',26,anchor='end',width=620,role='guide')
     counts=Counter(band(s) for s in stories);x=40
     for name,color in BANDS.items():
         label=f'{BAND_LABELS.get(name,name)} {counts[name]}';w=math.ceil(measure(label,26,bold=True))+18
-        d.rect(x,212,w,34,color)
-        text(d,x+9,240,label,26,WHITE,bold=True,width=w-18,role='region')
+        d.rect(x,212+shift,w,34,color)
+        text(d,x+9,240+shift,label,26,WHITE,bold=True,width=w-18,role='region')
         x+=w+5
     metrics=[('14','Sudan: group toll'),('65 / 130','NZ coalition seats'),('+1.60%','S&P 500 close'),
              ('+4.2%','CSI 300 close'),('2.9%','Tokyo core CPI'),('44–18','AFLW final')]
-    d.rect(40,254,1968,64,NAVY,extra='data-metrics-strip="true"')
+    d.rect(40,254+shift,1968,64,NAVY,extra='data-metrics-strip="true"')
     for i,(number,label) in enumerate(metrics):
         xx=54+i*328
-        text(d,xx,280,number,30,GOLD,bold=True,width=300,role='metric')
-        text(d,xx,312,label,26,WHITE,width=300)
-    d.rect(40,330,1968,34,'#1C252E',extra='data-timeline="independent"')
-    text(d,54,356,'UTC TIMELINE',26,GOLD,width=218,bold=True,role='utc-title')
+        text(d,xx,280+shift,number,30,GOLD,bold=True,width=300,role='metric')
+        text(d,xx,312+shift,label,26,WHITE,width=300)
+    d.rect(40,330+shift,1968,34,'#1C252E',extra='data-timeline="independent"')
+    text(d,54,356+shift,'UTC TIMELINE',26,GOLD,width=218,bold=True,role='utc-title')
     by_source={s['source_id']:s for s in stories}
     events=[('01:00',1,'NZ count','release'),('02:21',9,'Seoul report','publication'),
             ('13:30',3,'Hormuz report','publication'),('18:00',2,'NYSE close','market-close')]
     for index,(clock,sid,label,kind) in enumerate(events):
         xx=292+index*429;story_id=by_source[sid]['id']
-        d.line([(xx-12,334),(xx-12,360)],'#71818B',1)
+        d.line([(xx-12,334+shift),(xx-12,360+shift)],'#71818B',1)
         d.raw(f'<g data-timeline-story="{story_id}" data-source-id="{sid}" data-clock="{clock}" data-event-kind="{kind}">')
-        text(d,xx,356,f'{clock} {label} [{story_id:02d}]',26,WHITE,width=408,bold=True,role='utc')
+        text(d,xx,356+shift,f'{clock} {label} [{story_id:02d}]',26,WHITE,width=408,bold=True,role='utc')
         d.raw('</g>')
 
 def seat_chart(d,x,y,w):
@@ -220,44 +223,79 @@ def scene(d,s,x,y,w,h,variant):
             for xx in [rx+32,rx+103]:d.rect(xx,cy-23,12,46,'#111A1E')
             d.rect(rx+62,cy-21,18,40,GOLD)
 
+def inline_why(d,x,y,width,value,owner,body_size=26,narrow=True):
+    prefix='WHY IT MATTERS';prefix_width=brief_font(26,True).getlength(prefix)/4
+    body_width=(brief_font(body_size).getlength(value)/4 if narrow else measure(value,body_size))
+    if prefix_width+8+body_width>width:raise ValueError(f'Inline WHY cannot fit without shrinking: {value}')
+    text(d,x,y,prefix,26,bold=True,width=prefix_width,owner=owner,role='why-label',narrow=True)
+    text(d,x+prefix_width+8,y,value,body_size,width=width-prefix_width-8,owner=owner,role='why',narrow=narrow)
+
 def leads(d,stories,variant):
+    roomy=variant!='H1';shift=SHIFT-26 if roomy else SHIFT
     for s,(x,w) in zip(stories[:3],[(40,920),(976,508),(1500,508)]):
-        y=418+SHIFT;h=512;owner=f'story-{s["id"]}';a=ARTICLES[s['source_id']]
+        y=418+shift;h=480 if roomy else 512;owner=f'story-{s["id"]}';a=ARTICLES[s['source_id']]
         d.rect(x,y,w,h,PAPER,RULE,extra=f'data-card="{s["id"]}" data-padding="24" data-tier="lead"')
         scene(d,s,x,y,w,200 if s['id']==1 else 220,variant)
         size=72 if s['id']==1 else 48
         for j,value in enumerate(a['head']):
-            text(d,x+30,692+SHIFT+j*(86 if s['id']==1 else 56),value,size,serif=True,bold=True,
-                 width=w-48,owner=owner,role='headline')
-        text(d,x+26,824+SHIFT,'WHY IT MATTERS',26,bold=True,width=w-50,owner=owner,role='why-label')
-        for j,value in enumerate(a['why']):
-            text(d,x+24,856+SHIFT+j*32,value,28 if s['id']==1 else 26,width=w-48,owner=owner,role='why')
-        line(d,898+SHIFT,x+24,w-48)
-        if s['id']==1:status(d,x+24,924+SHIFT,w-48,s['tag'],a['source'],owner)
+            text(d,x+30,692+shift+j*(86 if s['id']==1 else 56),value,size,serif=True,bold=True,
+                  width=w-48,owner=owner,role='headline')
+        if roomy:
+            first_why='S&P +1.60% at close.' if s['source_id']==2 else a['why'][0]
+            inline_why(d,x+26,824+shift,w-50,first_why,owner,28 if s['id']==1 else 26,s['id']!=1)
+            text(d,x+24,856+shift,a['why'][1],28 if s['id']==1 else 26,width=w-48,owner=owner,role='why')
+            line(d,866+shift,x+24,w-48)
+            status(d,x+24,892+shift,w-48,s['tag'],a['source'],owner)
         else:
-            # Full-size source and evidence occupy distinct lines, never scaled to fit.
-            text(d,x+24,791+SHIFT,a['source'],26,MUTED,width=w-48,owner=owner,role='source')
-            shape(d,x+24,903+SHIFT,s['tag']);text(d,x+58,924+SHIFT,NAMES[s['tag']],26,bold=True,width=w-82,owner=owner,role='status')
+            text(d,x+26,824+shift,'WHY IT MATTERS',26,bold=True,width=w-50,owner=owner,role='why-label')
+            for j,value in enumerate(a['why']):
+                text(d,x+24,856+shift+j*32,value,28 if s['id']==1 else 26,width=w-48,owner=owner,role='why')
+            line(d,898+shift,x+24,w-48)
+            if s['id']==1:status(d,x+24,924+shift,w-48,s['tag'],a['source'],owner)
+            else:
+                text(d,x+24,791+shift,a['source'],26,MUTED,width=w-48,owner=owner,role='source')
+                shape(d,x+24,903+shift,s['tag']);text(d,x+58,924+shift,NAMES[s['tag']],26,bold=True,width=w-82,owner=owner,role='status')
 
 def cards(d,stories,variant):
-    width=480
+    width=480;roomy=variant!='H1';shift=SHIFT-26 if roomy else SHIFT
+    compact={3:'Ship, mine unconfirmed.',4:'Pledge lifts stocks.',6:'Calls Putin aggressor.',
+             7:'YoY; 16-month high.',8:'Nifty −277; shares fall.',9:'One stays in the South.',
+             10:'Third straight, 44–18.',11:'Russell +0.507s, FP1.'}
     for i,s in enumerate(stories[3:11]):
-        row,col=divmod(i,4);x=40+col*496;y=946+SHIFT+row*320;h=312
+        row,col=divmod(i,4);x=40+col*496
+        y=(914 if roomy else 946)+shift+row*(288 if roomy else 320);h=280 if roomy else 312
         owner=f'story-{s["id"]}';a=ARTICLES[s['source_id']]
         d.rect(x,y,width,h,PAPER,RULE,extra=f'data-card="{s["id"]}" data-padding="24" data-tier="support"')
         scene(d,s,x,y,width,106,variant)
         for j,value in enumerate(a['head']):
             text(d,x+30,y+151+j*50,value,40,serif=True,bold=True,width=width-54,owner=owner,role='headline')
-        text(d,x+26,y+236,'WHY IT MATTERS',26,bold=True,width=width-50,owner=owner,role='why-label')
-        text(d,x+26,y+268,a['why'][0],26,width=width-50,owner=owner,role='why')
+        if roomy:inline_why(d,x+26,y+236,width-52,compact[s['source_id']],owner)
+        else:
+            text(d,x+26,y+236,'WHY IT MATTERS',26,bold=True,width=width-50,owner=owner,role='why-label')
+            text(d,x+26,y+268,a['why'][0],26,width=width-50,owner=owner,role='why')
         # The source and the word/shape key have one fixed slot across every card.
-        status(d,x+24,y+302,width-48,s['tag'],a['source'],owner)
+        status(d,x+24,y+(270 if roomy else 302),width-48,s['tag'],a['source'],owner)
 
-def world_map(d,stories):
-    x,y,w,h=40,1590+SHIFT,480,418
+def evidence_key(d,stories,variant):
+    roomy=variant!='H1';title_y=1452 if roomy else 1577;first_y=1490 if roomy else 1614
+    text(d,64,title_y,'STATUS / STORIES',28,bold=True,width=432,role='legend-title')
+    line(d,title_y+10,64,432)
+    counts=Counter(s['tag'] for s in stories)
+    for i,tag in enumerate(NAMES):
+        yy=first_y+i*(38 if roomy else 34)
+        d.raw(f'<g data-legend-row="{tag}" data-count="{counts[tag]}">')
+        shape(d,64,yy-22,tag)
+        text(d,100,yy,NAMES[tag],28,bold=True,narrow=True,width=194,role='legend')
+        text(d,334,yy,str(counts[tag]),28,bold=True,narrow=True,width=36,anchor='end',role='legend-count')
+        text(d,496,yy,DEFINITIONS[tag],28,narrow=True,width=148,anchor='end',role='legend-definition')
+        if roomy:line(d,yy+10,64,432)
+        d.raw('</g>')
+
+def world_map(d,stories,variant):
+    roomy=variant!='H1'
+    x,y,w,h=40,1712 if roomy else 1802,480,242 if roomy else 166
     d.rect(x,y,w,h,NAVY,extra='data-map="world"')
-    text(d,x+20,y+33,'11 PINS = DRAWN STORIES',26,GOLD,bold=True,width=w-40)
-    left,top,mw,mh=x+24,y+49,w-48,296
+    left,top,mw,mh=x+24,y+6,w-48,196 if roomy else 120
     d.rect(left,top,mw,mh,'none',extra='data-map-frame="true"')
     project=lambda lon,lat:(left+(lon+180)/360*mw,top+(80-lat)/140*mh)
     coasts=[[(-168,68),(-115,70),(-60,52),(-78,14),(-104,24),(-126,51)],
@@ -285,8 +323,7 @@ def world_map(d,stories):
         d.circle(px,py,radius,BANDS[band(s)],WHITE,1)
         text(d,px,py+10,str(s['id']),28,WHITE,bold=True,anchor='middle',width=38,owner=f'pin-{s["id"]}',role='pin')
         d.raw('</g>')
-    text(d,x+20,y+374,'Pins nudged; lines meet locations.',26,WHITE,width=w-40)
-    text(d,x+20,y+406,f'Schematic. Briefs 12–{len(stories)} at right.',26,WHITE,width=w-40)
+    text(d,x+24,1944 if roomy else 1960,'SCHEMATIC · PINS NUDGED',28,WHITE,width=w-48,role='map-caption',narrow=True)
 
 @lru_cache(maxsize=2)
 def brief_font(size,bold=False):
@@ -295,51 +332,54 @@ def brief_font(size,bold=False):
     if not path.is_file():raise ValueError('The development renderer requires the actual Arial Narrow font: '+str(path))
     return ImageFont.truetype(str(path),size*4)
 
-def validate_brief(brief,tag,width,number=12):
+def validate_brief(brief,tag,width,number=12,why_size=28):
     for key in ('head','why','source','source_full','field'):
         if not isinstance(brief.get(key),str) or not brief[key].strip():
             raise ValueError(f'Missing brief {key}: {number}')
     if tag not in NAMES:raise ValueError(f'Unknown brief evidence word: {tag}')
-    label=f'{number:02d} {NAMES[tag]}: {brief["head"]}'
+    scope=' · GLOBAL' if coverage(brief['source_id'])['band']=='GLOBAL' else ''
+    label=f'{number:02d} {NAMES[tag]}{scope}: {brief["head"]}'
     why='WHY IT MATTERS '+brief['why'].rstrip('.')+' · '+brief['source']
-    for value,size,bold in [(label,28,True),(why,26,False)]:
-        if brief_font(size,bold).getlength(value)/4>width:
+    for value,size,bold,available in [(label,28,True,width-24),(why,why_size,False,width)]:
+        if brief_font(size,bold).getlength(value)/4>available:
             raise ValueError(f'Brief cannot fit without cutting meaning or reducing type: {value}')
     return label,why
 
 def briefs(d,stories,variant):
+    roomy=variant!='H1'
     count=len(stories)-11;columns=2 if count<=10 else 3;rows=math.ceil(count/columns)
     pitch=1480/columns;width=pitch-16
-    text(d,544,1577,f'{count} MORE REPORTS · AJ = AL JAZEERA · UN = UN NEWS · AA = allAfrica',26,bold=True,width=1464,role='brief-guide')
+    text(d,544,1452 if roomy else 1577,f'{count} MORE REPORTS · AJ = AL JAZEERA · UN = UN NEWS · AA = allAfrica',28,bold=True,width=1464,role='brief-guide')
     for i,(s,b) in enumerate(zip(stories[11:],BRIEFS)):
-        col,row=divmod(i,rows);x=544+col*pitch;yy=1614+row*63;owner=f'story-{s["id"]}'
-        label,why=validate_brief(b,s['tag'],width,s['id'])
-        text(d,x,yy,label,28,bold=True,width=width,owner=owner,role='brief',narrow=True)
-        text(d,x,yy+31,why,26,width=width,owner=owner,role='why',narrow=True)
+        col,row=divmod(i,rows);x=544+col*pitch;yy=(1490 if roomy else 1614)+row*(70 if roomy else 63);owner=f'story-{s["id"]}'
+        label,why=validate_brief(b,s['tag'],width,s['id'],28 if roomy else 26)
+        d.raw(f'<g data-brief-entry="{s["id"]}" data-source-id="{s["source_id"]}">')
+        shape(d,x,yy-22,s['tag'],scale=.75)
+        text(d,x+24,yy,label,28,bold=True,width=width-24,owner=owner,role='brief',narrow=True)
+        text(d,x,yy+(34 if roomy else 31),why,28 if roomy else 26,width=width,owner=owner,role='why',narrow=True)
         d.raw('<title>'+escape(b['source_full']+' | '+NAMES[s['tag']]+' | '+b['field'])+'</title>')
+        d.raw('</g>')
 
-def footer(d):
-    line(d,1970,color=INK)
-    for i,tag in enumerate(['CONFIRMED','OFFICIAL','OFFICIALS','REPORTED','FORECAST','CLAIM']):
-        x=52+i*326;shape(d,x,1978,tag)
-        label='CONFIRMED 2+' if tag=='CONFIRMED' else NAMES[tag]
-        text(d,x+34,2000,label,26,bold=True,width=290,role='legend')
-    text(d,40,2036,'DATE CHECK: 27 NOV only. Excludes 26 NOV Kuwait, Brussels, storm, Khasab; later vote results. Older incidents = Friday reports.',26)
+def footer(d,variant):
+    line(d,1970 if variant=='H1' else 1964,color=INK)
+    text(d,40,2000,'DATE CHECK: 27 NOV reports only. Older incidents are labelled. Excludes 26 NOV Kuwait, Brussels, storm and Khasab.',28,narrow=True,role='date-check')
+    text(d,40,2036,'KEY: counts are stories. CONFIRMED = 2+ independent publishers. YoY = year on year. FP1 = first practice. No later vote results.',28,narrow=True,role='date-check')
 
 def html(variant):
     issue,stories=selected(variant);d=Cover();d.rect(0,0,2048,2048,PAPER)
-    evidence=[{k:s[k] for k in ('id','source_id','source','printed_source','tag','original_tag','reported','lat','lon','url','country','coverage_band','corroboration')} for s in stories]
+    evidence=[{k:s[k] for k in ('id','source_id','source','printed_source','tag','original_tag','reported','lat','lon','url','country','coverage_band','corroboration','field')} for s in stories]
     d.raw('<metadata id="edition-evidence" data-evidence="'+escape(json.dumps(evidence),quote=True)+'"/>')
     expected={str(s['id']):band(s) for s in stories}
     d.raw('<metadata id="coverage-evidence" data-coverage="'+escape(json.dumps(expected),quote=True)+'"/>')
     d.raw('<metadata id="country-evidence" data-countries="'+escape(json.dumps(COUNTRY_BANDS),quote=True)+'"/>')
-    header(d,stories);leads(d,stories,variant);cards(d,stories,variant);world_map(d,stories);briefs(d,stories,variant);footer(d)
+    header(d,stories,variant);leads(d,stories,variant);cards(d,stories,variant);evidence_key(d,stories,variant);world_map(d,stories,variant);briefs(d,stories,variant);footer(d,variant)
     svg='<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048" role="img" aria-labelledby="edition-title" data-variant="'+variant+'" data-stories="'+str(len(stories))+'">'
     svg+='<title id="edition-title">'+escape(issue['title'])+'</title>'+''.join(d.parts)+'</svg>'
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>'+escape(issue['title'])+'</title><style>html,body{margin:0;width:2048px;height:2048px;background:#F7F3EB}svg{display:block}</style></head><body>'+svg+'</body></html>'
 
 AUDIT=r'''() => {
  const errors=[];
+ const variant=document.querySelector('svg').dataset.variant;
  const texts=[...document.querySelectorAll('.audit-text')].map(el=>{const b=el.getBoundingClientRect();return {
    id:el.id,text:el.textContent,owner:el.dataset.owner,role:el.dataset.role,size:+el.getAttribute('font-size'),family:el.getAttribute('font-family'),
   box:{x:b.x,y:b.y,w:b.width,h:b.height},allowed:el.dataset.bounds.split(',').map(Number)};});
@@ -418,8 +458,10 @@ AUDIT=r'''() => {
    if(owned.some(t=>t.family!=='Arial Narrow')||!owned.some(t=>t.role==='brief'&&t.size>=28))errors.push({kind:'brief-font-mismatch',id:s.id});
    if(s.source_id===12&&!owned.some(t=>t.role==='brief'&&t.text.includes('Students pick chemist')))errors.push({kind:'brief-actor-mismatch',id:s.id});
    if(s.source_id===32&&!owned.some(t=>t.role==='why'&&t.text.includes('Thursday attack')))errors.push({kind:'brief-event-day-mismatch',id:s.id});
-   if(s.source_id===27&&!owned.some(t=>t.role==='why'&&t.text.includes('Wednesday attack')))errors.push({kind:'brief-event-day-mismatch',id:s.id});
-   if(s.source_id===26&&!owned.some(t=>t.role==='brief'&&t.text.includes('won’t resign')))errors.push({kind:'brief-claim-mismatch',id:s.id});
+    if(s.source_id===27&&!owned.some(t=>t.role==='why'&&t.text.includes('Wed. attack')))errors.push({kind:'brief-event-day-mismatch',id:s.id});
+    if(s.source_id===26&&!owned.some(t=>t.role==='brief'&&t.text.includes('won’t quit')))errors.push({kind:'brief-claim-mismatch',id:s.id});
+    if(s.source_id===31&&!owned.some(t=>t.role==='brief'&&t.text.includes('probe')))errors.push({kind:'brief-claim-mismatch',id:s.id});
+    if(s.source_id===33&&!owned.some(t=>t.role==='why'&&t.text.includes('Process suits only')))errors.push({kind:'brief-claim-mismatch',id:s.id});
   }
  if(!texts.some(t=>t.role==='date'&&t.text==='FRIDAY, 27 NOVEMBER 2026'))errors.push({kind:'date-missing'});
  for(const clock of ['01:00','02:21','13:30','18:00'])if(!texts.some(t=>t.role==='utc'&&t.text.startsWith(clock)))errors.push({kind:'utc-clock-missing',clock});
@@ -451,27 +493,54 @@ AUDIT=r'''() => {
   if(!texts.some(t=>t.text.includes('SUDAN · SUBSAHARA')))errors.push({kind:'explicit-sudan-band-missing'});
   if(texts.some(t=>t.text==='‘FRIEND’'))errors.push({kind:'unexplained-kyiv-callout'});
   const shapeElements=[...document.querySelectorAll('[data-status-shape]')];
-  const shapeSignature=e=>{const kind=e.dataset.statusShape,tag=e.tagName.toLowerCase(),fill=e.getAttribute('fill'),points=e.getAttribute('points');return {kind,tag,fill,points:points?points.trim().split(/\s+/).length:0}};
-   const byKind=Object.fromEntries(shapeElements.map(e=>[e.dataset.statusShape,shapeSignature(e)]));
-   const expectedShapes={CONFIRMED:['polyline',3,'none'],OFFICIAL:['rect',0,null],OFFICIALS:['circle',0,'none'],REPORTED:['polygon',6,null],FORECAST:['polygon',4,null],CLAIM:['polygon',3,'none']};
-   if(Object.keys(byKind).length!==6||shapeElements.some(el=>{const s=shapeSignature(el),want=expectedShapes[s.kind];return !want||s.tag!==want[0]||s.points!==want[1]||(want[2]&&s.fill!==want[2]);}))errors.push({kind:'status-shapes-not-unique'});
+   const expectedSymbols={CONFIRMED:'square',OFFICIAL:'diamond',OFFICIALS:'cross',REPORTED:'circle',FORECAST:'strip',CLAIM:'triangle'};
+   const expectedSignatures={CONFIRMED:'rect:20:20',OFFICIAL:'polygon:4',OFFICIALS:'path:2:2:4',REPORTED:'circle:10',FORECAST:'rect:24:6',CLAIM:'polygon:3'};
+   const shapeSignature=el=>{const e=el.firstElementChild;if(!e)return 'empty';const tag=e.tagName.toLowerCase();
+    if(tag==='rect')return `rect:${e.getAttribute('width')*1}:${e.getAttribute('height')*1}`;
+    if(tag==='circle')return `circle:${e.getAttribute('r')*1}`;
+    if(tag==='polygon')return `polygon:${e.getAttribute('points').trim().split(/\s+/).length}`;
+    if(tag==='path'){const d=e.getAttribute('d');return `path:${(d.match(/\bM\b/g)||[]).length}:${(d.match(/\bL\b/g)||[]).length}:${e.getAttribute('stroke-width')*1}`;}
+    return tag;};
+   if(new Set(shapeElements.map(e=>e.dataset.statusShape)).size!==6||shapeElements.some(e=>e.children.length!==1||e.dataset.symbol!==expectedSymbols[e.dataset.statusShape]||shapeSignature(e)!==expectedSignatures[e.dataset.statusShape]))errors.push({kind:'status-shapes-not-unique'});
+   for(const g of shapeElements){const e=g.firstElementChild;if(!e)continue;const style=getComputedStyle(e),paint=(e.tagName.toLowerCase()==='path'?style.stroke:style.fill).replace(/\s/g,'');
+    if(!['rgb(22,22,22)','rgb(255,255,255)'].includes(paint))errors.push({kind:'status-color-conflict',status:g.dataset.statusShape,color:paint});
+   }
    for(const c of cards){const b=c.getBoundingClientRect(),s=evidence.find(e=>e.id===+c.dataset.card);
     const owned=shapeElements.filter(el=>{const r=el.getBoundingClientRect();return r.x>=b.x&&r.right<=b.right&&r.y>=b.y&&r.bottom<=b.bottom;});
     if(owned.length!==1||owned[0].dataset.statusShape!==s.tag)errors.push({kind:'status-shape-missing',id:s.id});
    }
-  if(texts.filter(t=>t.role==='legend').length!==6||!texts.some(t=>t.role==='legend'&&t.text==='ON RECORD'))errors.push({kind:'status-legend-incomplete'});
+   const rows=[...document.querySelectorAll('[data-legend-row]')],statusCounts={};
+   for(const s of evidence)statusCounts[s.tag]=(statusCounts[s.tag]||0)+1;
+   const names={CONFIRMED:'CONFIRMED',OFFICIAL:'OFFICIAL',OFFICIALS:'ON RECORD',REPORTED:'REPORTED',FORECAST:'FORECAST',CLAIM:'CLAIM'};
+   if(rows.length!==6||new Set(rows.map(e=>e.dataset.legendRow)).size!==6||Object.keys(names).some(tag=>!rows.some(r=>r.dataset.legendRow===tag&&r.querySelector('[data-role=legend]')?.textContent===names[tag]&&r.querySelector('[data-role=legend-definition]'))))errors.push({kind:'status-legend-incomplete'});
+   const legendCounts={};
+   for(const r of rows){const tag=r.dataset.legendRow,n=Number(r.querySelector('[data-role=legend-count]')?.textContent);legendCounts[tag]=n;
+    if(n!==(statusCounts[tag]||0)||Number(r.dataset.count)!==n)errors.push({kind:'legend-count-mismatch',status:tag,printed:n,actual:statusCounts[tag]||0});
+   }
+   if(Object.values(legendCounts).reduce((a,b)=>a+b,0)!==expectedCount)errors.push({kind:'legend-count-mismatch'});
+   for(const s of evidence.filter(s=>s.id>11)){
+    const entry=document.querySelector(`[data-brief-entry="${s.id}"]`),marks=entry?[...entry.querySelectorAll('[data-status-shape]')]:[];
+    if(marks.length!==1||marks[0].dataset.statusShape!==s.tag)errors.push({kind:'status-shape-missing',id:s.id});
+   }
   for(const s of evidence.filter(s=>[16,17,28].includes(s.source_id))){
    const owned=texts.filter(t=>t.owner===`story-${s.id}`);
-   if(!owned.some(t=>t.role==='why'&&t.text.includes('GLOBAL')))errors.push({kind:'global-tag-missing',id:s.id});
+    if(!owned.some(t=>t.role==='brief'&&t.text.includes(' · GLOBAL:')))errors.push({kind:'global-tag-missing',id:s.id});
   }
   if(!texts.some(t=>t.role==='guide'&&t.text==='Match map pins to stories.'))errors.push({kind:'reading-guide-missing'});
-   if(!texts.some(t=>t.role==='edition-count'&&t.text.startsWith(expectedCount+' STORIES')&&t.text.includes('11 DRAWN SCENES')))errors.push({kind:'edition-claim-mismatch'});
- if(texts.some(t=>/OPEQ|LISSAIL|LUSSAIL|FIELDS|Numbers navigate/.test(t.text)))errors.push({kind:'misleading-label'});
+    if(!texts.some(t=>t.role==='edition-count'&&t.text.startsWith(expectedCount+' STORIES')&&t.text.includes('11 SCENES')))errors.push({kind:'edition-claim-mismatch'});
+   const fieldCount=new Set(evidence.map(s=>s.field)).size;
+   if(evidence.some(s=>!s.field)||!texts.some(t=>t.role==='edition-count'&&t.text.includes(fieldCount+' FIELDS')))errors.push({kind:'field-count-mismatch'});
+   if(!texts.some(t=>t.role==='folio'&&t.text.includes('FOLIO 01')&&t.text.includes('FREE')))errors.push({kind:'folio-missing'});
+   const lower=texts.filter(t=>['brief','brief-guide','legend','legend-count','legend-definition','legend-title','date-check','map-caption','pin'].includes(t.role)||(t.role==='why'&&Number(t.owner.split('-')[1])>11));
+   if(variant!=='H1'&&lower.some(t=>t.size<28))errors.push({kind:'lower-font-floor'});
+   if(texts.filter(t=>t.role==='date-check').length!==2)errors.push({kind:'date-check-missing'});
+  if(texts.some(t=>/OPEQ|LISSAIL|LUSSAIL|Numbers navigate/.test(t.text)))errors.push({kind:'misleading-label'});
  return {pass:errors.length===0,errors,texts,textCount:texts.length,storyCount:evidence.length,cardCount:cards.length,
  markerCount:markers.length,minimumFinalFont:Math.min(...texts.map(t=>t.size))/2,leadRatio:ratio,minimumImageHeadlineGap,
  regionCount:regions.length,regionCounts:actualCounts,briefCount:texts.filter(t=>t.role==='brief').length,
   timelineLinks:links.length,tollUnits:units.length,seatCount:seats.length,coalitionSeats:seats.filter(e=>e.dataset.coalition==='true').length,
-  minimumFinalBriefFont:Math.min(...texts.filter(t=>t.role==='brief').map(t=>t.size))/2};
+   minimumFinalBriefFont:Math.min(...texts.filter(t=>t.role==='brief').map(t=>t.size))/2,
+   minimumFinalLowerFont:Math.min(...lower.map(t=>t.size))/2,fieldCount,statusCounts,legendCounts,legendRows:rows.length,statusShapes:shapeElements.length};
 }'''
 
 def render(name,variant,output):
@@ -501,7 +570,8 @@ def render(name,variant,output):
       'regionCounts':reports[0]['regionCounts'],'timelineLinks':reports[0]['timelineLinks'],'tollUnits':reports[0]['tollUnits']}
     result['minimumImageHeadlineGap']=reports[0]['minimumImageHeadlineGap']
     result.update(seatCount=reports[0]['seatCount'],coalitionSeats=reports[0]['coalitionSeats'],
-                  minimumFinalBriefFont=reports[0]['minimumFinalBriefFont'])
+                  minimumFinalBriefFont=reports[0]['minimumFinalBriefFont'],minimumFinalLowerFont=reports[0]['minimumFinalLowerFont'],
+                  fields=reports[0]['fieldCount'],statusCounts=reports[0]['statusCounts'],legendCounts=reports[0]['legendCounts'],legendRows=reports[0]['legendRows'],statusShapes=reports[0]['statusShapes'])
     with zipfile.ZipFile(work/'candidate-source.zip','w',zipfile.ZIP_DEFLATED) as archive:
         for name in ['build_cover.py','editorial_data.py','make_artwork.py','cartography.py','stories.json','issue.json']:archive.write(ROOT/name,name)
     (work/'result.json').write_text(json.dumps(result,indent=2),encoding='utf-8');print(json.dumps(result,indent=2));return result

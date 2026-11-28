@@ -56,21 +56,23 @@ BRIEFS=[
   {'source_id':12,'head':'Students pick chemist','why':'Serbia · Dec. 27 vote.','source':'AJ','source_full':'Al Jazeera','field':'Elections'},
   {'source_id':13,'head':'AI shopping warning','why':'Check advice.','source':'ACCC','source_full':'ACCC','field':'Consumer affairs'},
   {'source_id':14,'head':'Taiwan GDP +13.28%','why':'AI-led forecast.','source':'Reuters','source_full':'Reuters','field':'Economy'},
-  {'source_id':15,'head':'Germany €556bn budget','why':'2027 spend.','source':'DW','source_full':'DW / Reuters','field':'Fiscal policy'},
-  {'source_id':16,'head':'OPEC+ Q1 output','why':'GLOBAL · Q1 hold.','source':'Reuters','source_full':'Reuters','field':'Energy'},
-  {'source_id':18,'head':'Costa Rica bars UN envoy','why':'Rights appeal.','source':'UN','source_full':'UN News','field':'Human rights'},
+  {'source_id':15,'head':'Germany OKs €556bn','why':'2027 budget.','source':'DW','source_full':'DW / Reuters','field':'Fiscal policy'},
+  {'source_id':16,'head':'OPEC+ hold','why':'Q1 outlook.','source':'Reuters','source_full':'Reuters','field':'Energy'},
+  {'source_id':18,'head':'Costa Rica bars envoy','why':'UN rights appeal.','source':'UN','source_full':'UN News','field':'Human rights'},
   {'source_id':19,'head':'Sources: USAF breach','why':'Cloud intrusion.','source':'Reuters','source_full':'Reuters','field':'Cybersecurity'},
-  {'source_id':26,'head':'Philippine VP won’t resign','why':'Verdict pending.','source':'Reuters','source_full':'Reuters','field':'Politics'},
+  {'source_id':26,'head':'Philippine VP won’t quit','why':'Verdict pending.','source':'Reuters','source_full':'Reuters','field':'Politics'},
   {'source_id':32,'head':'Niger: 13 troops die','why':'Thursday attack.','source':'Reuters','source_full':'Reuters / ministry','field':'Conflict'},
   {'source_id':36,'head':'Cairo crash: arrest','why':'Earlier crash.','source':'AA','source_full':'allAfrica','field':'Justice'},
-  {'source_id':17,'head':'16 hunger hotspots','why':'GLOBAL · Food risk.','source':'UN','source_full':'UN News / FAO-WFP','field':'Food security'},
-  {'source_id':20,'head':'Spain vote campaign ends','why':'Sunday vote.','source':'Reuters','source_full':'Reuters','field':'Elections'},
+  {'source_id':17,'head':'Hunger risk','why':'16 hotspots.','source':'UN','source_full':'UN News / FAO-WFP','field':'Food security'},
+  {'source_id':20,'head':'Spain campaign ends','why':'Sunday vote.','source':'Reuters','source_full':'Reuters','field':'Elections'},
   {'source_id':21,'head':'Taiwan rallies end','why':'Saturday vote.','source':'Reuters','source_full':'Reuters','field':'Elections'},
   {'source_id':22,'head':'Poland AI deal','why':'$300m.','source':'Reuters','source_full':'Reuters','field':'Defence technology'},
-  {'source_id':27,'head':'Nigeria: 17 killed','why':'Wednesday attack.','source':'Reuters','source_full':'Reuters / police','field':'Conflict'},
-  {'source_id':28,'head':'UN shelters close','why':'GLOBAL · Aid cuts.','source':'UN','source_full':'Reuters / UNHCR','field':'Humanitarian aid'},
-  {'source_id':29,'head':'Dutch seize 26 rare turtles','why':'Last week.','source':'NVWA','source_full':'Reuters / NVWA','field':'Conservation'},
-  {'source_id':35,'head':'Zimbabwe cargo plan','why':'$1.3bn hub.','source':'AA','source_full':'allAfrica','field':'Infrastructure'}
+  {'source_id':27,'head':'Nigeria: 17 killed','why':'Wed. attack.','source':'Reuters','source_full':'Reuters / police','field':'Conflict'},
+  {'source_id':28,'head':'Shelters shut','why':'UN aid cuts.','source':'UNHCR','source_full':'Reuters / UNHCR','field':'Humanitarian aid'},
+  {'source_id':29,'head':'Dutch seize 26 turtles','why':'Rare; last week.','source':'NVWA','source_full':'Reuters / NVWA','field':'Conservation'},
+  {'source_id':35,'head':'Zimbabwe cargo plan','why':'$1.3bn hub.','source':'AA','source_full':'allAfrica','field':'Infrastructure'},
+  {'source_id':31,'head':'Thai mine probe','why':'River pollution.','source':'Reuters','source_full':'Reuters','field':'Environment'},
+  {'source_id':33,'head':'SA health-law case win','why':'Process suits only.','source':'eNCA','source_full':'eNCA','field':'Public health'}
 ]
 
 def coverage(source_id):
