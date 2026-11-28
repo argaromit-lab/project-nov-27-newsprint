@@ -249,7 +249,8 @@ def scene(d,s,x,y,w,h,variant):
     sid=s['source_id'];a=ARTICLES[sid];owner=f'story-{s["id"]}'
     bg='#0B3B2E' if sid in (1,9,10) else NAVY
     d.rect(x,y,w,h,bg,extra=f'data-art="{s["id"]}"')
-    label=f'{s["id"]:02d}  '+('SUDAN · SUBSAHARA' if sid==5 else s['place'].upper())
+    place_label='Lusail, Qatar' if sid==11 else s['place'].upper()
+    label=f'{s["id"]:02d}  '+('SUDAN · SUBSAHARA' if sid==5 else place_label)
     if sid==3:
         label=f'{s["id"]:02d}  2 OUTLETS · CLAIM' if variant=='H7' else f'{s["id"]:02d}  UNCONFIRMED / HORMUZ'
         d.rect(x,y,w,40,INK,extra='data-claim-rail="true"')
@@ -264,8 +265,8 @@ def scene(d,s,x,y,w,h,variant):
             else:xx,yy=x+736+(n-12)*42,y+88;group='Kordofan'
             d.rect(xx,yy,28,28,GOLD if n<12 else WHITE,
                    extra=f'data-death-unit="{n+1}" data-group="{group}"')
-        text(d,x+394,y+194,'12 E. DARFUR',26,WHITE,width=240,bold=True,owner=owner)
-        text(d,x+666,y+194,'2 W. KORDOFAN',26,WHITE,width=230,bold=True,owner=owner)
+        text(d,x+394,y+194,'12 E. Darfur',26,WHITE,width=240,bold=True,owner=owner)
+        text(d,x+666,y+194,'2 W. Kordofan',26,WHITE,width=230,bold=True,owner=owner)
     elif sid==1:
         seat_chart(d,x+8,y+5,w-16)
         text(d,x+24,y+128,'65 / 130',46,GOLD,bold=True,width=205,owner=owner,role='callout')
@@ -441,7 +442,7 @@ def repair_lines(s,b,width=504):
     for j,value in enumerate(wrap_fixed(head,40,width,True)):
         lines.append((value,40,True,0,'brief' if j==0 else 'brief-continuation'))
     context=b['why'] if b['why'] in {'Thu.','Wed.','Sun.','Sat.'} else b['why'].rstrip('.')
-    prefix=f'{count}·{tag}'
+    prefix=evidence_prefix(count,tag)
     if sid==33:prefix=f'{s["id"]:02d} / '+prefix
     if sid in {12,18,29,33}:
         for value in wrap_fixed(context,34,width):lines.append((value,34,False,0,'why'))
@@ -452,13 +453,17 @@ def repair_lines(s,b,width=504):
         for j,value in enumerate(wrap_fixed(meta,34,width-34)):
             lines.append((value,34,False,34,'brief-status' if j==0 else 'brief-source'))
     elif sid==15:
-        lines.append(('1·OFFICIAL',34,False,34,'brief-status'))
+        lines.append((evidence_prefix(s['publisher_count'],s['tag']),34,False,34,'brief-status'))
         lines.append((context+'; '+b['source'],34,False,0,'why'))
     else:
         value=prefix+(';' + context if context else '')+'; '+b['source']
         for j,part in enumerate(wrap_fixed(value,34,width-34)):
             lines.append((part,34,False,34,'why' if j==0 else 'brief-source'))
     return lines
+
+def evidence_prefix(count,tag):
+    """One readable publisher-count/status format for every H7 brief."""
+    return f'{count}-{NAMES.get(tag,tag)}'
 
 def block_height(lines):
     return sum(46 if size==40 else 40 for value,size,bold,indent,role in lines)+5
@@ -896,14 +901,28 @@ AUDIT=r'''() => {
     if(!Array.isArray(s.publishers)||new Set(s.publishers).size!==s.publisher_count||s.publisher_count<1)errors.push({kind:'publisher-count-mismatch',id:s.id});
     const owned=texts.filter(t=>t.owner===`story-${s.id}`);
     if(s.id<=11&&!owned.some(t=>t.role==='source'&&t.text.startsWith(s.publisher_count+' · ')))errors.push({kind:'publisher-count-missing',id:s.id});
-    if(s.id>11&&!owned.some(t=>['why','brief-status'].includes(t.role)&&new RegExp('(?:^|/ )'+s.publisher_count+'(?:\\s*·\\s*| OUTLETS · )'+names[s.tag]).test(t.text)))errors.push({kind:'publisher-count-missing',id:s.id});
+     if(s.id>11&&!owned.some(t=>['why','brief-status'].includes(t.role)&&new RegExp('(?:^|/ )'+s.publisher_count+'(?:-|\\s*·\\s*| OUTLETS · )'+names[s.tag]).test(t.text)))errors.push({kind:'publisher-count-missing',id:s.id});
     if(s.id>11&&owned.some(t=>t.family!=='Arial'||((t.role==='brief'||t.role==='brief-continuation')?t.size<40:t.size<34)))errors.push({kind:'repair-font-floor',id:s.id});
    }
    const costa=evidence.find(s=>s.source_id===18),turtle=evidence.find(s=>s.source_id===29);
    if(!texts.some(t=>t.owner===`story-${costa.id}`&&t.text==='COSTA RICA · LAT AMERICA'))errors.push({kind:'costa-band-missing'});
    if(!texts.some(t=>t.owner===`story-${turtle.id}`&&t.text==='Reported 27 Nov; seizure earlier'))errors.push({kind:'turtle-date-missing'});
-    if(!texts.some(t=>t.text==='DATE CHECK · 27 NOV 2026')||!texts.some(t=>t.text.includes('EXCL 26 NOV: KUWAIT'))||texts.some(t=>t.text==='Prior.'))errors.push({kind:'report-date-rule-missing'});
-     if(!texts.some(t=>t.owner==='story-4'&&t.text.includes('2 OUTLETS · CLAIM'))||!texts.some(t=>t.owner==='story-15'&&t.text==='1·OFFICIAL'))errors.push({kind:'two-axis-example-missing'});
+     if(!texts.some(t=>t.text==='DATE CHECK · 27 NOV 2026')||!texts.some(t=>t.text.includes('EXCL 26 NOV: KUWAIT'))||texts.some(t=>t.text==='Prior.'))errors.push({kind:'report-date-rule-missing'});
+     if(!texts.some(t=>t.owner==='story-4'&&t.text.includes('2 OUTLETS · CLAIM'))||!texts.some(t=>t.owner==='story-15'&&t.text==='1-OFFICIAL'))errors.push({kind:'two-axis-example-missing'});
+     const exactCopy=[
+      ['story-11','scene-label','11  Lusail, Qatar'],
+      ['story-1','label','12 E. Darfur'],
+      ['story-1','label','2 W. Kordofan'],
+      ['story-12','brief-status','2-CONFIRMED; Al Jazeera /'],
+      ['story-28','why','Reported 27 Nov; seizure earlier']
+     ];
+     for(const [owner,role,value] of exactCopy)if(!texts.some(t=>t.owner===owner&&t.role===role&&t.text.includes(value)))
+      errors.push({kind:'story-copy-mismatch',owner,role,value});
+     for(const s of evidence.filter(s=>s.id>11)){
+      const prefix=`${s.publisher_count}-${names[s.tag]}`;
+      const owned=texts.filter(t=>t.owner===`story-${s.id}`&&['why','brief-status'].includes(t.role));
+      if(!owned.some(t=>t.text.includes(prefix)))errors.push({kind:'brief-status-format-mismatch',id:s.id,prefix});
+     }
     const statusDiscrepancies=[],publisherDiscrepancies=[];
     const categoryPattern='CONFIRMED|OFFICIAL|ON RECORD|REPORTED|FORECAST|CLAIM';
     for(const s of evidence){
@@ -916,7 +935,7 @@ AUDIT=r'''() => {
       printedWords=owned.filter(t=>t.role==='status').map(t=>t.text);
      }else{
       const meta=owned.filter(t=>['why','brief-status','brief-source'].includes(t.role)).map(t=>t.text).join(' ');
-      const matches=[...meta.matchAll(new RegExp('(?:^|/\\s*|\\s)(\\d+)\\s*(?:·|OUTLETS\\s*·)','g'))];
+       const matches=[...meta.matchAll(new RegExp('(?:^|/\\s*|\\s)(\\d+)\\s*(?:-|·|OUTLETS\\s*·)','g'))];
       if(matches.length===1)printedCount=+matches[0][1];
       printedWords=[...meta.matchAll(new RegExp('\\b('+categoryPattern+')\\b','g'))].map(m=>m[1]);
      }

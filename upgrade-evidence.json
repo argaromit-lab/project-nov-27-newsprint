@@ -77,6 +77,20 @@
   "preexisting_work":"make_artwork.py, cartography.py and opencode-images/ preserved; used helper AST parity with committed source verified",
   "local_evidence_directory":".makefun-kit/cycle18/",
   "render_evidence_directory":".makefun-kit/layout-audits/C18-H7-FINAL/",
+  "latest_copy_repair":{
+    "cycle":20,
+    "candidate":"C20-H3-FINAL",
+    "artifact":{"file":"entry.png","dimensions":[1024,1024],"bytes":896558,
+      "sha256":"63969f00a895fd5541cd158d287b5a2887c358848b9ae143c40e91d2f66d1a27"},
+    "copy":{"city":"Lusail, Qatar","sudan_subregions":["12 E. Darfur","2 W. Kordofan"],
+      "story12_status":"2-CONFIRMED","story12_publisher":"Al Jazeera",
+      "story28_context":"Reported 27 Nov; seizure earlier"},
+    "validation":{"stories":31,"briefs":20,"text_elements":210,"text_overlaps":0,
+      "text_clipping":0,"status_census_errors":0,"publisher_census_errors":0,
+      "adversarial_copy_mutations_passed":5,"clean_candidate_passed":true,
+      "runtime_runs":2,"runtime_node":"v24.15.0","runtime_outputs_match_png":true},
+    "competitive_review":"Not rerun; no competitive improvement claimed"
+  },
   "official_makefun_score":null,"submission_ready":false,"pushed":false,"submitted":false,
   "prior_cycle16":{
   "competition":"news-image-20261127",

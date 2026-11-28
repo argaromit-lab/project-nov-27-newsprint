@@ -1,6 +1,6 @@
 # The Day, Drawn - Friday, 27 November 2026
 
-**Current edition: cycle18 / H7 / requested precision repair.** The PNG and source
+**Current edition: cycle20 / H7 / requested copy repair.** The PNG and source
 now contain **31 reports:11illustrated stories and20briefs**, with10region chips
 covering28reports and3separately disclosed GLOBAL reports. The lower text stays
 at **20px headlines /17px context, status and sources /20px footer**, in
@@ -24,6 +24,11 @@ repeating an allegation. CONFIRMED now requires two independent outlets;
 CLAIM may still have multiple outlets when the underlying allegation is unverified.
 The census is4/3/5/3/6/10in that precedence order, which sums to31.
 
+Visible copy now spells **Lusail, Qatar**, **12 E. Darfur** and **2 W. Kordofan**
+in clear title case. Story12 credits **Al Jazeera**, and every brief uses the
+same compact `count-STATUS` format. Story28 retains **Reported 27 Nov; seizure earlier**.
+Exact-copy guards cover all five reported defects.
+
 Costa Rica is now31and explicitly prints **COSTA RICA · LAT AMERICA**, the appeal
 to let Francesca Albanese in, and her UN Palestine rapporteur role. The NHI
 account is now19and reads **South Africa: court rejects NHI process challenges**,
@@ -40,19 +45,19 @@ medians are retained in the evidence.
 
 | Current local check | Result |
 |---|---|
-| PNG |1024×1024;898,074bytes; two identical render hashes|
+| PNG |1024×1024;896,558bytes; two identical render hashes|
 | Geometry |210text elements; zero text overlaps/clipping;12px horizontal card padding|
 | Census |31reports,20briefs,11scenes; status and publisher columns reconcile|
-| Focused/adversarial suite |4/4 repair mutations rejected by the real H7 audit|
-| Runtime |8/8 PNG cases; two identical outputs; runtime recorded in the log|
+| Focused/adversarial suite |5/5 requested copy mutations rejected; clean render passes|
+| Runtime |Two Node v24.15.0 outputs match the final PNG byte for byte|
 | Offline renderer |Zero HTTP requests and browser errors|
 | Blind OCR |Not rerun for this precision-only repair; no score is claimed|
 |300px review |Full date and dominant Sudan lead read; complete small text at300px is not claimed|
 | Local visual critic |Not rerun for this precision-only repair|
 | Top1/Top2 comparison |Not rerun; no competitive win is claimed|
 
-The cycle19 evidence/count consistency and offline-output checks are reproducible
-with `python .makefun-kit/cycle19/stress.py`; they preserve the current PNG.
+The cycle20 copy-guard, render and offline-output checks are reproducible with
+`python .makefun-kit/cycle20/stress.py`.
 
 OCR is a string-presence measurement, not a character-accuracy score or proof
 that every repeated occurrence was independently located. The single full-page
@@ -70,21 +75,22 @@ external stylesheets.**
 |---|---|---|---|
 |`row-kicker-eyebrow` (advisory)|3|Retained|The detector groups evidence labels and news headlines as list eyebrows; the requested editorial status/headline information is intentional.|
 
-Rebuild with `python build_cover.py --pass-name C18-H7-FINAL`. H7is the default.
+Rebuild with `python build_cover.py --pass-name C20-H3-FINAL`. H7is the default.
 Development requires Pillow, Playwright, local Chromium/Edge, Georgia/Arial and
 `zopfli`. Zopfli recompresses identical PNG scanlines without changing a pixel;
-the898,074-byte PNG is raster-identical to its precompression render.
+The 896,558-byte PNG is raster-identical to its precompression render.
 The shipped `main.ts` still uses only Node22standard libraries and copies the
 validated PNG offline; it does not need the development renderer dependencies.
 
 Current PNG SHA-256:
 
 ```text
-534d19c9fa84b5e4f9117419efff711c461a34a3893b2b0f2d18b3635e20ad6b
+63969f00a895fd5541cd158d287b5a2887c358848b9ae143c40e91d2f66d1a27
 ```
 
-Local logs/tests/reviews are in `.makefun-kit/cycle18/`; the render, geometry,
-masters and source archive are in `.makefun-kit/layout-audits/C18-H7-FINAL/`.
+Local logs/tests/reviews are in `.makefun-kit/cycle18/` and `.makefun-kit/cycle20/`;
+the current render, geometry, masters and source archive are in
+`.makefun-kit/layout-audits/C20-H3-FINAL/`.
 The live requirements show `transcripts_witnessed.applies=false`; no recording
 is required or claimed. Incoming `make_artwork.py`, `cartography.py` and
 `opencode-images/` are preserved and excluded from the repair commit. Imported
