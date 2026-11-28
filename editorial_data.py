@@ -27,29 +27,50 @@ CONFIRMED={2:[
   'url':'https://www.reuters.com/business/wall-st-futures-surge-investors-return-holiday-2026-11-27',
   'verification':'Preserved dated Reuters evidence from stories.json; direct page currently requires authorization.'},
  {'publisher':'Associated Press','date':'2026-11-27',
-  'url':'https://www.wral.com/news/ap/04dab-how-major-us-stock-indexes-fared-friday-11-27-2026/',
-  'verification':'AP wire byline and Friday closing levels checked: S&P 500 +114.71 to 7297.49; Nasdaq +543.70 to 24129.50.'}
-]}
+   'url':'https://www.wral.com/news/ap/04dab-how-major-us-stock-indexes-fared-friday-11-27-2026/',
+   'verification':'AP wire byline and Friday closing levels checked: S&P 500 +114.71 to 7297.49; Nasdaq +543.70 to 24129.50.'}
+ ],6:[
+  {'publisher':'Associated Press','date':'2026-11-27',
+   'url':'https://apnews.com/article/russia-ukraine-war-zelenskyy-trump-putin-d891149b4cbd6521b83096a32bd5e53d',
+   'verification':'AP reports Zelenskyy questioning Trump\'s description of Putin.'},
+  {'publisher':'BBC','date':'2026-11-27',
+   'url':'https://www.bbc.com/news/articles/c820q9wgrpyyo',
+   'verification':'BBC interview report covers the same Trump–Putin friend remark and Zelenskyy response.'}
+ ],12:[
+  {'publisher':'Associated Press','date':'2026-11-27',
+   'url':'https://apnews.com/article/serbia-presidential-election-saicic-vucic-sns-students-2ee786fa0cf7d789f6e5388c92909c34',
+   'verification':'AP reports the student movement named chemistry professor Radomir Saicic as its candidate for the 27 December vote.'},
+  {'publisher':'Deutsche Welle','date':'2026-11-27',
+   'url':'https://www.dw.com/en/serbias-student-list-runs-chemistry-professor-radomir-saicic-for-president/a-80078700',
+   'verification':'DW independently reports the same student-led nomination.'}
+ ],15:[
+  {'publisher':'Deutsche Welle','date':'2026-11-27',
+   'url':'https://www.dw.com/en/germany-news-lawmakers-approve-debt-laden-2027-budget/live-80071074',
+   'verification':'DW reports Bundestag approval of the €556bn 2027 budget.'},
+  {'publisher':'Reuters','date':'2026-11-27',
+   'url':'https://www.reuters.com/world/german-lower-house-parliament-passes-2027-budget-2026-11-27/',
+   'verification':'Reuters separately reports Bundestag passage of the €556bn budget.'}
+ ]}
 
 BRIEFS=[
- {'source_id':12,'head':'Students name Saičić','why':'Serbia vote.','source':'AJ','source_full':'Al Jazeera','field':'Elections'},
- {'source_id':13,'head':'Australia: AI warning','why':'Buyer risk.','source':'ACCC','source_full':'ACCC','field':'Consumer affairs'},
- {'source_id':14,'head':'Taiwan GDP 13.28%','why':'AI-led.','source':'Reuters','source_full':'Reuters','field':'Economy'},
- {'source_id':15,'head':'Germany OKs €556bn','why':'2027 budget.','source':'DW','source_full':'DW','field':'Fiscal policy'},
- {'source_id':16,'head':'OPEC+ output steady','why':'Q1 outlook.','source':'Reuters','source_full':'Reuters','field':'Energy'},
- {'source_id':18,'head':'Costa Rica entry ban','why':'UN appeal.','source':'UN','source_full':'UN News','field':'Human rights'},
- {'source_id':19,'head':'Sources: USAF hack','why':'Cloud hack.','source':'Reuters','source_full':'Reuters','field':'Cybersecurity'},
- {'source_id':26,'head':'Philippine VP stays','why':'Verdict due.','source':'Reuters','source_full':'Reuters','field':'Politics'},
- {'source_id':32,'head':'13 Niger troops die','why':'Thu attack.','source':'Reuters','source_full':'Reuters / ministry','field':'Conflict'},
- {'source_id':36,'head':'Cairo crash arrest','why':'Prior crash.','source':'allAfrica','source_full':'allAfrica','field':'Justice'},
- {'source_id':17,'head':'16 hunger hotspots','why':'Food risk.','source':'UN News','source_full':'UN News / FAO-WFP','field':'Food security'},
- {'source_id':20,'head':'Spain campaign ends','why':'Sun vote.','source':'Reuters','source_full':'Reuters','field':'Elections'},
- {'source_id':21,'head':'Taiwan rallies end','why':'Sat vote.','source':'Reuters','source_full':'Reuters','field':'Elections'},
- {'source_id':22,'head':'Poland inks AI deal','why':'$300m.','source':'Reuters','source_full':'Reuters','field':'Defence technology'},
- {'source_id':27,'head':'Nigeria: 17 killed','why':'Wed attack.','source':'Reuters','source_full':'Reuters / police','field':'Conflict'},
- {'source_id':28,'head':'UN shelters close','why':'Aid cuts.','source':'UNHCR','source_full':'Reuters / UNHCR','field':'Humanitarian aid'},
- {'source_id':29,'head':'Dutch turtles seized','why':'26 last week.','source':'NVWA','source_full':'Reuters / NVWA','field':'Conservation'},
- {'source_id':35,'head':'Zimbabwe cargo plan','why':'$1.3bn hub.','source':'allAfrica','source_full':'allAfrica','field':'Infrastructure'}
+  {'source_id':12,'head':'Students pick chemist','why':'Serbia · Dec. 27 vote.','source':'AJ','source_full':'Al Jazeera','field':'Elections'},
+  {'source_id':13,'head':'AI shopping warning','why':'Check advice.','source':'ACCC','source_full':'ACCC','field':'Consumer affairs'},
+  {'source_id':14,'head':'Taiwan GDP +13.28%','why':'AI-led forecast.','source':'Reuters','source_full':'Reuters','field':'Economy'},
+  {'source_id':15,'head':'Germany €556bn budget','why':'2027 spend.','source':'DW','source_full':'DW / Reuters','field':'Fiscal policy'},
+  {'source_id':16,'head':'OPEC+ Q1 output','why':'GLOBAL · Q1 hold.','source':'Reuters','source_full':'Reuters','field':'Energy'},
+  {'source_id':18,'head':'Costa Rica bars UN envoy','why':'Rights appeal.','source':'UN','source_full':'UN News','field':'Human rights'},
+  {'source_id':19,'head':'Sources: USAF breach','why':'Cloud intrusion.','source':'Reuters','source_full':'Reuters','field':'Cybersecurity'},
+  {'source_id':26,'head':'Philippine VP won’t resign','why':'Verdict pending.','source':'Reuters','source_full':'Reuters','field':'Politics'},
+  {'source_id':32,'head':'Niger: 13 troops die','why':'Thursday attack.','source':'Reuters','source_full':'Reuters / ministry','field':'Conflict'},
+  {'source_id':36,'head':'Cairo crash: arrest','why':'Earlier crash.','source':'AA','source_full':'allAfrica','field':'Justice'},
+  {'source_id':17,'head':'16 hunger hotspots','why':'GLOBAL · Food risk.','source':'UN','source_full':'UN News / FAO-WFP','field':'Food security'},
+  {'source_id':20,'head':'Spain vote campaign ends','why':'Sunday vote.','source':'Reuters','source_full':'Reuters','field':'Elections'},
+  {'source_id':21,'head':'Taiwan rallies end','why':'Saturday vote.','source':'Reuters','source_full':'Reuters','field':'Elections'},
+  {'source_id':22,'head':'Poland AI deal','why':'$300m.','source':'Reuters','source_full':'Reuters','field':'Defence technology'},
+  {'source_id':27,'head':'Nigeria: 17 killed','why':'Wednesday attack.','source':'Reuters','source_full':'Reuters / police','field':'Conflict'},
+  {'source_id':28,'head':'UN shelters close','why':'GLOBAL · Aid cuts.','source':'UN','source_full':'Reuters / UNHCR','field':'Humanitarian aid'},
+  {'source_id':29,'head':'Dutch seize 26 rare turtles','why':'Last week.','source':'NVWA','source_full':'Reuters / NVWA','field':'Conservation'},
+  {'source_id':35,'head':'Zimbabwe cargo plan','why':'$1.3bn hub.','source':'AA','source_full':'allAfrica','field':'Infrastructure'}
 ]
 
 def coverage(source_id):
