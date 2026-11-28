@@ -48,11 +48,19 @@ ARTICLES={
 def band(s):
     return coverage(s['source_id'])['band']
 
+def validate_issue(issue,stories):
+    ids={tag:[s['id'] for s in stories if s['tag']==tag] for tag in NAMES}
+    counts={tag:len(values) for tag,values in ids.items()}
+    if issue.get('printed_status_ids')!=ids:raise ValueError('Status story IDs drifted from the issue ledger')
+    if issue.get('printed_status_counts')!=counts:raise ValueError('Status counts drifted from the issue ledger')
+    if issue.get('printed_status_shapes')!=SYMBOLS:raise ValueError('Status shapes drifted from the issue ledger')
+    if issue.get('internal_field_count')!=len({s['field'] for s in stories}):raise ValueError('Internal field count mismatch')
+
 def selected(variant=None):
     variant=variant or ACTIVE_VARIANT
     ledger=load_ledger(ROOT/'stories.json');issue=json.loads((ROOT/'issue.json').read_text(encoding='utf-8'))
     originals={s['id']:s for s in ledger['stories']}
-    briefs=BRIEFS[:18] if variant in ('H1','H2') else BRIEFS
+    briefs=BRIEFS
     full_ids=[5,1,2,3,4,6,7,8,9,10,11]+[s['source_id'] for s in BRIEFS]
     ids=full_ids[:11+len(briefs)]
     if issue['source_ids']!=full_ids or len(set(ids))!=len(ids):raise ValueError('Selection ledger mismatch')
@@ -68,6 +76,7 @@ def selected(variant=None):
         stories.append(s)
     if len(set(band(s) for s in stories))!=11:raise ValueError('Eleven geographic coverage bands required')
     if issue['lead_source_id']!=5:raise ValueError('Editorial lead mismatch')
+    validate_issue(issue,stories)
     return issue,stories
 
 class Cover(Drawing):
@@ -104,38 +113,33 @@ def status(d,x,y,w,tag,source,owner,dark=False):
     text(d,x+w-2,y,source,26,ink,width=w-label_width-44,owner=owner,role='source',anchor='end')
 
 def header(d,stories,variant):
-    shift=0 if variant=='H1' else -26
     line(d,8,color=INK)
     text(d,40,65,'THE DAY, DRAWN',56,bold=True,width=1000,role='brand')
     text(d,2008,40,'FRIDAY EDITION · FOLIO 01 · FREE',28,width=1050,anchor='end',role='folio')
-    fields=len({s['field'] for s in stories})
-    text(d,2008,70,f'{len(stories)} STORIES · 10 REGIONS + GLOBAL · {fields} FIELDS · 11 SCENES',26,width=1180,anchor='end',role='edition-count')
+    text(d,2008,70,f'{len(stories)} STORIES · 10 REGIONS · 11 SCENES',26,width=1180,anchor='end',role='edition-count')
     text(d,38,155,'FRIDAY, 27 NOVEMBER 2026',84,serif=True,bold=True,width=1972,role='date')
-    if variant=='H1':text(d,40,200,'Match map pins to stories.',26,role='guide')
-    else:text(d,2008,155,'Match map pins to stories.',26,anchor='end',width=620,role='guide')
-    counts=Counter(band(s) for s in stories);x=40
+    counts=Counter(band(s) for s in stories)
+    text(d,2008,114,f'GLOBAL: {counts["GLOBAL"]} CROSS-BORDER REPORTS',28,anchor='end',width=620,role='global-coverage',bold=True)
+    text(d,2008,155,'Match map pins to stories.',26,anchor='end',width=620,role='guide')
+    x=40
     for name,color in BANDS.items():
+        if name=='GLOBAL':continue
         label=f'{BAND_LABELS.get(name,name)} {counts[name]}';w=math.ceil(measure(label,26,bold=True))+18
-        d.rect(x,212+shift,w,34,color)
-        text(d,x+9,240+shift,label,26,WHITE,bold=True,width=w-18,role='region')
+        d.rect(x,186,w,34,color)
+        text(d,x+9,214,label,26,WHITE,bold=True,width=w-18,role='region')
         x+=w+5
-    metrics=[('14','Sudan: group toll'),('65 / 130','NZ coalition seats'),('+1.60%','S&P 500 close'),
-             ('+4.2%','CSI 300 close'),('2.9%','Tokyo core CPI'),('44–18','AFLW final')]
-    d.rect(40,254+shift,1968,64,NAVY,extra='data-metrics-strip="true"')
-    for i,(number,label) in enumerate(metrics):
-        xx=54+i*328
-        text(d,xx,280+shift,number,30,GOLD,bold=True,width=300,role='metric')
-        text(d,xx,312+shift,label,26,WHITE,width=300)
-    d.rect(40,330+shift,1968,34,'#1C252E',extra='data-timeline="independent"')
-    text(d,54,356+shift,'UTC TIMELINE',26,GOLD,width=218,bold=True,role='utc-title')
+    # The six numbers already live in their correct stories. Do not put an
+    # unrelated market/region grid directly below geographical coverage chips.
+    d.rect(40,234,1968,34,'#1C252E',extra='data-timeline="independent"')
+    text(d,54,260,'UTC TIMELINE',26,GOLD,width=218,bold=True,role='utc-title')
     by_source={s['source_id']:s for s in stories}
     events=[('01:00',1,'NZ count','release'),('02:21',9,'Seoul report','publication'),
             ('13:30',3,'Hormuz report','publication'),('18:00',2,'NYSE close','market-close')]
     for index,(clock,sid,label,kind) in enumerate(events):
         xx=292+index*429;story_id=by_source[sid]['id']
-        d.line([(xx-12,334+shift),(xx-12,360+shift)],'#71818B',1)
+        d.line([(xx-12,238),(xx-12,264)],'#71818B',1)
         d.raw(f'<g data-timeline-story="{story_id}" data-source-id="{sid}" data-clock="{clock}" data-event-kind="{kind}">')
-        text(d,xx,356+shift,f'{clock} {label} [{story_id:02d}]',26,WHITE,width=408,bold=True,role='utc')
+        text(d,xx,260,f'{clock} {label} [{story_id:02d}]',26,WHITE,width=408,bold=True,role='utc')
         d.raw('</g>')
 
 def seat_chart(d,x,y,w):
@@ -231,7 +235,7 @@ def inline_why(d,x,y,width,value,owner,body_size=26,narrow=True):
     text(d,x+prefix_width+8,y,value,body_size,width=width-prefix_width-8,owner=owner,role='why',narrow=narrow)
 
 def leads(d,stories,variant):
-    roomy=variant!='H1';shift=SHIFT-26 if roomy else SHIFT
+    roomy=True;shift=SHIFT-26-(0 if variant=='H1' else 70)
     for s,(x,w) in zip(stories[:3],[(40,920),(976,508),(1500,508)]):
         y=418+shift;h=480 if roomy else 512;owner=f'story-{s["id"]}';a=ARTICLES[s['source_id']]
         d.rect(x,y,w,h,PAPER,RULE,extra=f'data-card="{s["id"]}" data-padding="24" data-tier="lead"')
@@ -257,7 +261,7 @@ def leads(d,stories,variant):
                 shape(d,x+24,903+shift,s['tag']);text(d,x+58,924+shift,NAMES[s['tag']],26,bold=True,width=w-82,owner=owner,role='status')
 
 def cards(d,stories,variant):
-    width=480;roomy=variant!='H1';shift=SHIFT-26 if roomy else SHIFT
+    width=480;roomy=True;shift=SHIFT-26-(0 if variant=='H1' else 70)
     compact={3:'Ship, mine unconfirmed.',4:'Pledge lifts stocks.',6:'Calls Putin aggressor.',
              7:'YoY; 16-month high.',8:'Nifty −277; shares fall.',9:'One stays in the South.',
              10:'Third straight, 44–18.',11:'Russell +0.507s, FP1.'}
@@ -277,7 +281,7 @@ def cards(d,stories,variant):
         status(d,x+24,y+(270 if roomy else 302),width-48,s['tag'],a['source'],owner)
 
 def evidence_key(d,stories,variant):
-    roomy=variant!='H1';title_y=1452 if roomy else 1577;first_y=1490 if roomy else 1614
+    normal=variant!='H1';roomy=True;title_y=1382 if normal else 1452;first_y=1420 if normal else 1490
     text(d,64,title_y,'STATUS / STORIES',28,bold=True,width=432,role='legend-title')
     line(d,title_y+10,64,432)
     counts=Counter(s['tag'] for s in stories)
@@ -285,17 +289,18 @@ def evidence_key(d,stories,variant):
         yy=first_y+i*(38 if roomy else 34)
         d.raw(f'<g data-legend-row="{tag}" data-count="{counts[tag]}">')
         shape(d,64,yy-22,tag)
-        text(d,100,yy,NAMES[tag],28,bold=True,narrow=True,width=194,role='legend')
-        text(d,334,yy,str(counts[tag]),28,bold=True,narrow=True,width=36,anchor='end',role='legend-count')
-        text(d,496,yy,DEFINITIONS[tag],28,narrow=True,width=148,anchor='end',role='legend-definition')
+        definition='attributed' if normal and tag=='OFFICIALS' else DEFINITIONS[tag]
+        text(d,100,yy,NAMES[tag],28,bold=True,narrow=not normal,width=194,role='legend')
+        text(d,334,yy,str(counts[tag]),28,bold=True,narrow=not normal,width=36,anchor='end',role='legend-count')
+        text(d,496,yy,definition,28,narrow=not normal,width=148,anchor='end',role='legend-definition')
         if roomy:line(d,yy+10,64,432)
         d.raw('</g>')
 
 def world_map(d,stories,variant):
-    roomy=variant!='H1'
-    x,y,w,h=40,1712 if roomy else 1802,480,242 if roomy else 166
+    roomy=True
+    normal=variant!='H1';x,y,w,h=40,1642 if normal else 1712,480,312 if normal else 242
     d.rect(x,y,w,h,NAVY,extra='data-map="world"')
-    left,top,mw,mh=x+24,y+6,w-48,196 if roomy else 120
+    left,top,mw,mh=x+24,y+6,w-48,266 if normal else 196
     d.rect(left,top,mw,mh,'none',extra='data-map-frame="true"')
     project=lambda lon,lat:(left+(lon+180)/360*mw,top+(80-lat)/140*mh)
     coasts=[[(-168,68),(-115,70),(-60,52),(-78,14),(-104,24),(-126,51)],
@@ -323,7 +328,7 @@ def world_map(d,stories,variant):
         d.circle(px,py,radius,BANDS[band(s)],WHITE,1)
         text(d,px,py+10,str(s['id']),28,WHITE,bold=True,anchor='middle',width=38,owner=f'pin-{s["id"]}',role='pin')
         d.raw('</g>')
-    text(d,x+24,1944 if roomy else 1960,'SCHEMATIC · PINS NUDGED',28,WHITE,width=w-48,role='map-caption',narrow=True)
+    text(d,x+24,1944,'SCHEMATIC · PINS NUDGED',28,WHITE,width=w-48,role='map-caption',narrow=not normal)
 
 @lru_cache(maxsize=2)
 def brief_font(size,bold=False):
@@ -332,38 +337,50 @@ def brief_font(size,bold=False):
     if not path.is_file():raise ValueError('The development renderer requires the actual Arial Narrow font: '+str(path))
     return ImageFont.truetype(str(path),size*4)
 
-def validate_brief(brief,tag,width,number=12,why_size=28):
+def validate_brief(brief,tag,width,number=12,variant='H3'):
     for key in ('head','why','source','source_full','field'):
         if not isinstance(brief.get(key),str) or not brief[key].strip():
             raise ValueError(f'Missing brief {key}: {number}')
     if tag not in NAMES:raise ValueError(f'Unknown brief evidence word: {tag}')
+    if len(brief['why'])>60:raise ValueError(f'WHY clause exceeds60 characters: {number}')
+    if variant!='H1':
+        scope='GLOBAL: ' if coverage(brief['source_id'])['band']=='GLOBAL' else ''
+        label=f'{number:02d} {scope}{brief["head"]}'
+        why=NAMES[tag]+' · '+brief['why'].rstrip('.')+' · '+brief['source']
+        for value,size,bold,available in [(label,32,True,width-24),(why,28,False,width)]:
+            if measure(value,size,bold=bold)>available:
+                raise ValueError(f'Normal-width brief cannot fit without cutting meaning or shrinking: {value}')
+        return label,why
     scope=' · GLOBAL' if coverage(brief['source_id'])['band']=='GLOBAL' else ''
     label=f'{number:02d} {NAMES[tag]}{scope}: {brief["head"]}'
     why='WHY IT MATTERS '+brief['why'].rstrip('.')+' · '+brief['source']
-    for value,size,bold,available in [(label,28,True,width-24),(why,why_size,False,width)]:
+    for value,size,bold,available in [(label,28,True,width-24),(why,28,False,width)]:
         if brief_font(size,bold).getlength(value)/4>available:
             raise ValueError(f'Brief cannot fit without cutting meaning or reducing type: {value}')
     return label,why
 
 def briefs(d,stories,variant):
-    roomy=variant!='H1'
+    roomy=True
+    normal=variant!='H1'
     count=len(stories)-11;columns=2 if count<=10 else 3;rows=math.ceil(count/columns)
     pitch=1480/columns;width=pitch-16
-    text(d,544,1452 if roomy else 1577,f'{count} MORE REPORTS · AJ = AL JAZEERA · UN = UN NEWS · AA = allAfrica',28,bold=True,width=1464,role='brief-guide')
+    guide=f'{count} MORE REPORTS · LINE 2: STATUS / WHY / SOURCE' if normal else f'{count} MORE REPORTS · AJ = AL JAZEERA · UN = UN NEWS · AA = allAfrica'
+    text(d,544,1382 if normal else 1452,guide,28,bold=True,width=1464,role='brief-guide')
     for i,(s,b) in enumerate(zip(stories[11:],BRIEFS)):
-        col,row=divmod(i,rows);x=544+col*pitch;yy=(1490 if roomy else 1614)+row*(70 if roomy else 63);owner=f'story-{s["id"]}'
-        label,why=validate_brief(b,s['tag'],width,s['id'],28 if roomy else 26)
+        col,row=divmod(i,rows);x=544+col*pitch;yy=(1430 if normal else 1490)+row*(78 if normal else 70);owner=f'story-{s["id"]}'
+        label,why=validate_brief(b,s['tag'],width,s['id'],variant)
         d.raw(f'<g data-brief-entry="{s["id"]}" data-source-id="{s["source_id"]}">')
         shape(d,x,yy-22,s['tag'],scale=.75)
-        text(d,x+24,yy,label,28,bold=True,width=width-24,owner=owner,role='brief',narrow=True)
-        text(d,x,yy+(34 if roomy else 31),why,28 if roomy else 26,width=width,owner=owner,role='why',narrow=True)
+        text(d,x+24,yy,label,32 if normal else 28,bold=True,width=width-24,owner=owner,role='brief',narrow=not normal)
+        text(d,x,yy+(38 if normal else 34),why,28,width=width,owner=owner,role='why',narrow=not normal)
         d.raw('<title>'+escape(b['source_full']+' | '+NAMES[s['tag']]+' | '+b['field'])+'</title>')
         d.raw('</g>')
 
 def footer(d,variant):
-    line(d,1970 if variant=='H1' else 1964,color=INK)
-    text(d,40,2000,'DATE CHECK: 27 NOV reports only. Older incidents are labelled. Excludes 26 NOV Kuwait, Brussels, storm and Khasab.',28,narrow=True,role='date-check')
-    text(d,40,2036,'KEY: counts are stories. CONFIRMED = 2+ independent publishers. YoY = year on year. FP1 = first practice. No later vote results.',28,narrow=True,role='date-check')
+    line(d,1964,color=INK)
+    normal=variant!='H1';size=30 if normal else 28
+    text(d,40,2000,'DATE CHECK: 27 NOV reports only. Excludes 26 NOV Kuwait, Brussels, storm, Khasab and later vote results.',size,narrow=not normal,role='date-check')
+    text(d,40,2036,'KEY: CONFIRMED = 2+ independent publishers. AJ Al Jazeera; UN UN News; AA allAfrica. Older incidents labelled.',size,narrow=not normal,role='date-check')
 
 def html(variant):
     issue,stories=selected(variant);d=Cover();d.rect(0,0,2048,2048,PAPER)
@@ -372,6 +389,7 @@ def html(variant):
     expected={str(s['id']):band(s) for s in stories}
     d.raw('<metadata id="coverage-evidence" data-coverage="'+escape(json.dumps(expected),quote=True)+'"/>')
     d.raw('<metadata id="country-evidence" data-countries="'+escape(json.dumps(COUNTRY_BANDS),quote=True)+'"/>')
+    d.raw('<metadata id="status-evidence" data-status-ids="'+escape(json.dumps(issue['printed_status_ids']),quote=True)+'"/>')
     header(d,stories,variant);leads(d,stories,variant);cards(d,stories,variant);evidence_key(d,stories,variant);world_map(d,stories,variant);briefs(d,stories,variant);footer(d,variant)
     svg='<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048" role="img" aria-labelledby="edition-title" data-variant="'+variant+'" data-stories="'+str(len(stories))+'">'
     svg+='<title id="edition-title">'+escape(issue['title'])+'</title>'+''.join(d.parts)+'</svg>'
@@ -431,7 +449,8 @@ AUDIT=r'''() => {
   if(band!==s.coverage_band||band!==expectedCoverage[String(s.id)])errors.push({kind:'coverage-mismatch',id:s.id});
   actualCounts[band]=(actualCounts[band]||0)+1;
  }
- if(regions.length!==11||regions.reduce((n,t)=>n+Number(t.text.match(/\d+$/)[0]),0)!==expectedCount)errors.push({kind:'region-count'});
+  const global=texts.filter(t=>t.role==='global-coverage'),globalCount=Number(global[0]?.text.match(/^GLOBAL:\s*(\d+)/)?.[1]);
+  if(regions.length!==10||regions.some(t=>t.text.includes('GLOBAL'))||global.length!==1||globalCount!==(actualCounts.GLOBAL||0)||regions.reduce((n,t)=>n+Number(t.text.match(/\d+$/)[0]),0)+globalCount!==expectedCount)errors.push({kind:'region-count'});
   for(const t of regions){const display=t.text.replace(/\s+\d+$/,''),name=({'N AMERICA':'N AMER','LAT AMERICA':'LAT AMER'})[display]||display,n=Number(t.text.match(/\d+$/)[0]);
    if(n!==(actualCounts[name]||0))errors.push({kind:'region-allocation',region:name,printed:n,actual:actualCounts[name]||0});
  }
@@ -447,7 +466,7 @@ AUDIT=r'''() => {
    if(s.id>11&&!owned.some(t=>t.role==='why'&&t.text.endsWith(' · '+s.printed_source)))errors.push({kind:'source-attribution-mismatch',id:s.id});
   if(s.reported!=='2026-11-27'||!s.url.startsWith('https://'))errors.push({kind:'dated-source-missing',id:s.id});
    if(s.id<=11&&!owned.some(t=>t.role==='status'&&t.text===({CONFIRMED:'CONFIRMED',OFFICIAL:'OFFICIAL',OFFICIALS:'ON RECORD',REPORTED:'REPORTED',FORECAST:'FORECAST',CLAIM:'CLAIM'})[s.tag]))errors.push({kind:'evidence-word-missing',id:s.id});
-   if(s.id>11&&!owned.some(t=>t.role==='brief'&&t.text.includes(({OFFICIALS:'ON RECORD'})[s.tag]||s.tag)))errors.push({kind:'brief-evidence-missing',id:s.id});
+    if(s.id>11&&!owned.some(t=>['brief','why'].includes(t.role)&&t.text.includes(({OFFICIALS:'ON RECORD'})[s.tag]||s.tag)))errors.push({kind:'brief-evidence-missing',id:s.id});
     if(s.tag==='CONFIRMED'){
     const publishers=new Set((s.corroboration||[]).filter(r=>r.date==='2026-11-27'&&r.url.startsWith('https://')).map(r=>r.publisher));
     if(publishers.size<2||s.original_tag==='CLAIM')errors.push({kind:'unsubstantiated-confirmation',id:s.id});
@@ -455,13 +474,14 @@ AUDIT=r'''() => {
   }
   for(const s of evidence.filter(s=>s.id>11)){
    const owned=texts.filter(t=>t.owner===`story-${s.id}`);
-   if(owned.some(t=>t.family!=='Arial Narrow')||!owned.some(t=>t.role==='brief'&&t.size>=28))errors.push({kind:'brief-font-mismatch',id:s.id});
-   if(s.source_id===12&&!owned.some(t=>t.role==='brief'&&t.text.includes('Students pick chemist')))errors.push({kind:'brief-actor-mismatch',id:s.id});
-   if(s.source_id===32&&!owned.some(t=>t.role==='why'&&t.text.includes('Thursday attack')))errors.push({kind:'brief-event-day-mismatch',id:s.id});
+    const normal=variant!=='H1';
+    if(owned.some(t=>t.family!==(normal?'Arial':'Arial Narrow'))||!owned.some(t=>t.role==='brief'&&t.size>=(normal?32:28)))errors.push({kind:'brief-font-mismatch',id:s.id});
+    if(s.source_id===12&&(!owned.some(t=>t.role==='brief'&&t.text.includes('Students pick Saičić'))||!owned.some(t=>t.role==='why'&&t.text.includes('Serbia presidency'))))errors.push({kind:'brief-actor-mismatch',id:s.id});
+    if(s.source_id===32&&!owned.some(t=>t.role==='why'&&t.text.includes('Thu. attack')))errors.push({kind:'brief-event-day-mismatch',id:s.id});
     if(s.source_id===27&&!owned.some(t=>t.role==='why'&&t.text.includes('Wed. attack')))errors.push({kind:'brief-event-day-mismatch',id:s.id});
     if(s.source_id===26&&!owned.some(t=>t.role==='brief'&&t.text.includes('won’t quit')))errors.push({kind:'brief-claim-mismatch',id:s.id});
     if(s.source_id===31&&!owned.some(t=>t.role==='brief'&&t.text.includes('probe')))errors.push({kind:'brief-claim-mismatch',id:s.id});
-    if(s.source_id===33&&!owned.some(t=>t.role==='why'&&t.text.includes('Process suits only')))errors.push({kind:'brief-claim-mismatch',id:s.id});
+    if(s.source_id===33&&!owned.some(t=>t.role==='why'&&t.text.includes('Process only')))errors.push({kind:'brief-claim-mismatch',id:s.id});
   }
  if(!texts.some(t=>t.role==='date'&&t.text==='FRIDAY, 27 NOVEMBER 2026'))errors.push({kind:'date-missing'});
  for(const clock of ['01:00','02:21','13:30','18:00'])if(!texts.some(t=>t.role==='utc'&&t.text.startsWith(clock)))errors.push({kind:'utc-clock-missing',clock});
@@ -524,15 +544,31 @@ AUDIT=r'''() => {
    }
   for(const s of evidence.filter(s=>[16,17,28].includes(s.source_id))){
    const owned=texts.filter(t=>t.owner===`story-${s.id}`);
-    if(!owned.some(t=>t.role==='brief'&&t.text.includes(' · GLOBAL:')))errors.push({kind:'global-tag-missing',id:s.id});
+    if(!owned.some(t=>t.role==='brief'&&t.text.includes('GLOBAL:')))errors.push({kind:'global-tag-missing',id:s.id});
   }
   if(!texts.some(t=>t.role==='guide'&&t.text==='Match map pins to stories.'))errors.push({kind:'reading-guide-missing'});
     if(!texts.some(t=>t.role==='edition-count'&&t.text.startsWith(expectedCount+' STORIES')&&t.text.includes('11 SCENES')))errors.push({kind:'edition-claim-mismatch'});
    const fieldCount=new Set(evidence.map(s=>s.field)).size;
-   if(evidence.some(s=>!s.field)||!texts.some(t=>t.role==='edition-count'&&t.text.includes(fieldCount+' FIELDS')))errors.push({kind:'field-count-mismatch'});
+   if(texts.some(t=>/\b\d+\s+FIELDS\b/.test(t.text)))errors.push({kind:'unverifiable-field-claim'});
+   if(document.querySelector('[data-metrics-strip]')||texts.some(t=>t.role==='metric'))errors.push({kind:'redundant-metrics'});
+   const printedStatusIds=Object.fromEntries(Object.keys(names).map(k=>[k,[]]));
+   for(const s of evidence){
+    const owned=texts.filter(t=>t.owner===`story-${s.id}`&&(['status','brief','brief-status'].includes(t.role)||(s.id>11&&t.role==='why')));
+    const matches=Object.entries(names).filter(([k,v])=>owned.some(t=>new RegExp('\\b'+v+'\\b').test(t.text)));
+    if(matches.length!==1||matches[0][0]!==s.tag)errors.push({kind:'printed-status-mismatch',id:s.id});
+    if(matches.length===1)printedStatusIds[matches[0][0]].push(s.id);
+   }
+   for(const tag of Object.keys(names))if(printedStatusIds[tag].length!==legendCounts[tag])errors.push({kind:'legend-count-mismatch',status:tag});
+   const statusLedger=document.querySelector('#status-evidence');
+   if(!statusLedger)errors.push({kind:'status-ledger-missing'});
+   else{
+    const expectedIds=JSON.parse(statusLedger.dataset.statusIds);
+    if(Object.keys(expectedIds).length!==Object.keys(names).length||Object.keys(names).some(tag=>JSON.stringify(expectedIds[tag])!==JSON.stringify(printedStatusIds[tag])))errors.push({kind:'status-ledger-mismatch'});
+   }
    if(!texts.some(t=>t.role==='folio'&&t.text.includes('FOLIO 01')&&t.text.includes('FREE')))errors.push({kind:'folio-missing'});
    const lower=texts.filter(t=>['brief','brief-guide','legend','legend-count','legend-definition','legend-title','date-check','map-caption','pin'].includes(t.role)||(t.role==='why'&&Number(t.owner.split('-')[1])>11));
-   if(variant!=='H1'&&lower.some(t=>t.size<28))errors.push({kind:'lower-font-floor'});
+    if(variant!=='H1'&&lower.some(t=>t.size<28))errors.push({kind:'lower-font-floor'});
+    if(variant!=='H1'&&texts.some(t=>t.role==='date-check'&&(t.size<30||t.family!=='Arial')))errors.push({kind:'footer-font-floor'});
    if(texts.filter(t=>t.role==='date-check').length!==2)errors.push({kind:'date-check-missing'});
   if(texts.some(t=>/OPEQ|LISSAIL|LUSSAIL|Numbers navigate/.test(t.text)))errors.push({kind:'misleading-label'});
  return {pass:errors.length===0,errors,texts,textCount:texts.length,storyCount:evidence.length,cardCount:cards.length,
@@ -540,7 +576,7 @@ AUDIT=r'''() => {
  regionCount:regions.length,regionCounts:actualCounts,briefCount:texts.filter(t=>t.role==='brief').length,
   timelineLinks:links.length,tollUnits:units.length,seatCount:seats.length,coalitionSeats:seats.filter(e=>e.dataset.coalition==='true').length,
    minimumFinalBriefFont:Math.min(...texts.filter(t=>t.role==='brief').map(t=>t.size))/2,
-   minimumFinalLowerFont:Math.min(...lower.map(t=>t.size))/2,fieldCount,statusCounts,legendCounts,legendRows:rows.length,statusShapes:shapeElements.length};
+   minimumFinalLowerFont:Math.min(...lower.map(t=>t.size))/2,fieldCount,statusCounts,legendCounts,printedStatusIds,legendRows:rows.length,statusShapes:shapeElements.length};
 }'''
 
 def render(name,variant,output):
@@ -571,7 +607,7 @@ def render(name,variant,output):
     result['minimumImageHeadlineGap']=reports[0]['minimumImageHeadlineGap']
     result.update(seatCount=reports[0]['seatCount'],coalitionSeats=reports[0]['coalitionSeats'],
                   minimumFinalBriefFont=reports[0]['minimumFinalBriefFont'],minimumFinalLowerFont=reports[0]['minimumFinalLowerFont'],
-                  fields=reports[0]['fieldCount'],statusCounts=reports[0]['statusCounts'],legendCounts=reports[0]['legendCounts'],legendRows=reports[0]['legendRows'],statusShapes=reports[0]['statusShapes'])
+                  fields=reports[0]['fieldCount'],statusCounts=reports[0]['statusCounts'],legendCounts=reports[0]['legendCounts'],printedStatusIds=reports[0]['printedStatusIds'],legendRows=reports[0]['legendRows'],statusShapes=reports[0]['statusShapes'])
     with zipfile.ZipFile(work/'candidate-source.zip','w',zipfile.ZIP_DEFLATED) as archive:
         for name in ['build_cover.py','editorial_data.py','make_artwork.py','cartography.py','stories.json','issue.json']:archive.write(ROOT/name,name)
     (work/'result.json').write_text(json.dumps(result,indent=2),encoding='utf-8');print(json.dumps(result,indent=2));return result

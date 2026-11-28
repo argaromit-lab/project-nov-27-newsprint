@@ -1,6 +1,6 @@
 {
   "date": "2026-11-27",
-  "title": "Friday 27 November 2026: 31 stories, 10 regions plus global coverage, 24 fields, 11 drawn scenes, UTC timeline and a date check",
+  "title": "Friday 27 November 2026: 31 stories, 10 regions plus global coverage, 11 drawn scenes, UTC timeline and a date check",
   "lead_source_id": 5,
   "lead_rule": "Editorial priority = (1 + reported deaths) x cross-border reach x surprise. Reach and surprise are editorial judgments, not measured facts. Preserve attributed tolls.",
   "lead_candidates": [
@@ -47,11 +47,12 @@
     "31":{"country":"TH","band":"SE ASIA"},
     "33":{"country":"ZA","band":"SUBSAHARA"}
   },
-  "selection_reason": "Retain the eleven illustrated reports and add twenty sourced briefs. The two additions are already researched Friday reports: Thailand's search for river-pollution mine evidence (Environment) and South Africa's health-law process ruling (Public health). These extend the actual field taxonomy from22 to24 without inventing news or renaming duplicates. The lower text floor is14px; card illustration and headline dimensions remain unchanged. Six-row status counts include every report; CONFIRMED's two-publisher definition is separate from its story count.",
+  "selection_reason": "Retain eleven illustrated reports and twenty sourced briefs from the unchanged archive. Remove the redundant metric strip and the printed field-count claim; disclose three cross-border reports separately from ten geographic regions. Reclaim height for 16px normal-width brief headlines, 14px normal-width status/context/source lines and a 15px footer. Preserve the dominant lead, all illustration and headline dimensions, all 31 sources, four UTC events and six exact status counts. The internal field taxonomy remains24 and is not a printed reader-verifiable claim. CONFIRMED requires two independent publishers, separately from its story count.",
   "confidence_rule": "CONFIRMED requires at least two distinct media publishers covering the account. Syndications of the same wire count once. A claim cannot be upgraded merely because multiple outlets repeat it.",
   "printed_status_counts": {"CONFIRMED":4,"OFFICIAL":4,"OFFICIALS":8,"REPORTED":10,"FORECAST":4,"CLAIM":1},
+  "printed_status_ids": {"CONFIRMED":[3,6,12,15],"OFFICIAL":[2,10,11,13],"OFFICIALS":[7,9,17,20,25,26,27,28],"REPORTED":[1,5,8,18,19,21,23,24,30,31],"FORECAST":[14,16,22,29],"CLAIM":[4]},
   "printed_status_shapes": {"CONFIRMED":"square","OFFICIAL":"diamond","OFFICIALS":"cross","REPORTED":"circle","FORECAST":"strip","CLAIM":"triangle"},
-  "printed_field_count": 24,
+  "internal_field_count": 24,
   "global_brief_source_ids": [16,17,28],
   "added_archive_source_ids": [31,33]
 }
