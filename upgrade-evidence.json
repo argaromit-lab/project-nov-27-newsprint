@@ -1,0 +1,48 @@
+{
+  "competition": "news-image-20261127",
+  "cycle": 2,
+  "anchor_commit": "6121e45fe5b2c2cc025e723c673bcc08a08943f4",
+  "selected_candidate": "original H0 anchor",
+  "image_changed": false,
+  "target_above_90_achieved": false,
+  "official_makefun_score": null,
+  "critic_scores": {
+    "anchor": {"Groq": 68, "Gemini": 78},
+    "C2-H1": {"Groq": 62, "Gemini": 82},
+    "C2-H2": {"Groq": 58, "Gemini": 78},
+    "C2-H3": {"Groq": 58, "Gemini": 88},
+    "C2-H4": {"Groq": 58, "Gemini": 72}
+  },
+  "selection_rule": "Highest minimum available critic score among candidates that pass correctness checks",
+  "Mistral": "Unscored: no live vision model matches the current official make.fun pricing table; earlier calls returned HTTP 402",
+  "artifact": {
+    "file": "entry.png",
+    "dimensions": [1024, 1024],
+    "bytes": 690906,
+    "sha256": "383efac4c7c4ecc552e386aed0480583a7ce25ba78e6e3a87f31edc7ba8b32b8",
+    "independent_render_sha256": "383efac4c7c4ecc552e386aed0480583a7ce25ba78e6e3a87f31edc7ba8b32b8"
+  },
+  "validation": {
+    "stories": 38,
+    "illustrated": 13,
+    "briefs": 25,
+    "regions": 7,
+    "text_elements": 297,
+    "clipping": 0,
+    "text_overlap": 0,
+    "console_errors": 0,
+    "minimum_image_headline_gap_master_px": 13,
+    "minimum_brief_font_master_px": 17.5,
+    "numbered_markers": 38,
+    "minimum_marker_clearance_master_px": 4.094,
+    "complete_date": true,
+    "utc_rail_present": true,
+    "adversarial_probes_passed": 17,
+    "offline_node_checks_passed": 8,
+    "anti_slop": {"pass": true, "severity": 0, "advisory": 0, "external_stylesheets": 0}
+  },
+  "local_evidence_directory": ".makefun-kit/layout-audits/C2-BEST/",
+  "candidate_evidence_directory": ".makefun-kit/cycle2/",
+  "pushed": false,
+  "submitted": false
+}

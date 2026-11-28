@@ -428,10 +428,12 @@ def map_panel(d, data):
         d.circle(ax, ay, 2.1, GOLD)
     for story, ax, ay, px, py, radius in plotted:
         color = data["regions"][story["region"]]
+        d.raw(f'<g data-marker="{story["id"]}" data-radius="{radius}" data-lat="{story["lat"]}" data-lon="{story["lon"]}">')
         d.circle(px, py, radius, color, WHITE, 2 if story["id"] <= 13 else 1)
         d.text(px, py + 5, str(story["id"]), 15 if story["id"] <= 13 else 13, WHITE,
                bold=True, anchor="middle", bounds=[px - radius, py - radius, radius * 2, radius * 2],
                role="map-number", owner=f"map-{story['id']}")
+        d.raw('</g>')
     d.text(58, 1894, "1–13  ILLUSTRATED STORIES      14–38  BRIEFS", 15, WHITE, bold=True,
            bounds=[56, 1877, 716, 23])
     d.text(58, 1920, "Lines connect spaced labels to locations. Map is schematic.", 14, "#B9CDC4",
@@ -540,7 +542,7 @@ AUDIT_JS = r"""() => {
   for (const el of document.querySelectorAll('.audit-text')) {
     const b = rect(el.getBBox()), r = rect(el.getBoundingClientRect());
     const [x,y,w,h] = el.dataset.bounds.split(',').map(Number);
-    const record = {id:el.id,text:el.textContent,role:el.dataset.role,owner:el.dataset.owner,bbox:b,client:r,allowed:{x,y,w,h}};
+    const record = {id:el.id,text:el.textContent,role:el.dataset.role,owner:el.dataset.owner,size:Number(el.getAttribute('font-size')),family:el.getAttribute('font-family'),bbox:b,client:r,allowed:{x,y,w,h}};
     text.push(record);
     if (b.w <= 0 || b.h <= 0) errors.push({kind:'empty-text',...record});
     if (b.x < x-.35 || b.y < y-.35 || b.x+b.w > x+w+.35 || b.y+b.h > y+h+.35)
@@ -568,7 +570,27 @@ AUDIT_JS = r"""() => {
     for (const t of text.filter(t=>t.owner===`card-${n}` && ['headline','summary','source'].includes(t.role)))
       if (t.bbox.x<b.x+12 || t.bbox.x+t.bbox.w>b.x+b.w-12) errors.push({kind:'card-padding',id:n,text:t.text});
   }
-  return {pass:errors.length===0,textCount:text.length,cardCount:cards.length,errors,cards,text,
+  const markers=[...document.querySelectorAll('[data-marker]')].map(el=>{
+    const circle=el.querySelector('circle');
+    return {id:Number(el.dataset.marker),x:Number(circle.getAttribute('cx')),y:Number(circle.getAttribute('cy')),
+      radius:Number(circle.getAttribute('r')),label:el.querySelector('text').textContent,
+      lat:Number(el.dataset.lat),lon:Number(el.dataset.lon)};
+  });
+  if (markers.length!==38 || markers.some((m,i)=>m.id!==i+1 || Number(m.label)!==m.id))
+    errors.push({kind:'marker-ledger-mismatch'});
+  for (let i=0;i<markers.length;i++) for (let j=i+1;j<markers.length;j++) {
+    const a=markers[i],b=markers[j],gap=Math.hypot(a.x-b.x,a.y-b.y)-a.radius-b.radius;
+    if (gap<3.95) errors.push({kind:'marker-overlap',a:a.id,b:b.id,gap});
+  }
+  const date=text.find(t=>t.role==='date'), rail=text.find(t=>t.text==='THE DAY IN UTC');
+  if (!date || date.text!=='FRIDAY, 27 NOVEMBER 2026') errors.push({kind:'edition-date-missing'});
+  if (!rail || rail.bbox.y<0 || rail.bbox.y+rail.bbox.h>340) errors.push({kind:'utc-rail-missing'});
+  const clocks=['01:00','02:21','13:30','18:00'];
+  if (clocks.some(clock=>!text.some(t=>t.text===clock && t.bbox.y>=312 && t.bbox.y+t.bbox.h<=340)))
+    errors.push({kind:'utc-clock-missing'});
+  if (text.filter(t=>t.role==='brief-number').length!==25) errors.push({kind:'brief-count'});
+  return {pass:errors.length===0,textCount:text.length,cardCount:cards.length,markerCount:markers.length,
+    utcRailPresent:!!rail,dateComplete:!!date && date.text==='FRIDAY, 27 NOVEMBER 2026',errors,cards,markers,text,
     canvas:rect(root.getBoundingClientRect()),fonts:{georgia:document.fonts.check('40px Georgia'),arial:document.fonts.check('20px Arial')}};
 }"""
 
@@ -625,6 +647,11 @@ def render(html, audit_dir, output):
               "bytes":output.stat().st_size,"sha256":hashes[0],"repeatSha256":hashes[1],
               "clipping":0,"overlaps":0,"consoleErrors":0,"textCount":reports[0]["textCount"],
               "minimumImageHeadlineGap":min(c["gap"] for c in reports[0]["cards"]),"zones":ZONES,
+              "minimumBriefFont":min(t["size"] for t in reports[0]["text"] if t["role"]=="brief"),
+              "markerCount":reports[0]["markerCount"],"dateComplete":reports[0]["dateComplete"],
+              "utcRailPresent":reports[0]["utcRailPresent"],
+              "minimumMarkerGap":round(min(math.hypot(a["x"]-b["x"],a["y"]-b["y"])-a["radius"]-b["radius"]
+                 for i,a in enumerate(reports[0]["markers"]) for b in reports[0]["markers"][i+1:]),3),
               "coldBrowserSeconds":elapsed,"browser":browser_path()}
     (audit_dir / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     with zipfile.ZipFile(audit_dir / "candidate-source.zip", "w", compression=zipfile.ZIP_DEFLATED) as checkpoint:

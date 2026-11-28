@@ -75,7 +75,23 @@ Four image candidates were compared against the same #1 reference with the uncha
 
 **The >90-per-critic target was not achieved.** The iteration limit was reached; no official make.fun score is claimed. Several reviews incorrectly alleged a cropped date or missing UTC rail; the actual Chromium boxes and screenshots were checked before deciding whether to change those elements. The final renderer and PNG reproduce H0 byte for byte, including its score-linked image. Full reviews and dispositions are saved beside each candidate.
 
-The selected artifact is **690,906 bytes**, SHA-256 `383efac4c7c4ecc552e386aed0480583a7ce25ba78e6e3a87f31edc7ba8b32b8`. Two independent renders match. Chromium audited **297 text elements**, with **zero clipping, zero overlaps, zero console errors**, a **13px minimum illustration-to-headline gap**, and the prescribed five zones. All **14 adversarial layout/data probes** and **8 offline Node image checks** pass. The anti-slop detector reports **PASS**, severity 0, no advisories, no external stylesheets. Evidence for the final reproduction is in `.makefun-kit/layout-audits/BEST/` and `.makefun-kit/runtime-audit/`.
+The selected artifact is **690,906 bytes**, SHA-256 `383efac4c7c4ecc552e386aed0480583a7ce25ba78e6e3a87f31edc7ba8b32b8`. Two independent renders match. Chromium audited **297 text elements**, with **zero clipping, zero overlaps, zero console errors**, a **13px minimum illustration-to-headline gap**, and the prescribed five zones. All **17 adversarial layout/data probes** and **8 offline Node image checks** pass. The anti-slop detector reports **PASS**, severity 0, no advisories, no external stylesheets. Evidence for the latest reproduction is in `.makefun-kit/layout-audits/C2-BEST/` and `.makefun-kit/runtime-audit/`.
+
+### Second upgrade cycle
+
+The working tree began at `6121e45`. Live #1–#3 references and the competition's transcript/status metadata were refreshed. The #1 comparison image remained the same. Four additional candidates tested custom news illustrations, a 20px condensed briefing font, stronger map hierarchy, and more vertical map space. The exact critic models, comparison prompt, reference and >90 threshold were retained.
+
+| Candidate | Groq | Gemini | Minimum | Result |
+| --- | --- | --- | --- | --- |
+| C2-H1: custom scenes and condensed briefs | 62 | 82 | 62 | Rejected |
+| C2-H2: larger pins and stronger card labels | 58 | 78 | 58 | Rejected |
+| C2-H3: hybrid with original composition | 58 | 88 | 58 | Rejected |
+| C2-H4: larger map viewport | 58 | 72 | 58 | Rejected |
+| Existing H0 anchor | 68 | 78 | **68** | **Retained** |
+
+**No new visual candidate improved the declared minimum-critic objective; `entry.png` remains byte-identical to the selected anchor. The >90 goal remains unmet.** Every candidate passed the geometry checks; all candidate images, 300px previews, source archives, complete reviews and selection rationale remain under `.makefun-kit/layout-audits/C2-H1/` through `C2-H4/` and `.makefun-kit/cycle2/`. Mistral currently has no live vision model that matches make.fun's current official pricing table; its earlier calls returned HTTP 402. It is unscored. The external critic now checks current pricing eligibility before calling a model.
+
+The retained code change strengthens verification: it audits all 38 marker numbers, circle-to-circle clearance, the complete edition date and all four UTC rail clocks, and records each text's font/size. The final reproduction proves **38 markers**, **4.094px minimum marker clearance**, a complete date and UTC rail, and **17.5px minimum briefing font** at the 2048px master size. Three new stress probes deliberately collide map circles, remove the UTC rail, and remove a marker; each is rejected. This is an audit improvement, not a claimed image-score improvement. The compact machine-readable record is [`upgrade-evidence.json`](upgrade-evidence.json).
 
 The compact briefing text is intended for the native 1024px image. At 300px the date, leads and dominant figures retain priority; all 38 stories cannot be comfortably read at that size within the prescribed zone budget.
 
