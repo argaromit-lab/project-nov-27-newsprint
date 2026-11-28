@@ -19,7 +19,8 @@ from PIL import Image, ImageFont
 from playwright.sync_api import sync_playwright
 from make_artwork import Drawing, load_ledger, browser_path, measure, PAPER, INK, RULE, NAVY, WHITE, GOLD
 from editorial_data import (BRIEFS, COUNTRIES, COUNTRY_BANDS, CONFIRMED, coverage,
-                            evidence_tag, EVIDENCE_FACTS, EVIDENCE_ORDER, PUBLISHERS, PRIMARY_PUBLISHERS)
+                            evidence_tag, EVIDENCE_FACTS, EVIDENCE_ORDER, PUBLISHERS, PRIMARY_PUBLISHERS,
+                            EVIDENCE_DEFINITIONS, UTC_CLOCK_EVENTS)
 
 ROOT=Path(__file__).resolve().parent
 FLOOR=26
@@ -33,7 +34,7 @@ SHIFT=-44
 ACTIVE_VARIANT='H7'
 REPAIR_LAYOUT='compact'
 SYMBOLS={'CONFIRMED':'square','OFFICIAL':'diamond','OFFICIALS':'cross','REPORTED':'circle','FORECAST':'strip','CLAIM':'double-ring'}
-DEFINITIONS={'CONFIRMED':'2+ outlets','OFFICIAL':'institution','OFFICIALS':'named source','REPORTED':'news report','FORECAST':'expected','CLAIM':'unverified'}
+DEFINITIONS={'CONFIRMED':'2+ independent','OFFICIAL':'primary record','OFFICIALS':'named source','REPORTED':'news report','FORECAST':'expected','CLAIM':'unverified'}
 # Concise factual copy, never a fabricated time series or a quote invented for art.
 ARTICLES={
  5:{"head":["Sudan: rights group","reports 14 killed"],"why":["12 in East Darfur; two in West Kordofan.","Observatory attributes attacks to RSF."],"source":"Anadolu / Observatory","callout":"14","label":"12 DARFUR + 2 KORDOFAN","field":"Conflict"},
@@ -136,7 +137,7 @@ def selected(variant=None):
         s['corroboration']=CONFIRMED.get(sid,[])
         s['printed_source']=ARTICLES[sid]['source'] if sid in ARTICLES else next(b['source'] for b in BRIEFS if b['source_id']==sid)
         if variant=='H7':
-            s['printed_source']={1:'Elections NZ',15:'DW / Reuters',28:'Reuters',29:'Reuters'}.get(sid,s['printed_source'])
+            s['printed_source']={1:'Elections NZ',15:'DW',28:'Reuters',29:'Reuters'}.get(sid,s['printed_source'])
             s['publisher_count']=len(PUBLISHERS[sid])
             s['publishers']=PUBLISHERS[sid]
             s['publisher_kind']='source' if sid in PRIMARY_PUBLISHERS else 'outlet'
@@ -148,6 +149,9 @@ def selected(variant=None):
     if len(set(band(s) for s in stories))!=11:raise ValueError('Eleven geographic coverage bands required')
     if issue['lead_source_id']!=5:raise ValueError('Editorial lead mismatch')
     validate_issue(issue,stories)
+    if variant=='H7':
+        if issue.get('clock_source_checks')!=UTC_CLOCK_EVENTS:raise ValueError('Clock source ledger drift')
+        if issue.get('status_definitions')!=EVIDENCE_DEFINITIONS:raise ValueError('Evidence definition drift')
     return issue,stories
 
 class Cover(Drawing):
@@ -205,8 +209,17 @@ def header(d,stories,variant):
     # The six numbers already live in their correct stories. Do not put an
     # unrelated market/region grid directly below geographical coverage chips.
     d.rect(40,234,1968,34,'#1C252E',extra='data-timeline="independent"')
-    text(d,54,260,'UTC TIMELINE',26,GOLD,width=218,bold=True,role='utc-title')
+    text(d,54,260,'UTC CLOCK' if variant=='H7' else 'UTC TIMELINE',26,GOLD,width=218,bold=True,role='utc-title')
     by_source={s['source_id']:s for s in stories}
+    if variant=='H7':
+        for index,event in enumerate(UTC_CLOCK_EVENTS):
+            xx=292+index*429;story_id=by_source[event['source_id']]['id']
+            d.line([(xx-12,238),(xx-12,264)],'#71818B',1)
+            d.raw(f'<g data-timeline-story="{story_id}" data-source-id="{event["source_id"]}" data-clock="{event["clock"] or ""}" data-event-kind="{event["kind"]}" data-precision="{event["precision"]}">')
+            value=(event['clock']+' '+event['label']) if event['clock'] else ('DATE ONLY · '+event['label'])
+            text(d,xx,260,f'{value} [{story_id:02d}]',26,WHITE,width=408,bold=True,role='utc')
+            d.raw('</g>')
+        return
     events=[('01:00',1,'NZ count','release'),('02:21',9,'Seoul report','publication'),
             ('13:30',3,'Hormuz report','publication'),('18:00',2,'NYSE close','market-close')]
     for index,(clock,sid,label,kind) in enumerate(events):
@@ -245,7 +258,7 @@ def scene(d,s,x,y,w,h,variant):
     if compact:d.raw('<g transform="translate(0 -20)">')
     if sid==5:
         text(d,x+28,y+145,'14',104,GOLD,bold=True,width=225,owner=owner,role='callout')
-        text(d,x+28,y+194,'REPORTED DEATHS',26,WHITE,bold=True,width=330,owner=owner)
+        text(d,x+28,y+194,'14 KILLED, GROUP SAYS',26,WHITE,bold=True,width=390,owner=owner)
         for n in range(14):
             if n<12:xx,yy=x+424+(n%4)*42,y+50+(n//4)*38;group='Darfur'
             else:xx,yy=x+736+(n-12)*42,y+88;group='Kordofan'
@@ -396,14 +409,14 @@ def repaired_cards(d,stories):
 
 REPAIR_BRIEFS={
   12:('Serb students pick','Radomir Saičić for president.'),
-  13:('AI shopping warning','Bots.'),14:('Taiwan GDP +13.28%','AI.'),
+  13:('AI shopping warning','AI advice.'),14:('Taiwan GDP +13.28%','AI-led forecast.'),
   15:('Germany OKs €556bn','2027 budget.'),16:('GLOBAL: OPEC+ hold','Q1.'),
   18:('UN urges Costa Rica','to let Francesca Albanese in.'),
   19:('Sources: USAF hack','Earlier.'),26:('Manila: VP won’t quit','Case.'),
-  32:('Niger: 13 troops die','Thu.'),36:('Cairo crash: arrest','Earlier.'),
-  17:('GLOBAL: Hunger risk','16 hotspots.'),20:('Spain campaign ends','Sun.'),
-  21:('Taiwan rallies end','Sat.'),22:('Poland: $300m AI deal','Arms.'),
-  27:('Nigeria: 17 killed','Wed.'),28:('GLOBAL: Shelters shut',''),
+  32:('Niger: 13 troops die','Toll.'),36:('Cairo crash: arrest','Earlier.'),
+  17:('GLOBAL: Hunger risk','16 hotspots.'),20:('Spain campaign ends','Final.'),
+  21:('Taiwan rallies end','Final rallies.'),22:('Poland: $300m AI deal','Arms.'),
+  27:('Nigeria: 17 killed','Toll.'),28:('GLOBAL: Shelters shut','Cuts.'),
   29:('Dutch seize 26 turtles','Reported 27 Nov; seizure earlier.'),
   35:('Zimbabwe cargo plan','$1.3bn.'),31:('Thai mine probe','Toxic.'),
   33:('South Africa: court rejects NHI process challenges','Other constitutional suits remain.')
@@ -431,15 +444,15 @@ def repair_lines(s,b,width=504):
     prefix=f'{count}·{tag}'
     if sid==33:prefix=f'{s["id"]:02d} / '+prefix
     if sid in {12,18,29,33}:
+        for value in wrap_fixed(context,34,width):lines.append((value,34,False,0,'why'))
         if sid==18:
             lines.append(('COSTA RICA · LAT AMERICA',34,True,0,'brief-detail'))
-        for value in wrap_fixed(context,34,width):lines.append((value,34,False,0,'why'))
         if sid==18:lines.append(('UN Palestine rapporteur',34,False,0,'brief-detail'))
         meta=prefix+'; '+b['source']
         for j,value in enumerate(wrap_fixed(meta,34,width-34)):
             lines.append((value,34,False,34,'brief-status' if j==0 else 'brief-source'))
     elif sid==15:
-        lines.append(('2 OUTLETS · CONFIRMED',34,False,34,'brief-status'))
+        lines.append(('1·OFFICIAL',34,False,34,'brief-status'))
         lines.append((context+'; '+b['source'],34,False,0,'why'))
     else:
         value=prefix+(';' + context if context else '')+'; '+b['source']
@@ -483,18 +496,18 @@ def repaired_key(d,stories):
     top=1370 if REPAIR_LAYOUT=='anchor' else 1270
     text(d,64,top,'EVIDENCE / STORIES',28,bold=True,width=392,role='legend-title')
     definitions={'FORECAST':'future','CLAIM':'unverified','OFFICIAL':'primary',
-                 'CONFIRMED':'independent','OFFICIALS':'statement','REPORTED':'secondary'}
+                 'CONFIRMED':'2+ independent','OFFICIALS':'statement','REPORTED':'secondary'}
     counts=Counter(s['tag'] for s in stories)
     for i,tag in enumerate(EVIDENCE_ORDER):
         yy=top+38+36*i
         d.raw(f'<g data-legend-row="{tag}" data-count="{counts[tag]}">')
         shape(d,64,yy-22,tag)
         text(d,98,yy,NAMES[tag],28,bold=True,width=182,role='legend')
-        text(d,300,yy,str(counts[tag]),28,bold=True,width=24,anchor='end',role='legend-count')
+        text(d,316,yy,str(counts[tag]),28,bold=True,width=48,anchor='end',role='legend-count')
         text(d,456,yy,'indep.' if tag=='CONFIRMED' else definitions[tag],28,width=150,anchor='end',role='legend-definition')
         d.raw('</g>')
-    for i,value in enumerate(['Read status in this order.','COUNT = credited publishers.','Primary publishers are sources.','Counts do not establish proof.']):
-        text(d,64,top+262+32*i,value,26,width=392,role='count-key')
+    for i,value in enumerate(['CONFIRMED: 2+ independent','outlets corroborate the fact.','CLAIM may have 2+ outlets','when still unverified.']):
+        text(d,64,top+262+32*i,value,26,width=392,role='evidence-definition')
 
 def evidence_key(d,stories,variant):
     if variant=='H7':return repaired_key(d,stories)
@@ -648,8 +661,10 @@ def briefs(d,stories,variant):
 def footer(d,variant):
     if variant=='H7':
         line(d,1956,color=INK)
-        text(d,40,1992,'REPORTS DATED 27 NOV 2026. Earlier incidents are labelled.',40,role='date-check')
-        text(d,40,2038,'KEY: NHI = National Health Insurance. AJ Al Jazeera; UN UN News; AA allAfrica.',40,role='date-check')
+        d.rect(40,1966,1968,78,'none',INK,1,extra='data-date-check="true"')
+        text(d,40,1992,'DATE CHECK · 27 NOV 2026',40,width=540,role='date-check')
+        text(d,580,1992,'KEY: AJ = AL JAZEERA',40,width=440,role='publisher-key')
+        text(d,40,2038,'UN / AA · EXCL 26 NOV: KUWAIT / BRUSSELS / STORM / KHASAB',40,width=1450,role='date-check')
         return
     if variant in READABLE_VARIANTS:
         line(d,1956,color=INK)
@@ -670,6 +685,9 @@ def html(variant):
     d.raw('<metadata id="coverage-evidence" data-coverage="'+escape(json.dumps(expected),quote=True)+'"/>')
     d.raw('<metadata id="country-evidence" data-countries="'+escape(json.dumps(COUNTRY_BANDS),quote=True)+'"/>')
     d.raw('<metadata id="status-evidence" data-status-ids="'+escape(json.dumps(issue['printed_status_ids']),quote=True)+'"/>')
+    if variant=='H7':
+        d.raw('<metadata id="clock-evidence" data-events="'+escape(json.dumps(UTC_CLOCK_EVENTS),quote=True)+'"/>')
+        d.raw('<metadata id="definition-evidence" data-definitions="'+escape(json.dumps(EVIDENCE_DEFINITIONS),quote=True)+'"/>')
     major='H7' if variant=='H7' else 'H3'
     header(d,stories,major);leads(d,stories,major);cards(d,stories,major);evidence_key(d,stories,'H7' if variant=='H7' else 'H4' if variant in ('H4','H5','H6') else 'H3');world_map(d,stories,major);briefs(d,stories,variant);footer(d,variant)
     svg='<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048" role="img" aria-labelledby="edition-title" data-variant="'+variant+'" data-stories="'+str(len(stories))+'">'
@@ -763,8 +781,8 @@ AUDIT=r'''() => {
     if(s.source_id===12&&(!/student/i.test(joined)||!joined.includes(large?'Radomir Saičić':'Saicic')||!/presiden/i.test(joined)))errors.push({kind:'brief-actor-mismatch',id:s.id});
     if(s.source_id===18&&(!joined.includes('UN urges Costa Rica')||!joined.includes(large?'to let Francesca Albanese in':'Admit Albanese')))errors.push({kind:'critical-name-missing',id:s.id});
     if(s.source_id===18&&['H5','H6'].includes(variant)&&!joined.includes('UN Palestine rapporteur'))errors.push({kind:'brief-claim-mismatch',id:s.id});
-    if(s.source_id===32&&!joined.includes('Thu.'))errors.push({kind:'brief-event-day-mismatch',id:s.id});
-    if(s.source_id===27&&!joined.includes('Wed.'))errors.push({kind:'brief-event-day-mismatch',id:s.id});
+    if(s.source_id===32&&!joined.includes('Toll'))errors.push({kind:'brief-event-label-missing',id:s.id});
+     if(s.source_id===27&&!joined.includes('Toll'))errors.push({kind:'brief-event-label-missing',id:s.id});
     if(s.source_id===26&&!owned.some(t=>t.role==='brief'&&t.text.includes('won’t quit')))errors.push({kind:'brief-claim-mismatch',id:s.id});
     if(s.source_id===31&&!owned.some(t=>t.role==='brief'&&t.text.includes('probe')))errors.push({kind:'brief-claim-mismatch',id:s.id});
      if(s.source_id===33&&!(variant==='H1'?joined.includes('Process only'):/process/i.test(joined)&&/reject/i.test(joined)))errors.push({kind:'brief-claim-mismatch',id:s.id});
@@ -772,11 +790,11 @@ AUDIT=r'''() => {
       if(variant==='H7'&&s.source_id===33&&(!joined.includes('South Africa: court rejects NHI process challenges')||!joined.includes('Other constitutional suits remain')))errors.push({kind:'brief-claim-mismatch',id:s.id});
   }
  if(!texts.some(t=>t.role==='date'&&t.text==='FRIDAY, 27 NOVEMBER 2026'))errors.push({kind:'date-missing'});
- for(const clock of ['01:00','02:21','13:30','18:00'])if(!texts.some(t=>t.role==='utc'&&t.text.startsWith(clock)))errors.push({kind:'utc-clock-missing',clock});
+  for(const clock of (variant==='H7'?['02:21','15:30','18:00']:['01:00','02:21','13:30','18:00']))if(!texts.some(t=>t.role==='utc'&&t.text.startsWith(clock)))errors.push({kind:'utc-clock-missing',clock});
  if(evidence.find(s=>s.source_id===3)?.tag!=='CLAIM')errors.push({kind:'claim-promoted'});
  if(!document.querySelector('[data-claim-rail]'))errors.push({kind:'claim-rail-missing'});
  const links=[...document.querySelectorAll('[data-timeline-story]')];
- const expectedClocks={'01:00':[1,'NZ count','release'],'02:21':[9,'Seoul report','publication'],'13:30':[3,'Hormuz report','publication'],'18:00':[2,'NYSE close','market-close']};
+  const expectedClocks=variant==='H7'?{'02:21':[9,'Seoul report','publication'],'15:30':[3,'JPost posted','publication'],'18:00':[2,'NYSE close','market-close'],'':[1,'NZ count','date-only']}:{'01:00':[1,'NZ count','release'],'02:21':[9,'Seoul report','publication'],'13:30':[3,'Hormuz report','publication'],'18:00':[2,'NYSE close','market-close']};
  if(links.length!==4||!document.querySelector('[data-timeline="independent"]'))errors.push({kind:'timeline-missing'});
  for(const el of links){const target=evidence.find(s=>s.id===+el.dataset.timelineStory),expected=expectedClocks[el.dataset.clock],sid=expected?.[0];
   if(!target||!expected||target.source_id!==sid||+el.dataset.sourceId!==sid||!el.textContent.includes('['+String(target.id).padStart(2,'0')+']')||!el.textContent.includes(expected[1])||!el.textContent.includes(el.dataset.clock)||el.dataset.eventKind!==expected[2])errors.push({kind:'timeline-link-mismatch'});
@@ -869,7 +887,9 @@ AUDIT=r'''() => {
    if(texts.some(t=>/OPEQ|LISSAIL|LUSSAIL|Numbers navigate/.test(t.text)))errors.push({kind:'misleading-label'});
    const scoreBars=[...document.querySelectorAll('[data-score-value]')];
    if(scoreBars.length!==2||scoreBars[0].dataset.scoreValue!=='44'||scoreBars[1].dataset.scoreValue!=='18'||scoreBars.some(e=>e.dataset.scoreOrigin!=='0')||Math.abs(+scoreBars[0].getAttribute('width')/+scoreBars[1].getAttribute('width')-44/18)>.002||!texts.some(t=>t.role==='score-label'&&t.text==='44')||!texts.some(t=>t.role==='score-label'&&t.text==='18'))errors.push({kind:'score-encoding-mismatch'});
-  if(variant==='H7'){
+   let statusCensusErrors=null,publisherCensusErrors=null,clockEvidenceErrors=null,spellingErrors=null;
+   const publisherDistribution={},expectedPublisherDistribution={};let publisherCredits=0;
+   if(variant==='H7'){
    const order=['FORECAST','CLAIM','OFFICIAL','CONFIRMED','OFFICIALS','REPORTED'];
    for(const s of evidence){const f=s.evidence_facts||{},test={FORECAST:f.future,CLAIM:f.claim,OFFICIAL:f.primary,CONFIRMED:f.independent,OFFICIALS:f.statement,REPORTED:true};
     if(order.find(k=>test[k])!==s.tag)errors.push({kind:'ordered-evidence-mismatch',id:s.id});
@@ -882,15 +902,67 @@ AUDIT=r'''() => {
    const costa=evidence.find(s=>s.source_id===18),turtle=evidence.find(s=>s.source_id===29);
    if(!texts.some(t=>t.owner===`story-${costa.id}`&&t.text==='COSTA RICA · LAT AMERICA'))errors.push({kind:'costa-band-missing'});
    if(!texts.some(t=>t.owner===`story-${turtle.id}`&&t.text==='Reported 27 Nov; seizure earlier'))errors.push({kind:'turtle-date-missing'});
-   if(!texts.some(t=>t.text==='REPORTS DATED 27 NOV 2026. Earlier incidents are labelled.')||texts.some(t=>t.text==='Prior.'))errors.push({kind:'report-date-rule-missing'});
-   if(!texts.some(t=>t.owner==='story-4'&&t.text.includes('2 OUTLETS · CLAIM'))||!texts.some(t=>t.owner==='story-15'&&t.text==='2 OUTLETS · CONFIRMED'))errors.push({kind:'two-axis-example-missing'});
-  }
+    if(!texts.some(t=>t.text==='DATE CHECK · 27 NOV 2026')||!texts.some(t=>t.text.includes('EXCL 26 NOV: KUWAIT'))||texts.some(t=>t.text==='Prior.'))errors.push({kind:'report-date-rule-missing'});
+     if(!texts.some(t=>t.owner==='story-4'&&t.text.includes('2 OUTLETS · CLAIM'))||!texts.some(t=>t.owner==='story-15'&&t.text==='1·OFFICIAL'))errors.push({kind:'two-axis-example-missing'});
+    const statusDiscrepancies=[],publisherDiscrepancies=[];
+    const categoryPattern='CONFIRMED|OFFICIAL|ON RECORD|REPORTED|FORECAST|CLAIM';
+    for(const s of evidence){
+     const owned=texts.filter(t=>t.owner===`story-${s.id}`);
+     let printedCount=null,printedWords=[];
+     if(s.id<=11){
+      const sourceRows=owned.filter(t=>t.role==='source');
+      const match=sourceRows.length===1?sourceRows[0].text.match(/^(\d+)\s*·\s*/):null;
+      if(match)printedCount=+match[1];
+      printedWords=owned.filter(t=>t.role==='status').map(t=>t.text);
+     }else{
+      const meta=owned.filter(t=>['why','brief-status','brief-source'].includes(t.role)).map(t=>t.text).join(' ');
+      const matches=[...meta.matchAll(new RegExp('(?:^|/\\s*|\\s)(\\d+)\\s*(?:·|OUTLETS\\s*·)','g'))];
+      if(matches.length===1)printedCount=+matches[0][1];
+      printedWords=[...meta.matchAll(new RegExp('\\b('+categoryPattern+')\\b','g'))].map(m=>m[1]);
+     }
+     if(printedWords.length!==1||printedWords[0]!==names[s.tag])statusDiscrepancies.push(s.id);
+     if(printedCount!==s.publisher_count)publisherDiscrepancies.push(s.id);
+     if(printedCount!==null){publisherDistribution[printedCount]=(publisherDistribution[printedCount]||0)+1;publisherCredits+=printedCount;}
+     expectedPublisherDistribution[s.publisher_count]=(expectedPublisherDistribution[s.publisher_count]||0)+1;
+    }
+    for(const tag of Object.keys(names))if(printedStatusIds[tag].length!==legendCounts[tag])statusDiscrepancies.push('legend:'+tag);
+    if(Object.values(publisherDistribution).reduce((a,b)=>a+b,0)!==expectedCount)publisherDiscrepancies.push('row-total');
+    for(const count of new Set([...Object.keys(publisherDistribution),...Object.keys(expectedPublisherDistribution)]))if(publisherDistribution[count]!==expectedPublisherDistribution[count])publisherDiscrepancies.push('distribution:'+count);
+    statusCensusErrors=statusDiscrepancies.length;publisherCensusErrors=publisherDiscrepancies.length;
+    if(statusCensusErrors)errors.push({kind:'status-column-census',discrepancies:statusDiscrepancies});
+    if(publisherCensusErrors)errors.push({kind:'publisher-column-census',discrepancies:publisherDiscrepancies});
+    const clockErrors=[],clockNode=document.querySelector('#clock-evidence');
+    const events=clockNode?JSON.parse(clockNode.dataset.events):[];
+    if(events.length!==4||!texts.some(t=>t.role==='utc-title'&&t.text==='UTC CLOCK'))clockErrors.push('clock-header-or-ledger');
+    for(let i=0;i<events.length;i++){
+     const event=events[i],el=links[i],story=evidence.find(s=>s.source_id===event.source_id);
+     if(!el||!story||+el.dataset.sourceId!==event.source_id||el.dataset.precision!==event.precision)clockErrors.push('link:'+event.source_id);
+     if(event.timestamp){
+      const date=new Date(event.timestamp),utc=Number.isNaN(date.valueOf())?'':date.toISOString();
+      if(!/(?:Z|[+-]\d{2}:\d{2})$/.test(event.timestamp))clockErrors.push('offset-missing:'+event.source_id);
+      if(!event.checked||utc.slice(0,10)!=='2026-11-27'||utc.slice(11,16)!==event.clock||el?.dataset.clock!==event.clock||!el?.textContent.startsWith(event.clock+' '))clockErrors.push('conversion:'+event.source_id);
+     }else if(event.clock!==null||event.precision!=='date-only'||el?.dataset.clock!==''||!el?.textContent.startsWith('DATE ONLY · NZ count'))clockErrors.push('unverified-minute:'+event.source_id);
+    }
+    if(texts.some(t=>t.role==='utc'&&/01:00|13:30/.test(t.text)))clockErrors.push('obsolete-minute');
+    clockEvidenceErrors=clockErrors.length;
+    if(clockEvidenceErrors)errors.push({kind:'clock-evidence-mismatch',discrepancies:clockErrors});
+    const correctOpec=texts.filter(t=>t.owner===`story-${evidence.find(s=>s.source_id===16).id}`&&t.role==='brief'&&/\bOPEC\+(?:\s|$)/.test(t.text));
+    const correctLusail=texts.filter(t=>t.owner==='story-11'&&t.role==='headline'&&t.text==='at Lusail, Qatar');
+    spellingErrors=(correctOpec.length!==1?1:0)+(correctLusail.length!==1?1:0)+(texts.some(t=>/OPEQ|OPEK|LUSSAIL|LISSAIL/i.test(t.text))?1:0);
+    if(spellingErrors)errors.push({kind:'protected-spelling-mismatch'});
+    const definitionNode=document.querySelector('#definition-evidence');
+    const definitions=definitionNode?JSON.parse(definitionNode.dataset.definitions):{};
+    if(definitions.CONFIRMED!=='Two or more independent outlets corroborate the fact; repeated claims remain CLAIM.'||definitions.OFFICIAL!=='Account supported by an inspected primary record; independent corroboration is not implied.')errors.push({kind:'definition-conflated'});
+    for(const value of ['CONFIRMED: 2+ independent','outlets corroborate the fact.','CLAIM may have 2+ outlets','when still unverified.'])if(!texts.some(t=>t.role==='evidence-definition'&&t.text===value))errors.push({kind:'definition-legend-missing',text:value});
+     if(!texts.some(t=>t.role==='publisher-key'&&t.text==='KEY: AJ = AL JAZEERA'&&t.size>=40))errors.push({kind:'publisher-key-missing'});
+   }
   return {pass:errors.length===0,errors,texts,textCount:texts.length,storyCount:evidence.length,cardCount:cards.length,
  markerCount:markers.length,minimumFinalFont:Math.min(...texts.map(t=>t.size))/2,leadRatio:ratio,minimumImageHeadlineGap,
  regionCount:regions.length,regionCounts:actualCounts,briefCount:texts.filter(t=>t.role==='brief').length,
   timelineLinks:links.length,tollUnits:units.length,seatCount:seats.length,coalitionSeats:seats.filter(e=>e.dataset.coalition==='true').length,
    minimumFinalBriefFont:Math.min(...texts.filter(t=>t.role==='brief').map(t=>t.size))/2,
-   minimumFinalLowerFont:Math.min(...lower.map(t=>t.size))/2,fieldCount,statusCounts,legendCounts,printedStatusIds,legendRows:rows.length,statusShapes:shapeElements.length};
+    minimumFinalLowerFont:Math.min(...lower.map(t=>t.size))/2,fieldCount,statusCounts,legendCounts,printedStatusIds,legendRows:rows.length,statusShapes:shapeElements.length,
+    statusCensusErrors,publisherCensusErrors,clockEvidenceErrors,spellingErrors,publisherDistribution,publisherCredits};
 }'''
 
 def compact_png_losslessly(raw):
@@ -943,14 +1015,15 @@ def render(name,variant,output):
     result['minimumImageHeadlineGap']=reports[0]['minimumImageHeadlineGap']
     result.update(seatCount=reports[0]['seatCount'],coalitionSeats=reports[0]['coalitionSeats'],
                   minimumFinalBriefFont=reports[0]['minimumFinalBriefFont'],minimumFinalLowerFont=reports[0]['minimumFinalLowerFont'],
-                  fields=reports[0]['fieldCount'],statusCounts=reports[0]['statusCounts'],legendCounts=reports[0]['legendCounts'],printedStatusIds=reports[0]['printedStatusIds'],legendRows=reports[0]['legendRows'],statusShapes=reports[0]['statusShapes'])
+                   fields=reports[0]['fieldCount'],statusCounts=reports[0]['statusCounts'],legendCounts=reports[0]['legendCounts'],printedStatusIds=reports[0]['printedStatusIds'],legendRows=reports[0]['legendRows'],statusShapes=reports[0]['statusShapes'])
+    for key in ('statusCensusErrors','publisherCensusErrors','clockEvidenceErrors','spellingErrors','publisherDistribution','publisherCredits'):result[key]=reports[0][key]
     with zipfile.ZipFile(work/'candidate-source.zip','w',zipfile.ZIP_DEFLATED) as archive:
         for name in ['build_cover.py','editorial_data.py','make_artwork.py','cartography.py','stories.json','issue.json']:archive.write(ROOT/name,name)
     (work/'result.json').write_text(json.dumps(result,indent=2),encoding='utf-8');print(json.dumps(result,indent=2));return result
 
 def main():
     global ACTIVE_VARIANT,REPAIR_LAYOUT
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--pass-name',default='C17-BEST')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--pass-name',default='C18-BEST')
     p.add_argument('--variant',choices=['H1','H2','H3','H4','H5','H6','H7'],default=ACTIVE_VARIANT);p.add_argument('--output',type=Path,default=ROOT/'entry.png')
     p.add_argument('--layout',choices=['anchor','compact'],default=REPAIR_LAYOUT)
     a=p.parse_args();ACTIVE_VARIANT=a.variant;REPAIR_LAYOUT=a.layout;render(a.pass_name,a.variant,a.output.resolve())

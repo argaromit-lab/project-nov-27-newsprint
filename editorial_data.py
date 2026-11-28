@@ -56,22 +56,22 @@ CONFIRMED={2:[
  ]}
 
 BRIEFS=[
-  {'source_id':12,'head':'Serb students back Saicic','why':'Presidential bid.','source':'AJ / N1','source_full':'Al Jazeera / N1','field':'Elections'},
-  {'source_id':13,'head':'AI shopping warning','why':'Check advice.','source':'ACCC','source_full':'ACCC','field':'Consumer affairs'},
-  {'source_id':14,'head':'Taiwan GDP +13.28%','why':'AI-led.','source':'Reuters','source_full':'Reuters','field':'Economy'},
-  {'source_id':15,'head':'Germany OKs €556bn','why':'2027 budget.','source':'DW','source_full':'DW / Reuters','field':'Fiscal policy'},
+  {'source_id':12,'head':'Serb students back Saicic','why':'Presidential bid.','source':'Al Jazeera / N1','source_full':'Al Jazeera / N1','field':'Elections'},
+  {'source_id':13,'head':'AI shopping warning','why':'Verify AI agents.','source':'ACCC','source_full':'ACCC','field':'Consumer affairs'},
+  {'source_id':14,'head':'Taiwan GDP forecast','why':'2026: +13.28%; AI demand.','source':'Reuters','source_full':'Reuters','field':'Economy'},
+  {'source_id':15,'head':'Germany OKs €556bn','why':'2027 budget.','source':'DW','source_full':'DW','field':'Fiscal policy'},
   {'source_id':16,'head':'OPEC+ hold','why':'Q1 outlook.','source':'Reuters','source_full':'Reuters','field':'Energy'},
   {'source_id':18,'head':'UN urges Costa Rica','why':'Admit Albanese.','source':'UN','source_full':'UN News','field':'Human rights'},
   {'source_id':19,'head':'Sources: USAF breach','why':'Cloud breach.','source':'Reuters','source_full':'Reuters','field':'Cybersecurity'},
   {'source_id':26,'head':'Philippine VP won’t quit','why':'Verdict due.','source':'Reuters','source_full':'Reuters','field':'Politics'},
-  {'source_id':32,'head':'Niger: 13 troops die','why':'Thu. attack.','source':'Reuters','source_full':'Reuters / ministry','field':'Conflict'},
+  {'source_id':32,'head':'Niger: 13 troops die','why':'Attack toll.','source':'Reuters','source_full':'Reuters / ministry','field':'Conflict'},
   {'source_id':36,'head':'Cairo crash: arrest','why':'Earlier crash.','source':'AA','source_full':'allAfrica','field':'Justice'},
   {'source_id':17,'head':'Hunger risk','why':'16 hotspots.','source':'UN','source_full':'UN News / FAO-WFP','field':'Food security'},
-  {'source_id':20,'head':'Spain campaign ends','why':'Sunday vote.','source':'Reuters','source_full':'Reuters','field':'Elections'},
-  {'source_id':21,'head':'Taiwan rallies end','why':'Saturday vote.','source':'Reuters','source_full':'Reuters','field':'Elections'},
+  {'source_id':20,'head':'Spain campaign ends','why':'Campaign closes.','source':'Reuters','source_full':'Reuters','field':'Elections'},
+  {'source_id':21,'head':'Taiwan rallies end','why':'Final rallies.','source':'Reuters','source_full':'Reuters','field':'Elections'},
   {'source_id':22,'head':'Poland AI deal','why':'$300m.','source':'Reuters','source_full':'Reuters','field':'Defence technology'},
-  {'source_id':27,'head':'Nigeria: 17 killed','why':'Wed. attack.','source':'Reuters','source_full':'Reuters / police','field':'Conflict'},
-  {'source_id':28,'head':'Shelters shut','why':'UN aid cuts.','source':'UNHCR','source_full':'Reuters / UNHCR','field':'Humanitarian aid'},
+  {'source_id':27,'head':'Nigeria: 17 killed','why':'Police toll.','source':'Reuters','source_full':'Reuters / police','field':'Conflict'},
+  {'source_id':28,'head':'Shelters shut','why':'Funding cuts.','source':'UNHCR','source_full':'Reuters / UNHCR','field':'Humanitarian aid'},
   {'source_id':29,'head':'Dutch seize 26 rare turtles','why':'Last week.','source':'NVWA','source_full':'Reuters / NVWA','field':'Conservation'},
   {'source_id':35,'head':'Zimbabwe cargo plan','why':'$1.3bn hub.','source':'AA','source_full':'allAfrica','field':'Infrastructure'},
   {'source_id':31,'head':'Thai mine probe','why':'River toxins.','source':'Reuters','source_full':'Reuters','field':'Environment'},
@@ -84,6 +84,24 @@ def coverage(source_id):
              'reason':GLOBAL_REASONS.get(source_id,'Country-based coverage; this edition prints Sudan in SUBSAHARA and Egypt in N AFRICA.')}
 
 EVIDENCE_ORDER=('FORECAST','CLAIM','OFFICIAL','CONFIRMED','OFFICIALS','REPORTED')
+EVIDENCE_DEFINITIONS={
+  'CONFIRMED':'Two or more independent outlets corroborate the fact; repeated claims remain CLAIM.',
+  'OFFICIAL':'Account supported by an inspected primary record; independent corroboration is not implied.'
+}
+UTC_CLOCK_EVENTS=[
+  {'source_id':9,'clock':'02:21','label':'Seoul report','kind':'publication',
+   'timestamp':'2026-11-27T11:21:40+09:00','precision':'minute','checked':True,
+   'url':'https://en.yna.co.kr/view/AEN20261127003600315'},
+  {'source_id':3,'clock':'15:30','label':'JPost posted','kind':'publication',
+   'timestamp':'2026-11-27T15:30:44+00:00','precision':'minute','checked':True,
+   'url':'https://www.jpost.com/middle-east/iran-news/article-916328'},
+  {'source_id':2,'clock':'18:00','label':'NYSE close','kind':'market-close',
+   'timestamp':'2026-11-27T13:00:00-05:00','precision':'minute','checked':True,
+   'url':'https://www.nyse.com/markets/hours-calendars'},
+  {'source_id':1,'clock':None,'label':'NZ count','kind':'date-only',
+   'timestamp':None,'precision':'date-only','checked':False,
+   'url':'https://elections.nz/media-and-news/2026/2026-general-election-official-results'}
+]
 # These are propositions assessed from the retained source checks, not labels
 # inferred from how many publisher names happen to occur in an attribution.
 EVIDENCE_FACTS={
@@ -101,7 +119,7 @@ EVIDENCE_FACTS={
   12:{'independent':True,'reason':'AP, DW and N1 support the student nomination independently.'},
   13:{'primary':True,'statement':True,'reason':'Inspected ACCC release supports the warning; primary precedes statement.'},
   14:{'future':True,'reason':'Annual GDP expectation is a forecast, not a final outcome.'},
-  15:{'independent':True,'reason':'DW and Reuters support the approved budget; no inspected parliamentary primary record.'},
+   15:{'primary':True,'reason':'DW inspected the Bundestag approval record; no independent second outlet is counted in print.'},
   16:{'future':True,'reason':'OPEC+ output decision/outlook is prospective.'},
   17:{'future':True,'primary':True,'reason':'FAO-WFP outlook concerns worsening hunger over the coming six months.'},
   18:{'primary':True,'statement':True,'reason':'UN News primary account of Friday appeal examined in cycle16.'},
@@ -111,9 +129,9 @@ EVIDENCE_FACTS={
   22:{'statement':True,'reason':'Reuters attributes the contract announcement to the defence minister.'},
   26:{'statement':True,'reason':'Sara Duterte is the named source of her refusal to resign.'},
   27:{'statement':True,'reason':'Friday police account of a Wednesday attack; the attributed report is selected.'},
-  28:{'statement':True,'reason':'UNHCR is the named source of its shelter-closure statement.'},
-  29:{'statement':True,'reason':'NVWA is the named source of Friday disclosure; seizure occurred earlier.'},
-  31:{'reason':'Single Reuters account of a probe, not a verified finding of responsibility.'},
+   28:{'statement':True,'reason':'UNHCR is the named source of its shelter-closure statement.'},
+   29:{'reason':'Reuters reports the NVWA disclosure; the agency attribution is not counted as a second outlet.'},
+   31:{'reason':'Single Reuters account of a probe, not a verified finding of responsibility.'},
   32:{'statement':True,'reason':'Friday ministry account of Thursday attack; no inspected primary statement.'},
   33:{'reason':'eNCA reports rejection of process challenges; other constitutional cases remain.'},
   35:{'future':True,'reason':'Proposed cargo hub is planned, not built or guaranteed.'},
@@ -126,7 +144,7 @@ PUBLISHERS={
   1:['NZ Electoral Commission'],2:['Reuters','AP'],3:['Reuters','JPost'],
   4:['Reuters'],5:['Anadolu'],6:['AP','BBC'],7:['Reuters'],8:['NDTV'],9:['Yonhap'],
   10:['AFL'],11:['Formula 1'],12:['Al Jazeera','N1'],13:['ACCC'],14:['Reuters'],
-  15:['DW','Reuters'],16:['Reuters'],17:['UN News'],18:['UN News'],19:['Reuters'],
+   15:['DW'],16:['Reuters'],17:['UN News'],18:['UN News'],19:['Reuters'],
   20:['Reuters'],21:['Reuters'],22:['Reuters'],26:['Reuters'],27:['Reuters'],
   28:['Reuters'],29:['Reuters'],31:['Reuters'],32:['Reuters'],33:['eNCA'],35:['allAfrica'],36:['allAfrica']
 }

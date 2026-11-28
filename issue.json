@@ -1,6 +1,6 @@
 {
   "date": "2026-11-27",
-  "title": "Friday 27 November 2026: 31 stories, 10 regions plus global coverage, 11 drawn scenes, UTC timeline and a date check",
+  "title": "Friday 27 November 2026: 31 stories, 10 regions plus global coverage, 11 drawn scenes, UTC clock and a date check",
   "selected_variant": "H7",
   "lead_source_id": 5,
   "lead_rule": "Editorial priority = (1 + reported deaths) x cross-border reach x surprise. Reach and surprise are editorial judgments, not measured facts. Preserve attributed tolls.",
@@ -51,9 +51,20 @@
   "selection_reason": "Restore the full31-report edition at20/17/20px minimum brief heading/context/footer sizes. Reclaim space from card prose and balance complete brief blocks, never shrink type. Separate credited publisher count from ordered evidence status. Print Costa Rica's Latin America band, the limited South African NHI process decision with other constitutional cases still open, and explicit report/incident date distinctions. Retain the existing11scenes, map pins, score ratios and paper/ink palette. Local repair; competitive and submission gates are reported separately.",
   "confidence_rule": "Apply the first matching category, in order: FORECAST for an outcome yet to happen; CLAIM for an unverified allegation; OFFICIAL for a fact supported by an inspected primary record; CONFIRMED for independently supported facts; ON RECORD for reporting about a statement by an identified source; REPORTED for remaining secondary accounts. Multiple outlets repeating a claim do not independently verify it.",
   "evidence_order": ["FORECAST","CLAIM","OFFICIAL","CONFIRMED","OFFICIALS","REPORTED"],
-  "publisher_count_rule": "Count distinct visibly credited publishers, not quoted witnesses, agency attribution or syndicated mirrors. Numbers in source/status lines are publisher counts; named primary publishers are sources, not extra media outlets. The count does not assign the evidence category. Story04 has2outlets and remains CLAIM; story15 has2outlets and is CONFIRMED with DW / Reuters printed.",
-  "printed_status_counts": {"CONFIRMED":4,"OFFICIAL":4,"OFFICIALS":7,"REPORTED":9,"FORECAST":4,"CLAIM":3},
-  "printed_status_ids": {"CONFIRMED":[3,6,12,15],"OFFICIAL":[10,11,13,31],"OFFICIALS":[9,21,22,25,26,27,28],"REPORTED":[2,5,7,8,17,18,19,23,30],"FORECAST":[14,16,24,29],"CLAIM":[1,4,20]},
+  "publisher_count_rule": "Count distinct visibly credited publishers, not quoted witnesses, agency attribution or syndicated mirrors. Numbers in source/status lines are publisher counts; named primary publishers are sources, not extra media outlets. The count does not assign the evidence category. Story04 has2outlets and remains CLAIM because the allegation is unverified; story15 has1outlet and is OFFICIAL with DW printed.",
+  "status_definitions": {
+    "CONFIRMED":"Two or more independent outlets corroborate the fact; repeated claims remain CLAIM.",
+    "OFFICIAL":"Account supported by an inspected primary record; independent corroboration is not implied."
+  },
+  "clock_rule":"Show offset-bearing publication timestamps at minute precision in UTC, and the separately labelled market-close time. A date-only report has no asserted minute. Never infer a timezone from the publisher's country or use an updated timestamp as the publication time.",
+  "clock_source_checks":[
+    {"source_id":9,"clock":"02:21","label":"Seoul report","kind":"publication","timestamp":"2026-11-27T11:21:40+09:00","precision":"minute","checked":true,"url":"https://en.yna.co.kr/view/AEN20261127003600315"},
+    {"source_id":3,"clock":"15:30","label":"JPost posted","kind":"publication","timestamp":"2026-11-27T15:30:44+00:00","precision":"minute","checked":true,"url":"https://www.jpost.com/middle-east/iran-news/article-916328"},
+    {"source_id":2,"clock":"18:00","label":"NYSE close","kind":"market-close","timestamp":"2026-11-27T13:00:00-05:00","precision":"minute","checked":true,"url":"https://www.nyse.com/markets/hours-calendars"},
+    {"source_id":1,"clock":null,"label":"NZ count","kind":"date-only","timestamp":null,"precision":"date-only","checked":false,"url":"https://elections.nz/media-and-news/2026/2026-general-election-official-results"}
+  ],
+  "printed_status_counts": {"CONFIRMED":3,"OFFICIAL":5,"OFFICIALS":6,"REPORTED":10,"FORECAST":4,"CLAIM":3},
+  "printed_status_ids": {"CONFIRMED":[3,6,12],"OFFICIAL":[10,11,13,15,31],"OFFICIALS":[9,21,22,25,26,27],"REPORTED":[2,5,7,8,17,18,19,23,28,30],"FORECAST":[14,16,24,29],"CLAIM":[1,4,20]},
   "printed_status_shapes": {"CONFIRMED":"square","OFFICIAL":"diamond","OFFICIALS":"cross","REPORTED":"circle","FORECAST":"strip","CLAIM":"double-ring"},
   "readable_edition": {
     "title": "Friday 27 November 2026: 27 stories, 10 regions plus global coverage, 11 drawn scenes, UTC timeline and a date check",
@@ -68,10 +79,10 @@
     "printed_status_ids": {"CONFIRMED":[3,6,12,15],"OFFICIAL":[2,10,11,13],"OFFICIALS":[7,9,17,22,23,24],"REPORTED":[1,5,8,18,19,20,26,27],"FORECAST":[14,16,21,25],"CLAIM":[4]}
   },
   "full_edition": {
-    "title": "Friday 27 November 2026: 31 stories, 10 regions plus global coverage, 11 drawn scenes, UTC timeline and a date check",
+    "title": "Friday 27 November 2026: 31 stories, 10 regions plus global coverage, 11 drawn scenes, UTC clock and a date check",
     "source_ids": [5,1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,18,19,26,32,36,17,20,21,22,27,28,29,35,31,33],
-    "printed_status_counts": {"CONFIRMED":4,"OFFICIAL":4,"OFFICIALS":8,"REPORTED":10,"FORECAST":4,"CLAIM":1},
-    "printed_status_ids": {"CONFIRMED":[3,6,12,15],"OFFICIAL":[2,10,11,13],"OFFICIALS":[7,9,17,20,25,26,27,28],"REPORTED":[1,5,8,18,19,21,23,24,30,31],"FORECAST":[14,16,22,29],"CLAIM":[4]}
+    "printed_status_counts": {"CONFIRMED":3,"OFFICIAL":5,"OFFICIALS":6,"REPORTED":10,"FORECAST":4,"CLAIM":3},
+    "printed_status_ids": {"CONFIRMED":[3,6,12],"OFFICIAL":[10,11,13,15,31],"OFFICIALS":[9,21,22,25,26,27],"REPORTED":[2,5,7,8,17,18,19,23,28,30],"FORECAST":[14,16,24,29],"CLAIM":[1,4,20]}
   },
   "internal_field_count": 24,
   "global_brief_source_ids": [16,17,28],
